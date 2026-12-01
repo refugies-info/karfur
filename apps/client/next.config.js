@@ -8,11 +8,7 @@ const {
 } = require("./redirects.js");
 const path = require("path");
 const { withSentryConfig } = require("@sentry/nextjs");
-
-// Canonical, og:url, hreflang, robots.txt and sitemaps are built from it: fail the build rather than ship broken URLs.
-if (!process.env.NEXT_PUBLIC_REACT_APP_SITE_URL) {
-  throw new Error("NEXT_PUBLIC_REACT_APP_SITE_URL is required");
-}
+const { PHASE_PRODUCTION_BUILD } = require("next/constants");
 
 const nextConfig = {
   output: "standalone",
@@ -89,7 +85,7 @@ const nextConfig = {
   },
 };
 
-module.exports = withSentryConfig(nextConfig, {
+const sentryConfig = {
   // For all available options, see:
   // https://www.npmjs.com/package/@sentry/webpack-plugin#options
 
@@ -123,4 +119,13 @@ module.exports = withSentryConfig(nextConfig, {
       removeDebugLogging: true,
     },
   },
-});
+};
+
+module.exports = (phase) => {
+  // Canonical, og:url, hreflang, robots.txt and sitemaps are built from it: fail the build rather than ship broken URLs.
+  // Only during `next build`, so tools that load this file (knip) don't need the variable.
+  if (phase === PHASE_PRODUCTION_BUILD && !process.env.NEXT_PUBLIC_REACT_APP_SITE_URL) {
+    throw new Error("NEXT_PUBLIC_REACT_APP_SITE_URL is required");
+  }
+  return withSentryConfig(nextConfig, sentryConfig);
+};
