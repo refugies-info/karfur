@@ -31,7 +31,7 @@ interface Props {
 const Header = (props: Props) => {
   const { t, i18n } = useTranslation();
   const dispositif = useSelector(selectedDispositifSelector);
-  const { isMobile } = useWindowSize();
+  const { isMobile, isTablet } = useWindowSize();
   const [navigatorShareSupported, setNavigatorShareSupported] = useState(false);
 
   // Check for Web Share API support when component mounts
@@ -46,15 +46,16 @@ const Header = (props: Props) => {
 
   const markdown = getDispositifMarkdown(dispositif, i18n.language);
 
-  // On mobile the body is read by the SectionButtons of the "what" section,
+  // On mobile and tablet the body is read by the SectionButtons of the "what" section,
   // this button only reads the title.
   // RCO dispositifs carry their body as markdown, RI ones as HTML in "what".
   const vocalizationTitle = dispositif?.titreInformatif || "";
-  const vocalizationBody = isMobile
-    ? ""
-    : markdown
-      ? markdownToReadableText(markdown)
-      : dispositif?.what || "";
+  const vocalizationBody =
+    isMobile || isTablet
+      ? ""
+      : markdown
+        ? markdownToReadableText(markdown)
+        : dispositif?.what || "";
   const vocalizationContent = [vocalizationTitle, vocalizationBody].filter(Boolean).join(". ");
 
   const locale = useLocale();
