@@ -1,5 +1,6 @@
 import SEO from "~/components/Seo";
 import EVAIcon from "~/components/UI/EVAIcon/EVAIcon";
+import { CONTACT_EMAIL, SITE_DOMAIN, SITE_NAME } from "~/constants/site";
 import { defaultStaticProps } from "~/lib/getDefaultStaticProps";
 import styles from "~/scss/pages/declaration-accessibilite.module.scss";
 
@@ -52,9 +53,9 @@ const DeclarationAccessibilite = () => {
 
         <h2>Engagements d'accessibilité numérique</h2>
         <p>
-          Réfugiés.info s'engage à rendre accessibles ses sites web (internet, intranet et
-          extranet), ses applications mobiles, ses progiciels et son mobilier urbain numérique
-          conformément à l'
+          La Direction générale des étrangers en France s'engage à rendre accessibles ses sites web
+          (internet, intranet et extranet), ses applications mobiles, ses progiciels et son mobilier
+          urbain numérique conformément à l'
           <a
             href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037388867"
             target="_blank"
@@ -73,8 +74,8 @@ const DeclarationAccessibilite = () => {
 
         <p>
           Cette déclaration s'applique au site{" "}
-          <a href="https://refugies.info/" target="_blank" rel="noopener noreferrer">
-            « refugies.info »
+          <a href={`https://${SITE_DOMAIN}/`} target="_blank" rel="noopener noreferrer">
+            « {SITE_DOMAIN} »
           </a>
           .
         </p>
@@ -111,7 +112,7 @@ const DeclarationAccessibilite = () => {
           </li>
         </ul>
         <p>
-          À la suite de phases correctives menées par les équipes du site Réfugiés.info et d'un
+          À la suite de phases correctives menées par les équipes du site {SITE_NAME} et d'un
           contre-audit réalisé en novembre 2026 par la société Ideance, ce dernier révèle que, sur
           l'échantillon, le taux de conformité global est désormais de 100 %.
         </p>
@@ -133,11 +134,7 @@ const DeclarationAccessibilite = () => {
         <h3>Contenus non soumis à l'obligation d'accessibilité</h3>
         <p>
           La carte interactive « Leaflet », présente dans la section « Lieu d'accueil » de la page «
-          <a
-            href="https://refugies.info/dispositif/5df76ead21431b004e139a04"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href="/dispositif/5df76ead21431b004e139a04" target="_blank" rel="noopener noreferrer">
             Apprendre le français du code de la route
           </a>
           », a été exemptée.
@@ -173,11 +170,7 @@ const DeclarationAccessibilite = () => {
         <h3>Création de compte : critère 7.5</h3>
         <p>
           Au sein de la première étape «{" "}
-          <a
-            href="https://refugies.info/auth/inscription/partenaire"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href="/auth/inscription/partenaire" target="_blank" rel="noopener noreferrer">
             Créez votre compte (étape "Choix du partenaire")
           </a>
           », le titre « Étape N sur X » est dynamiquement mis à jour selon la sélection du
@@ -202,7 +195,7 @@ const DeclarationAccessibilite = () => {
           disposition, notamment via la section « Retour d'information et contact » de la présente
           page, ainsi que le{" "}
           <a href="https://help.refugies.info/fr/" target="_blank" rel="noopener noreferrer">
-            centre d'aide de Réfugiés.info
+            centre d'aide de {SITE_NAME}
           </a>
           .
         </p>
@@ -240,32 +233,28 @@ const DeclarationAccessibilite = () => {
         <h3>Pages du site ayant fait l'objet de la vérification de conformité</h3>
         <ul>
           <li>
-            <a href="https://refugies.info/" target="_blank" rel="noopener noreferrer">
+            <a href="/" target="_blank" rel="noopener noreferrer">
               Accueil
             </a>
           </li>
           <li>
-            <a
-              href="https://refugies.info/mentions-legales"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="/mentions-legales" target="_blank" rel="noopener noreferrer">
               Mentions légales
             </a>
           </li>
           <li>
-            <a href="https://refugies.info/plan-du-site" target="_blank" rel="noopener noreferrer">
+            <a href="/plan-du-site" target="_blank" rel="noopener noreferrer">
               Plan du site
             </a>
           </li>
           <li>
-            <a href="https://refugies.info/fr/auth" target="_blank" rel="noopener noreferrer">
+            <a href="/fr/auth" target="_blank" rel="noopener noreferrer">
               Connexion
             </a>
           </li>
           <li>
             <a
-              href="https://refugies.info/auth/inscription?email=mail@domaine.fr"
+              href="/auth/inscription?email=mail@domaine.fr"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -273,31 +262,23 @@ const DeclarationAccessibilite = () => {
             </a>
           </li>
           <li>
-            <a
-              href="https://refugies.info/auth/inscription/partenaire"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="/auth/inscription/partenaire" target="_blank" rel="noopener noreferrer">
               Créez votre compte (étape « Partenaire »)
             </a>
           </li>
           <li>
-            <a
-              href="https://refugies.info/auth/inscription/territoire"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="/auth/inscription/territoire" target="_blank" rel="noopener noreferrer">
               Créez votre compte (étape « Territoire »)
             </a>
           </li>
           <li>
-            <a href="https://refugies.info/recherche" target="_blank" rel="noopener noreferrer">
+            <a href="/recherche" target="_blank" rel="noopener noreferrer">
               Trouver une fiche d'information
             </a>
           </li>
           <li>
             <a
-              href="https://refugies.info/dispositif/5df76ead21431b004e139a04"
+              href="/dispositif/5df76ead21431b004e139a04"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -305,30 +286,22 @@ const DeclarationAccessibilite = () => {
             </a>
           </li>
           <li>
-            <a
-              href="https://refugies.info/demarche/5e189ed30742580052a332b6"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="/demarche/5e189ed30742580052a332b6" target="_blank" rel="noopener noreferrer">
               Demander la nationalité française
             </a>
           </li>
           <li>
-            <a
-              href="https://refugies.info/mission-et-impact"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="/mission-et-impact" target="_blank" rel="noopener noreferrer">
               Mission et impact
             </a>
           </li>
           <li>
-            <a href="https://refugies.info/publier" target="_blank" rel="noopener noreferrer">
+            <a href="/publier" target="_blank" rel="noopener noreferrer">
               Recensez vos actions !
             </a>
           </li>
           <li>
-            <a href="https://refugies.info/traduire" target="_blank" rel="noopener noreferrer">
+            <a href="/traduire" target="_blank" rel="noopener noreferrer">
               Aidez-nous à traduire !
             </a>
           </li>
@@ -338,7 +311,7 @@ const DeclarationAccessibilite = () => {
         <p>
           Si vous n'arrivez pas à accéder à un contenu ou à un service de ce site, vous pouvez nous
           contacter en nous écrivant à l'adresse email :{" "}
-          <a href="mailto:contact@refugies.info">contact@refugies.info</a>.
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
         <p>Nous nous engageons à vous répondre dans un délai de 2 jours ouvrés au plus tard.</p>
 
