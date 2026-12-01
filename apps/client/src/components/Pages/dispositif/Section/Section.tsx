@@ -36,7 +36,7 @@ import { markdownToReadableText, remarkRestoreHierarchy } from "@refugies-info/m
 import { useWindowSize } from "@refugies-info/ui";
 import { useTranslation } from "next-i18next";
 import type React from "react";
-import { useContext, useMemo } from "react";
+import { useContext, useMemo, useRef } from "react";
 import ReactMarkdown from "react-markdown";
 import { useSelector } from "react-redux";
 import remarkDirective from "remark-directive";
@@ -44,6 +44,8 @@ import remarkGfm from "remark-gfm";
 import { Header, Metadatas } from "~/components/Pages/dispositif";
 import { cn } from "~/lib/classname";
 import { getDispositifMarkdown } from "~/lib/dispositif";
+import { getDispositifSectionTitle } from "~/lib/getDispositifSectionTitle";
+import { getSectionsReadableText } from "~/lib/getReadableText";
 import {
   getDirectiveComponents,
   remarkDirectiveToComponent,
@@ -119,6 +121,8 @@ const Section = ({ sectionKey, contentType, className }: Props) => {
     [sectionKey, dispositif],
   );
 
+  const metadatasRef = useRef<HTMLDivElement>(null);
+
   /** In view mode, hide empty accordion sections (no content = nothing to show). */
   if (
     isViewMode &&
@@ -182,7 +186,7 @@ const Section = ({ sectionKey, contentType, className }: Props) => {
             {isViewMode && listenableContent && (
               <SectionButtons
                 id={sectionKey}
-                className="mb-6 md:hidden"
+                className="mb-6 lg:hidden"
                 content={listenableContent}
               />
             )}
@@ -220,6 +224,16 @@ const Section = ({ sectionKey, contentType, className }: Props) => {
         ) : (
           /* Non-"what" sections: title + collapsible accordions (RI only) */
           <>
+            {isViewMode && (
+              <SectionButtons
+                id={sectionKey}
+                className="mb-4 lg:hidden"
+                content={getSectionsReadableText(
+                  contentAccordions,
+                  t(getDispositifSectionTitle(sectionKey)),
+                )}
+              />
+            )}
             <SectionTitle titleKey={sectionKey} className="mb-8" />
             <Accordions
               content={contentAccordions}
@@ -235,7 +249,18 @@ const Section = ({ sectionKey, contentType, className }: Props) => {
        * On mobile/tablet (or high zoom ≥175%), it's shown inline below the "what" section.
        */}
       {(isMobile || isTablet || zoomLevel >= 175) && sectionKey === "what" && (
-        <Metadatas className="bg-white px-4 py-8 print:hidden" />
+        <div className="bg-white px-4 py-8 print:hidden">
+          {isViewMode && (
+            <SectionButtons
+              id="metadatas"
+              className="mb-4 lg:hidden"
+              content={() => metadatasRef.current?.innerText || ""}
+            />
+          )}
+          <div ref={metadatasRef}>
+            <Metadatas />
+          </div>
+        </div>
       )}
     </>
   );

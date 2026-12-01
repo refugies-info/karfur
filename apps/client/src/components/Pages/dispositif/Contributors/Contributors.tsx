@@ -1,14 +1,16 @@
 import { DispositifOrigin, RoleName } from "@refugies-info/api-types";
 import { useTranslation } from "next-i18next";
-import { useMemo } from "react";
+import { useContext, useMemo, useRef } from "react";
 import { useSelector } from "react-redux";
 import LinkedThemes from "~/components/Pages/dispositif/LinkedThemes";
+import SectionButtons from "~/components/Pages/dispositif/SectionButtons";
 import SourceCard from "~/components/Pages/dispositif/SourceCard";
 import {
   getCarifOrefCenterByLocation,
   getCarifOrefCenterByOriginId,
 } from "~/data/carifOrefCenters";
 import { selectedDispositifSelector } from "~/services/SelectedDispositif/selectedDispositif.selector";
+import PageContext from "~/utils/pageContext";
 import ContributorCard from "./ContributorCard";
 
 /**
@@ -17,6 +19,8 @@ import ContributorCard from "./ContributorCard";
 const Contributors = () => {
   const { t } = useTranslation();
   const dispositif = useSelector(selectedDispositifSelector);
+  const pageContext = useContext(PageContext);
+  const themesRef = useRef<HTMLDivElement>(null);
   const isImported = !!dispositif?.origin && dispositif.origin !== DispositifOrigin.RI;
   const carifOrefCenter = useMemo(
     () =>
@@ -36,7 +40,18 @@ const Contributors = () => {
 
   return (
     <div className="lg:bg-alt-blue-france lg:shadow-ri flex w-full flex-col p-4 lg:p-14 print:hidden">
-      <LinkedThemes className="mb-10 max-sm:mt-10" />
+      <div className="mb-10 max-sm:mt-10">
+        {pageContext.mode === "view" && dispositif?.theme && (
+          <SectionButtons
+            id="themes"
+            className="mb-4 lg:hidden"
+            content={() => themesRef.current?.innerText || ""}
+          />
+        )}
+        <div ref={themesRef}>
+          <LinkedThemes />
+        </div>
+      </div>
 
       {isImported && dispositif?.origin && (
         <SourceCard
