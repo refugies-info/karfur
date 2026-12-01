@@ -1,7 +1,6 @@
 import type { InfoSection } from "@refugies-info/api-types";
 import { getReadableText, getSectionReadableText } from "~/lib/getReadableText";
 
-/** A function is called when the reading starts, to read what is displayed then. */
 export type ReadableContent = InfoSection | string | (() => string);
 
 export const getPlayIcon = (isPlaying: boolean, isOpen: boolean) => {
