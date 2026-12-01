@@ -3,13 +3,13 @@ import Input from "@codegouvfr/react-dsfr/Input";
 import { RoleName, type SubscriptionRequest } from "@refugies-info/api-types";
 import { useWindowSize } from "@refugies-info/ui";
 import { useRouter } from "next/router";
-import { useTranslation } from "next-i18next";
 import { useState } from "react";
 import { getPath } from "routes";
 import DesktopRegisterImg from "~/assets/staticPages/publier/desktop-register.svg";
 import MobileRegisterImg from "~/assets/staticPages/publier/mobile-register.png";
 import { Title2 } from "~/components/Pages/staticPages/common/Title2";
 import Image from "~/components/UI/Image";
+import { SITE_NAME } from "~/constants/site";
 import { useAuth } from "~/hooks";
 import { handleApiError } from "~/lib/handleApiErrors";
 import { setLoginRedirect, setRegisterInfos } from "~/lib/loginRedirect";
@@ -28,7 +28,6 @@ interface Props {
 }
 
 const Register = (props: Props) => {
-  const { t } = useTranslation();
   const router = useRouter();
   const { isTablet } = useWindowSize();
   const { isAuth } = useAuth();
@@ -70,7 +69,7 @@ const Register = (props: Props) => {
         <>
           <Image
             src={MobileRegisterImg}
-            alt={`Mockup of ${t("Header.serviceName")}`}
+            alt={`Mockup of ${SITE_NAME}`}
             width={195}
             height={154}
             className="mx-auto mb-10"

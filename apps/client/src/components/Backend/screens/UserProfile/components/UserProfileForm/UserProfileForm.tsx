@@ -10,6 +10,7 @@ import { useAnnounceMessage } from "~/components/Accessibility/ScreenReaderAnnou
 import ErrorMessage from "~/components/UI/ErrorMessage";
 import FRLink from "~/components/UI/FRLink";
 import PasswordCriteriaLabel from "~/components/User/PasswordCriteriaLabel";
+import { SITE_NAME } from "~/constants/site";
 import { cls } from "~/lib/classname";
 import { isValidEmail, isValidPhone } from "~/lib/validateFields";
 import { getPasswordStrength } from "~/lib/validatePassword";
@@ -139,9 +140,7 @@ const UserProfileForm = ({ edition, setEdition }: Props) => {
         } else if (errorCode === "USERNAME_TAKEN") {
           setUsernameError("Ce nom d'utilisateur est déjà pris. Veuillez en choisir un autre.");
         } else if (errorCode === "EMAIL_TAKEN") {
-          setEmailError(
-            `Un compte ${t("Header.serviceName")} est déjà associé à cette adresse email.`,
-          );
+          setEmailError(`Un compte ${SITE_NAME} est déjà associé à cette adresse email.`);
         } else {
           throw new Error("Une erreur est survenue. Veuillez réessayer");
         }

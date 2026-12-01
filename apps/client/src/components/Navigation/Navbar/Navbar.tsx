@@ -12,6 +12,7 @@ import { assetsOnServer } from "~/assets/assetsOnServer";
 import useBackendNavigation from "~/components/Backend/Navigation/useBackendNavigation";
 import { QuickAccessMenu } from "~/components/Navigation/Navbar/QuickAccessMenu/QuickAccessMenu";
 import Image from "~/components/UI/Image";
+import { SITE_NAME } from "~/constants/site";
 import { useEditionMode, useLocale } from "~/hooks";
 import { cn } from "~/lib/classname";
 import { Event } from "~/lib/tracking";
@@ -203,14 +204,14 @@ const Navbar = () => {
         }
         homeLinkProps={{
           href: "/",
-          title: `Accueil - ${t("Header.serviceName", "Vivre en France")}`,
+          title: `Accueil - ${SITE_NAME}`,
         }}
         operatorLogo={{
           alt: "",
           imgUrl: "/images/logoRI.svg",
           orientation: "horizontal",
         }}
-        serviceTitle={t("Header.serviceName", "Vivre en France")}
+        serviceTitle={SITE_NAME}
         serviceTagline={t(
           "Header.serviceTagline",
           "S’informer, s’orienter et s’intégrer en France",

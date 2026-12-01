@@ -1,7 +1,7 @@
 import Head from "next/head";
 import { type NextRouter, useRouter } from "next/router";
-import { useTranslation } from "next-i18next";
 import { getPath, type PathNames } from "routes";
+import { SITE_NAME } from "~/constants/site";
 import { useLocale } from "~/hooks";
 import { getBaseUrl } from "~/lib/getBaseUrl";
 
@@ -39,8 +39,7 @@ const SEO = (props: Props) => {
   const prefixTitle = props.title ? `${props.title} - ` : "";
   const router = useRouter();
   const locale = useLocale();
-  const { t } = useTranslation();
-  const serviceName = t("Header.serviceName", "Vivre en France");
+  const serviceName = SITE_NAME;
 
   return (
     <Head>

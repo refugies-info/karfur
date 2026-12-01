@@ -1,7 +1,6 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import { ContentType, DispositifStatus } from "@refugies-info/api-types";
 import { useRouter } from "next/router";
-import { useTranslation } from "next-i18next";
 import { useCallback, useState } from "react";
 import { useSelector } from "react-redux";
 import { useToggle } from "react-use";
@@ -14,6 +13,7 @@ import BaseModal from "~/components/UI/BaseModal";
 import Button from "~/components/UI/Button";
 import EVAIcon from "~/components/UI/EVAIcon/EVAIcon";
 import Image from "~/components/UI/Image";
+import { SITE_NAME } from "~/constants/site";
 import { useLocale } from "~/hooks";
 import { selectedDispositifSelector } from "~/services/SelectedDispositif/selectedDispositif.selector";
 import API from "~/utils/API";
@@ -22,7 +22,6 @@ import Status from "../Status";
 import styles from "./StructureReceiveDispositif.module.scss";
 
 const StructureReceiveDispositif = () => {
-  const { t } = useTranslation();
   const [receiveDispositif, setReceiveDispositif] = useState<boolean | null>(null);
   const [showModal, toggleModal] = useToggle(false);
   const dispositif = useSelector(selectedDispositifSelector);
@@ -72,7 +71,7 @@ const StructureReceiveDispositif = () => {
         <strong>{dispositif?.creatorId?.username || "Un utilisateur"}</strong> a proposé cette fiche
         et a indiqué que votre structure porte ce dispositif. En cochant « Oui », vous pourrez
         modifier et valider la fiche. Si vous cochez « Non », elle ne sera jamais publiée sur le
-        site de {t("Header.serviceName")}.
+        site de {SITE_NAME}.
       </p>
 
       <div>

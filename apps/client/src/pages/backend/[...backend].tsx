@@ -2,7 +2,6 @@ import { RoleName } from "@refugies-info/api-types";
 import { isInBrowser } from "@refugies-info/ui";
 import { createBrowserHistory } from "history";
 import { useRouter } from "next/router";
-import { useTranslation } from "next-i18next";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Route, Router, Switch } from "react-router-dom";
@@ -11,6 +10,7 @@ import { getPath } from "routes";
 import { type BackendRouteType, backendRoutes } from "~/components/Backend/screens/routes";
 import UnauthorizedAccess from "~/components/Navigation/UnauthorizedAccess/UnauthorizedAccess";
 import SEO from "~/components/Seo";
+import { SITE_NAME } from "~/constants/site";
 import { useAuth } from "~/hooks";
 import useRouterLocale from "~/hooks/useRouterLocale";
 import { defaultStaticProps } from "~/lib/getDefaultStaticProps";
@@ -36,7 +36,6 @@ const Redirect = () => {
 };
 
 const Backend = () => {
-  const { t } = useTranslation();
   const user = useSelector(userSelector);
   const isLoading = useSelector(isLoadingSelector(LoadingStatusKey.FETCH_USER));
   const dispatch = useDispatch();
@@ -102,7 +101,7 @@ const Backend = () => {
                   exact={route.exact}
                   render={() =>
                     isAuthorized(route) ? (
-                      <route.component title={`${route.name} - ${t("Header.serviceName")}`} />
+                      <route.component title={`${route.name} - ${SITE_NAME}`} />
                     ) : (
                       <UnauthorizedAccess />
                     )

@@ -13,6 +13,7 @@ import { useAsyncFn, useToggle } from "react-use";
 import Button from "~/components/UI/Button";
 import Camembert from "~/components/UI/Camembert";
 import EVAIcon from "~/components/UI/EVAIcon/EVAIcon";
+import { SITE_NAME } from "~/constants/site";
 import { useUser } from "~/hooks";
 import type { Progress } from "~/hooks/dispositif";
 import { cls } from "~/lib/classname";
@@ -96,7 +97,7 @@ const CustomNavbarTranslate = (props: Props) => {
     }
     return {
       title: "La publication n'a pas pu aboutir",
-      description: `Votre traduction est bien enregistrée, mais elle n'a pas été publiée. Signalez-le à l'équipe ${t("Header.serviceName")} en précisant le nom de la fiche et la langue.`,
+      description: `Votre traduction est bien enregistrée, mais elle n'a pas été publiée. Signalez-le à l'équipe ${SITE_NAME} en précisant le nom de la fiche et la langue.`,
     };
   }, [publishError, t]);
 

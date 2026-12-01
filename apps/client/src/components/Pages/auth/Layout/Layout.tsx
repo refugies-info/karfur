@@ -7,6 +7,7 @@ import PartnersLogos from "~/assets/auth/partners-logo.png";
 import RatingStars from "~/assets/auth/rating-stars.svg";
 import AuthNavbar from "~/components/Navigation/AuthNavbar";
 import Image from "~/components/UI/Image";
+import { SITE_NAME } from "~/constants/site";
 import { useChangeLanguage, useLocale, useRTL } from "~/hooks";
 import { cls } from "~/lib/classname";
 import styles from "./Layout.module.scss";
@@ -87,8 +88,7 @@ const Layout = (props: Props) => {
 
               <div className={cls(styles.right_content, "w-[480px] max-lg:w-full")}>
                 <p className={styles.chapo}>
-                  Plus de 100 000 réfugiés et 2 000 professionnels ont adopté{" "}
-                  {t("Header.serviceName")}&nbsp;!
+                  Plus de 100 000 réfugiés et 2 000 professionnels ont adopté {SITE_NAME}&nbsp;!
                 </p>
                 <div className={styles.rating}>
                   <Image

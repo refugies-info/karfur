@@ -1,9 +1,10 @@
 import { Header } from "@codegouvfr/react-dsfr/Header";
 import { useTranslation } from "next-i18next";
+import { SITE_NAME } from "~/constants/site";
 
 const AuthNavbar = () => {
   const { t } = useTranslation();
-  const serviceName = t("Header.serviceName", "Vivre en France");
+  const serviceName = SITE_NAME;
 
   return (
     <Header

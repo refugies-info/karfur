@@ -3,6 +3,7 @@ import { frenchLevelFilter } from "data/searchFilters";
 import { useTranslation } from "next-i18next";
 import type { FiltersState } from "~/components/Pages/learnFrench/FiltersSidebar";
 import Image from "~/components/UI/Image";
+import { SITE_NAME } from "~/constants/site";
 import { SHORT_TEXT_ALLOWED_TAGS, useSanitizedContent } from "~/hooks";
 import useLocale from "~/hooks/useLocale";
 import { getCommitmentText, getFrequencyText, getPriceText } from "~/lib/dispositif";
@@ -174,7 +175,7 @@ export const PrintableCourseList = (props: Props) => {
         <h1 className="text-h3 mb-0 font-bold">{t("LearnFrench.hero_title")}</h1>
         <div className="flex items-center gap-2">
           <Image src="/images/logoRI.svg" alt="" width={32} height={32} priority />
-          <span className="text-lg font-bold">{t("Header.serviceName", "Vivre en France")}</span>
+          <span className="text-lg font-bold">{SITE_NAME}</span>
         </div>
       </div>
 
