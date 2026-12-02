@@ -162,7 +162,6 @@ const App = ({ Component, ...pageProps }: AppPropsWithLayout) => {
   );
 };
 
-// The brand is not translated: locales reference it as {{siteName}}.
 const i18nConfig = {
   ...nextI18NextConfig,
   interpolation: { ...nextI18NextConfig.interpolation, defaultVariables: { siteName: SITE_NAME } },
