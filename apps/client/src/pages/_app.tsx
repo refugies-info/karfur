@@ -24,12 +24,14 @@ import {
   ToastPresenceProvider,
   ToastViewportWhenNeeded,
 } from "~/components/UI/Toast/ToastPresence";
+import { SITE_NAME } from "~/constants/site";
 import { useRouteAnnouncement, useRTL, useScrollToAnchor } from "~/hooks";
 import { useConsent } from "~/hooks/useConsentContext";
 import { isContentPage } from "~/lib/isContentPage";
 import { Event, initGA } from "~/lib/tracking";
 import { wrapper } from "~/services/configureStore";
 import type { PageOptions } from "~/types/interface";
+import nextI18NextConfig from "../../next-i18next.config";
 
 // Synchronise la langue de react-dsfr (libellés du bandeau cookies, etc.) avec
 // la locale du routeur. DSFR fournit fr/en et retombe sur fr pour les autres.
@@ -160,4 +162,10 @@ const App = ({ Component, ...pageProps }: AppPropsWithLayout) => {
   );
 };
 
-export default withDsfr(appWithTranslation(App));
+// The brand is not translated: locales reference it as {{siteName}}.
+const i18nConfig = {
+  ...nextI18NextConfig,
+  interpolation: { ...nextI18NextConfig.interpolation, defaultVariables: { siteName: SITE_NAME } },
+};
+
+export default withDsfr(appWithTranslation(App, i18nConfig));

@@ -47,7 +47,7 @@ const FreeResources = () => {
         <Link href="https://kit.refugies.info/" target="_blank" rel="noopener noreferrer">
           <Image
             src={FreeResourcesImg}
-            alt={t("Homepage.ressourcesImgAlt", "Kit de communication de $t(Header.serviceName)")}
+            alt={t("Homepage.ressourcesImgAlt", "Kit de communication de {{siteName}}")}
             width={576}
             height={362}
           />
