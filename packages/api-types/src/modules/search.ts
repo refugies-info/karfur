@@ -1,5 +1,5 @@
 /**
- * @url GET /search/update-index
+ * @url POST /search/update-index
  */
 export interface UpdateIndexResponse {
   added: number;
