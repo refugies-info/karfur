@@ -12,6 +12,7 @@ import { assetsOnServer } from "~/assets/assetsOnServer";
 import useBackendNavigation from "~/components/Backend/Navigation/useBackendNavigation";
 import { QuickAccessMenu } from "~/components/Navigation/Navbar/QuickAccessMenu/QuickAccessMenu";
 import Image from "~/components/UI/Image";
+import { SITE_NAME } from "~/constants/site";
 import { useEditionMode, useLocale } from "~/hooks";
 import { cn } from "~/lib/classname";
 import { Event } from "~/lib/tracking";
@@ -203,15 +204,18 @@ const Navbar = () => {
         }
         homeLinkProps={{
           href: "/",
-          title: "Accueil - Réfugiés.info",
+          title: `Accueil - ${SITE_NAME}`,
         }}
         operatorLogo={{
           alt: "",
           imgUrl: "/images/logo-vef.svg",
           orientation: "horizontal",
         }}
-        serviceTitle={t("Header.serviceName", "Réfugiés.info")}
-        serviceTagline={t("Header.serviceTagline", "L'information pour les réfugiés en France")}
+        serviceTitle={SITE_NAME}
+        serviceTagline={t(
+          "Header.serviceTagline",
+          "S’informer, s’orienter et s’intégrer en France",
+        )}
         quickAccessItems={quickAccessMenu}
         navigation={navigationItems}
         className={cn(styles.navBar, "print:hidden")}

@@ -10,6 +10,7 @@ import { getPath } from "routes";
 import { type BackendRouteType, backendRoutes } from "~/components/Backend/screens/routes";
 import UnauthorizedAccess from "~/components/Navigation/UnauthorizedAccess/UnauthorizedAccess";
 import SEO from "~/components/Seo";
+import { SITE_NAME } from "~/constants/site";
 import { useAuth } from "~/hooks";
 import useRouterLocale from "~/hooks/useRouterLocale";
 import { defaultStaticProps } from "~/lib/getDefaultStaticProps";
@@ -100,7 +101,7 @@ const Backend = () => {
                   exact={route.exact}
                   render={() =>
                     isAuthorized(route) ? (
-                      <route.component title={route.name} />
+                      <route.component title={`${route.name} - ${SITE_NAME}`} />
                     ) : (
                       <UnauthorizedAccess />
                     )
