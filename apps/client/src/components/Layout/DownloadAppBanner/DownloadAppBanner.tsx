@@ -34,7 +34,7 @@ const DownloadAppBanner = () => {
   return (
     <div className={styles.container + " print:hidden"}>
       <div className="flex items-center">
-        <Image src="/images/logo-navbar-ri.svg" width="40" height="40" alt="" />
+        <Image src="/images/logo-navbar-vef.svg" width="40" height="40" alt="" />
         <div className="ms-2">
           <div className={styles.brand}>Réfugiés.info</div>
           <div>{t("Dispositif.freeApp")}</div>
