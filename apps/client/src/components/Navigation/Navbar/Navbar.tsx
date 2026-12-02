@@ -207,7 +207,7 @@ const Navbar = () => {
         }}
         operatorLogo={{
           alt: "",
-          imgUrl: "/images/logoRI.svg",
+          imgUrl: "/images/logo-vef.svg",
           orientation: "horizontal",
         }}
         serviceTitle={t("Header.serviceName", "Réfugiés.info")}

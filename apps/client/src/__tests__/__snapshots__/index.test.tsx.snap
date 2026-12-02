@@ -4630,7 +4630,7 @@ exports[`homepage renders homepage 1`] = `
             decoding="async"
             height="72"
             loading="lazy"
-            src="/images/logoRI.svg"
+            src="/images/logo-vef.svg"
             style="color: transparent;"
             width="72"
           />

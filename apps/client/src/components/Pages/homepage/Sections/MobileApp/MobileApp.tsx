@@ -96,7 +96,7 @@ const MobileApp = () => {
       </div>
       <div className="">
         <div className="mb-6 flex items-center gap-6">
-          <Image src="/images/logoRI.svg" width={72} height={72} alt="" />
+          <Image src="/images/logo-vef.svg" width={72} height={72} alt="" />
           <p className="m-0 flex flex-col gap-2 font-medium">
             <span
               aria-label={t("MobileApp.rankingLabel", "Note : 5 sur 5")}

@@ -11,7 +11,7 @@ interface Props {
 }
 
 const defaultTitle = "Réfugiés.info";
-const defaultImage = "/images/og-image-refugies.jpg";
+const defaultImage = "/images/og-image-vef.jpg";
 
 const getAlternateLocales = (
   locales: readonly string[] | undefined,

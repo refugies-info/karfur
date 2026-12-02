@@ -17,7 +17,7 @@ const AuthNavbar = () => {
       operatorLogo={{
         // Decorative: the service title next to it already reads "Réfugiés.info" (RGAA 1.2).
         alt: "",
-        imgUrl: "/images/logo-navbar-ri.svg",
+        imgUrl: "/images/logo-navbar-vef.svg",
         orientation: "horizontal",
       }}
       serviceTitle="Réfugiés.info"
