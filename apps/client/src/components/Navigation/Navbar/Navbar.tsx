@@ -208,7 +208,7 @@ const Navbar = () => {
         }}
         operatorLogo={{
           alt: "",
-          imgUrl: "/images/logoRI.svg",
+          imgUrl: "/images/logo-vef.svg",
           orientation: "horizontal",
         }}
         serviceTitle={SITE_NAME}

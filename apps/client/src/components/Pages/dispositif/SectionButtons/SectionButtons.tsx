@@ -1,7 +1,6 @@
 "use client";
 import Button from "@codegouvfr/react-dsfr/Button";
 import Tooltip from "@codegouvfr/react-dsfr/Tooltip";
-import type { InfoSection } from "@refugies-info/api-types";
 import { useWindowSize } from "@refugies-info/ui";
 import { hasTTSAvailable } from "data/activatedLanguages";
 import { useTranslation } from "next-i18next";
@@ -13,12 +12,12 @@ import { cn } from "~/lib/classname";
 import { pauseAudio, readAudio, resumeAudio } from "~/lib/readAudio";
 import { Event } from "~/lib/tracking";
 import { selectedDispositifSelector } from "~/services/SelectedDispositif/selectedDispositif.selector";
-import { getTextToRead } from "./functions";
+import { getTextToRead, type ReadableContent } from "./functions";
 import ReactionModal from "./ReactionModal";
 
 interface Props {
   id: string;
-  content: InfoSection | string;
+  content: ReadableContent;
   className?: string;
 }
 

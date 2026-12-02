@@ -1,5 +1,6 @@
 import SEO from "~/components/Seo";
 import EVAIcon from "~/components/UI/EVAIcon/EVAIcon";
+import { CONTACT_EMAIL, SITE_DOMAIN, SITE_NAME } from "~/constants/site";
 import { defaultStaticProps } from "~/lib/getDefaultStaticProps";
 import styles from "~/scss/pages/declaration-accessibilite.module.scss";
 
@@ -52,9 +53,9 @@ const DeclarationAccessibilite = () => {
 
         <h2>Engagements d'accessibilité numérique</h2>
         <p>
-          Réfugiés.info s'engage à rendre accessibles ses sites web (internet, intranet et
-          extranet), ses applications mobiles, ses progiciels et son mobilier urbain numérique
-          conformément à l'
+          La Direction générale des étrangers en France s'engage à rendre accessibles ses sites web
+          (internet, intranet et extranet), ses applications mobiles, ses progiciels et son mobilier
+          urbain numérique conformément à l'
           <a
             href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037388867"
             target="_blank"
@@ -71,16 +72,15 @@ const DeclarationAccessibilite = () => {
           de mise en accessibilité ainsi que le plan d'action qui en découle.
         </p>
 
-        <h2>Déclaration de conformité au RGAA</h2>
         <p>
           Cette déclaration s'applique au site{" "}
-          <a href="https://refugies.info/" target="_blank" rel="noopener noreferrer">
-            « refugies.info »
+          <a href={`https://${SITE_DOMAIN}/`} target="_blank" rel="noopener noreferrer">
+            « {SITE_DOMAIN} »
           </a>
           .
         </p>
 
-        <h3>État de conformité</h3>
+        <h2>État de conformité</h2>
         <p>
           Le présent site est totalement conforme au{" "}
           <a
@@ -112,7 +112,7 @@ const DeclarationAccessibilite = () => {
           </li>
         </ul>
         <p>
-          À la suite de phases correctives menées par les équipes du site Réfugiés.info et d'un
+          À la suite de phases correctives menées par les équipes du site {SITE_NAME} et d'un
           contre-audit réalisé en novembre 2026 par la société Ideance, ce dernier révèle que, sur
           l'échantillon, le taux de conformité global est désormais de 100 %.
         </p>
@@ -129,16 +129,12 @@ const DeclarationAccessibilite = () => {
         </p>
         <p>Ces éventuelles évolutions seront analysées lors du prochain audit du site.</p>
 
-        <h3>Contenus non accessibles</h3>
+        <h2>Contenus non accessibles</h2>
 
-        <h4>Contenus non soumis à l'obligation d'accessibilité</h4>
+        <h3>Contenus non soumis à l'obligation d'accessibilité</h3>
         <p>
           La carte interactive « Leaflet », présente dans la section « Lieu d'accueil » de la page «
-          <a
-            href="https://refugies.info/dispositif/5df76ead21431b004e139a04"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href="/dispositif/5df76ead21431b004e139a04" target="_blank" rel="noopener noreferrer">
             Apprendre le français du code de la route
           </a>
           », a été exemptée.
@@ -149,9 +145,9 @@ const DeclarationAccessibilite = () => {
           autre forme numérique accessible.
         </p>
 
-        <h3>Remarques complémentaires</h3>
+        <h2>Remarques complémentaires</h2>
 
-        <h4>Validité du code source généré</h4>
+        <h3>Validité du code source généré</h3>
         <p>
           Le code source généré des pages du site n'est pas totalement valide selon le type de
           document spécifié.
@@ -171,14 +167,10 @@ const DeclarationAccessibilite = () => {
           du code source généré sont couverts par d'autres critères du RGAA.
         </p>
 
-        <h4>Création de compte : critère 7.5</h4>
+        <h3>Création de compte : critère 7.5</h3>
         <p>
           Au sein de la première étape «{" "}
-          <a
-            href="https://refugies.info/auth/inscription/partenaire"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href="/auth/inscription/partenaire" target="_blank" rel="noopener noreferrer">
             Créez votre compte (étape "Choix du partenaire")
           </a>
           », le titre « Étape N sur X » est dynamiquement mis à jour selon la sélection du
@@ -190,9 +182,9 @@ const DeclarationAccessibilite = () => {
           apporterait plus de confusion que d'amélioration.
         </p>
 
-        <h4>Éléments de tiers non audités</h4>
+        <h3>Éléments de tiers non audités</h3>
 
-        <h5>Chatbot</h5>
+        <h4>Chatbot</h4>
         <p>Le chatbot d'aide n'a pas fait l'objet d'un audit complet et détaillé.</p>
         <p>
           Il a toutefois été vérifié que son utilisation est bien possible avec différentes
@@ -203,15 +195,15 @@ const DeclarationAccessibilite = () => {
           disposition, notamment via la section « Retour d'information et contact » de la présente
           page, ainsi que le{" "}
           <a href="https://help.refugies.info/fr/" target="_blank" rel="noopener noreferrer">
-            centre d'aide de Réfugiés.info
+            centre d'aide de {SITE_NAME}
           </a>
           .
         </p>
 
-        <h3>Établissement de cette déclaration</h3>
+        <h2>Établissement de cette déclaration</h2>
         <p>Cette déclaration a été établie le 17 novembre 2026.</p>
 
-        <h4>Technologies utilisées pour la réalisation du site</h4>
+        <h3>Technologies utilisées pour la réalisation du site</h3>
         <ul>
           <li>HTML5.</li>
           <li>ARIA.</li>
@@ -219,7 +211,7 @@ const DeclarationAccessibilite = () => {
           <li>JavaScript.</li>
         </ul>
 
-        <h4>Environnement de test</h4>
+        <h3>Environnement de test</h3>
         <p>
           Les tests ont été effectués avec les combinaisons de navigateur web et lecteur d'écran
           suivantes :
@@ -231,42 +223,38 @@ const DeclarationAccessibilite = () => {
           <li>Safari et VoiceOver sous iOS 26.2.1.</li>
         </ul>
 
-        <h4>Outils pour évaluer l'accessibilité</h4>
+        <h3>Outils pour évaluer l'accessibilité</h3>
         <ul>
           <li>Colour Contrast Analyser.</li>
           <li>Outils de développement Firefox.</li>
           <li>Web Developer (extension Firefox).</li>
         </ul>
 
-        <h4>Pages du site ayant fait l'objet de la vérification de conformité</h4>
+        <h3>Pages du site ayant fait l'objet de la vérification de conformité</h3>
         <ul>
           <li>
-            <a href="https://refugies.info/" target="_blank" rel="noopener noreferrer">
+            <a href="/" target="_blank" rel="noopener noreferrer">
               Accueil
             </a>
           </li>
           <li>
-            <a
-              href="https://refugies.info/mentions-legales"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="/mentions-legales" target="_blank" rel="noopener noreferrer">
               Mentions légales
             </a>
           </li>
           <li>
-            <a href="https://refugies.info/plan-du-site" target="_blank" rel="noopener noreferrer">
+            <a href="/plan-du-site" target="_blank" rel="noopener noreferrer">
               Plan du site
             </a>
           </li>
           <li>
-            <a href="https://refugies.info/fr/auth" target="_blank" rel="noopener noreferrer">
+            <a href="/fr/auth" target="_blank" rel="noopener noreferrer">
               Connexion
             </a>
           </li>
           <li>
             <a
-              href="https://refugies.info/auth/inscription?email=mail@domaine.fr"
+              href="/auth/inscription?email=mail@domaine.fr"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -274,31 +262,23 @@ const DeclarationAccessibilite = () => {
             </a>
           </li>
           <li>
-            <a
-              href="https://refugies.info/auth/inscription/partenaire"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="/auth/inscription/partenaire" target="_blank" rel="noopener noreferrer">
               Créez votre compte (étape « Partenaire »)
             </a>
           </li>
           <li>
-            <a
-              href="https://refugies.info/auth/inscription/territoire"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="/auth/inscription/territoire" target="_blank" rel="noopener noreferrer">
               Créez votre compte (étape « Territoire »)
             </a>
           </li>
           <li>
-            <a href="https://refugies.info/recherche" target="_blank" rel="noopener noreferrer">
+            <a href="/recherche" target="_blank" rel="noopener noreferrer">
               Trouver une fiche d'information
             </a>
           </li>
           <li>
             <a
-              href="https://refugies.info/dispositif/5df76ead21431b004e139a04"
+              href="/dispositif/5df76ead21431b004e139a04"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -306,44 +286,36 @@ const DeclarationAccessibilite = () => {
             </a>
           </li>
           <li>
-            <a
-              href="https://refugies.info/demarche/5e189ed30742580052a332b6"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="/demarche/5e189ed30742580052a332b6" target="_blank" rel="noopener noreferrer">
               Demander la nationalité française
             </a>
           </li>
           <li>
-            <a
-              href="https://refugies.info/mission-et-impact"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="/mission-et-impact" target="_blank" rel="noopener noreferrer">
               Mission et impact
             </a>
           </li>
           <li>
-            <a href="https://refugies.info/publier" target="_blank" rel="noopener noreferrer">
+            <a href="/publier" target="_blank" rel="noopener noreferrer">
               Recensez vos actions !
             </a>
           </li>
           <li>
-            <a href="https://refugies.info/traduire" target="_blank" rel="noopener noreferrer">
+            <a href="/traduire" target="_blank" rel="noopener noreferrer">
               Aidez-nous à traduire !
             </a>
           </li>
         </ul>
 
-        <h3>Retour d'information et contact</h3>
+        <h2>Retour d'information et contact</h2>
         <p>
           Si vous n'arrivez pas à accéder à un contenu ou à un service de ce site, vous pouvez nous
           contacter en nous écrivant à l'adresse email :{" "}
-          <a href="mailto:contact@refugies.info">contact@refugies.info</a>.
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
         <p>Nous nous engageons à vous répondre dans un délai de 2 jours ouvrés au plus tard.</p>
 
-        <h3>Voies de recours</h3>
+        <h2>Voies de recours</h2>
         <ol>
           <li>
             Vous avez identifié sur ce site web un ou plusieurs manquement(s) à la réglementation
@@ -355,7 +327,7 @@ const DeclarationAccessibilite = () => {
         </ol>
         <p>Alors vous avez la possibilité de :</p>
 
-        <h4>Contacter l'Arcom</h4>
+        <h3>Contacter l'Arcom</h3>
         <p>
           Afin de signaler un ou plusieurs manquement(s) à la réglementation relative à
           l'accessibilité numérique, rendez-vous sur la page «{" "}
@@ -369,7 +341,7 @@ const DeclarationAccessibilite = () => {
           » du site web de l'Arcom.
         </p>
 
-        <h4>Saisir le Défenseur des droits</h4>
+        <h3>Saisir le Défenseur des droits</h3>
         <p>
           Pour faire valoir vos droits relatifs à des défauts d'accessibilité que vous avez
           rencontrés :
@@ -421,7 +393,7 @@ const DeclarationAccessibilite = () => {
             className={styles.icon}
             aria-hidden="true"
           />
-          Mise à jour : <span className="text-default-success">17 novembre 2026</span>
+          Mise à jour : <span className="text-default-success">26 novembre 2026</span>
         </p>
       </div>
     </div>
