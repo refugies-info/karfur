@@ -29,7 +29,7 @@ cloudinary.config({
 
 const app = express();
 // Database
-mongoose.set("debug", true);
+mongoose.set("debug", process.env.NODE_ENV !== "production");
 mongoose.set("strictQuery", true);
 const db_path = MONGODB_URI;
 
