@@ -1,5 +1,6 @@
 import { UserStatus } from "@refugies-info/api-types";
 import { type ObjectId, type User, UserModel } from "@refugies-info/mongo";
+import crypto from "crypto";
 import type { Request } from "express";
 import jwt from "jwt-simple";
 import { AuthenticationError, UnauthorizedError } from "~/errors";
@@ -21,6 +22,16 @@ const getUserFromToken = async (token: string): Promise<User | null> => {
   if (!user || user.status === UserStatus.DELETED) return null;
   if ((payload.tokenVersion ?? 0) !== (user.tokenVersion ?? 0)) return null;
   return user;
+};
+
+const isValidCronToken = (token: unknown): boolean => {
+  const expected = process.env.CRON_TOKEN;
+  if (!expected || typeof token !== "string") return false;
+  const received = Buffer.from(token);
+  const expectedBuffer = Buffer.from(expected);
+  return (
+    received.length === expectedBuffer.length && crypto.timingSafeEqual(received, expectedBuffer)
+  );
 };
 
 export async function expressAuthentication(
@@ -48,7 +59,7 @@ export async function expressAuthentication(
 
   if (securityName === "fromCron") {
     const cronToken = request.body?.query?.cronToken;
-    if (!cronToken && cronToken !== process.env.CRON_TOKEN)
+    if (!isValidCronToken(cronToken))
       throw new UnauthorizedError("[authentication] Must only run from cron", undefined, logData);
   }
 

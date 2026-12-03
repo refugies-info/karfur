@@ -46,6 +46,7 @@ interface Props {
   setSelectedCity: React.Dispatch<React.SetStateAction<string>>;
   selectedDepartment: string;
   setSelectedDepartment: React.Dispatch<React.SetStateAction<string>>;
+  onRemove?: () => void;
 }
 
 export const FilterCityComponent = ({
@@ -53,6 +54,7 @@ export const FilterCityComponent = ({
   setSelectedCity,
   selectedDepartment,
   setSelectedDepartment,
+  onRemove,
 }: Props) => {
   const theme = useTheme();
   const [enteredText, setEnteredText] = React.useState("");
@@ -207,7 +209,13 @@ export const FilterCityComponent = ({
         {isGeolocLoading && <ActivityIndicator color={styles.colors.grey60} />}
         {!!selectedCity && !!selectedDepartment && (
           <RTLView>
-            <Tag onRemove={resetData} accessibilityLabel={t("global.reinitialize")}>
+            <Tag
+              onRemove={() => {
+                resetData();
+                onRemove?.();
+              }}
+              accessibilityLabel={t("global.reinitialize")}
+            >
               {selectedCity + " (" + selectedDepartment + ")"}
             </Tag>
           </RTLView>

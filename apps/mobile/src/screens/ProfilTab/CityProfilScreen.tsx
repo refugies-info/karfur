@@ -7,6 +7,7 @@ import { FilterCityComponent } from "~/components/Geoloc/FilterCityComponent";
 import { useTranslationWithRTL } from "~/hooks/useTranslationWithRTL";
 import {
   removeUserLocalizedWarningHiddenActionCreator,
+  removeUserLocationActionCreator,
   saveUserLocationActionCreator,
 } from "~/services/redux/User/user.actions";
 import { userLocationSelector } from "~/services/redux/User/user.selectors";
@@ -56,6 +57,10 @@ export const CityProfilScreen = ({
           selectedDepartment={selectedDepartment}
           setSelectedCity={setSelectedCity}
           setSelectedDepartment={setSelectedDepartment}
+          onRemove={() => {
+            dispatch(removeUserLocationActionCreator(true));
+            dispatch(removeUserLocalizedWarningHiddenActionCreator());
+          }}
         />
       </Rows>
     </Page>
