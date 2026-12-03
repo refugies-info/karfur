@@ -5,8 +5,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { useTheme } from "styled-components/native";
 import { Page } from "~/components";
 import { FilterAgeComponent } from "~/components/Profil/FilterAgeComponent";
+import { RemoveInformationButton } from "~/components/Profil/RemoveInformationButton";
 import { useTranslationWithRTL } from "~/hooks/useTranslationWithRTL";
-import { saveUserAgeActionCreator } from "~/services/redux/User/user.actions";
+import {
+  removeUserAgeActionCreator,
+  saveUserAgeActionCreator,
+} from "~/services/redux/User/user.actions";
 import { userAgeSelector } from "~/services/redux/User/user.selectors";
 import type { ProfileParamList } from "~/types/navigation";
 
@@ -31,6 +35,11 @@ export const AgeProfilScreen = ({
     return navigation.goBack();
   };
 
+  const onRemoveAge = () => {
+    dispatch(removeUserAgeActionCreator(true));
+    navigation.goBack();
+  };
+
   return (
     <Page
       headerTitle={t("profile_screens.age", "Âge")}
@@ -39,6 +48,7 @@ export const AgeProfilScreen = ({
       headerBackgroundColor={theme.colors.dsfr_backgroundBlue}
     >
       <FilterAgeComponent selectedAge={selectedAge} onAgeClick={onValidateAge} />
+      {!!userAge && <RemoveInformationButton onPress={onRemoveAge} />}
     </Page>
   );
 };

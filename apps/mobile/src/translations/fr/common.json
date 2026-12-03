@@ -51,6 +51,7 @@
     "french_level_c": "Je parle couramment"
   },
   "profile_screens": {
+    "remove_information": "Supprimer cette information",
     "reinit_app_button": "Réinitialiser l'application",
     "my_profile": "Mes informations",
     "my_language": "Langue",

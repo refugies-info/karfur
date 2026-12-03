@@ -51,6 +51,7 @@
     "french_level_c": "I speak French fluently"
   },
   "profile_screens": {
+    "remove_information": "Delete this information",
     "reinit_app_button": "Delete my information and start again",
     "my_profile": "My information",
     "my_language": "Language",
