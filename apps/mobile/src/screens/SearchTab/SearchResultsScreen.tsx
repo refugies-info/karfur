@@ -67,12 +67,12 @@ export const SearchResultsScreen = ({ navigation }: Props) => {
         indexName={Config.algoliaIndex}
         initialUiState={{
           [Config.algoliaIndex]: {
-            hitsPerPage: 10,
             query: searchInputValue,
           },
         }}
       >
         <Configure
+          hitsPerPage={50}
           restrictSearchableAttributes={searchableAttributes}
           queryLanguages={queryLanguages}
           clickAnalytics
@@ -91,7 +91,6 @@ export const SearchResultsScreen = ({ navigation }: Props) => {
             <InfiniteHits
               navigation={navigation}
               selectedLanguage={currentI18nCode}
-              query={searchInputValue}
               nbContents={nbContents}
             />
           </View>

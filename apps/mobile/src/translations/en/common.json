@@ -51,6 +51,7 @@
     "french_level_c": "I speak French fluently"
   },
   "profile_screens": {
+    "remove_information": "Delete this information",
     "reinit_app_button": "Delete my information and start again",
     "my_profile": "My information",
     "my_language": "Language",
@@ -232,8 +233,8 @@
     "most_searched_content": "Most searched files",
     "themes": "Themes",
     "results": "{{nbResults}} results",
-    "no_result": "Impossible to find « {{search}} »",
-    "try_new_search": "Try again, check the spelling or use another keyword."
+    "no_result": "Oops! There are no results for your search criteria.",
+    "try_new_search": "Change the information you entered in your profile (city, age, French level) or check the spelling of the keyword."
   },
   "about_screen": {
     "about_us": "Who are we?",

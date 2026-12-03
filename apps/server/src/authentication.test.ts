@@ -58,3 +58,43 @@ describe("expressAuthentication jwt", () => {
     ).resolves.toBeNull();
   });
 });
+
+describe("expressAuthentication fromCron", () => {
+  const cronRequest = (cronToken?: unknown) =>
+    ({ body: { query: { cronToken } }, headers: {} }) as unknown as Request;
+  const authenticateCron = (cronToken?: unknown) =>
+    expressAuthentication(cronRequest(cronToken), "fromCron", []);
+
+  beforeEach(() => {
+    process.env.CRON_TOKEN = "expected-cron-token";
+  });
+  afterEach(() => {
+    delete process.env.CRON_TOKEN;
+  });
+
+  it("accepts the right token", async () => {
+    await expect(authenticateCron("expected-cron-token")).resolves.toBeNull();
+  });
+
+  it.each([
+    ["a wrong token", "wrong-token"],
+    ["a token of another length", "x"],
+    ["no token", undefined],
+    ["an empty token", ""],
+    ["a non-string token", { $ne: "" }],
+  ])("rejects %s", async (_, cronToken) => {
+    await expect(authenticateCron(cronToken)).rejects.toThrow("Must only run from cron");
+  });
+
+  it("rejects every token when CRON_TOKEN is not set", async () => {
+    delete process.env.CRON_TOKEN;
+    await expect(authenticateCron("anything")).rejects.toThrow("Must only run from cron");
+    await expect(authenticateCron(undefined)).rejects.toThrow("Must only run from cron");
+  });
+
+  it("rejects a request without body", async () => {
+    await expect(
+      expressAuthentication({ headers: {} } as unknown as Request, "fromCron", []),
+    ).rejects.toThrow("Must only run from cron");
+  });
+});
