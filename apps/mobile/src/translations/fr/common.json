@@ -241,8 +241,8 @@
     "most_searched_content": "Les fiches les plus recherchées",
     "themes": "Les thèmes",
     "results": "{{nbResults}} résultats",
-    "no_result": "Impossible de trouver « {{search}} »",
-    "try_new_search": "Essaie encore, vérifie l’orthographe ou utilise un autre mot-clé."
+    "no_result": "Oups ! Il n’y a aucun résultat avec vos critères de recherche.",
+    "try_new_search": "Modifiez les informations que vous avez renseignées dans votre profil (ville, âge, niveau de français) ou vérifiez l’orthographe du mot-clé."
   },
   "about_screen": {
     "about_us": "Qui sommes-nous ?",

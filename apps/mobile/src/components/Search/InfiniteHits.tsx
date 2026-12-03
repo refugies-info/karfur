@@ -1,8 +1,8 @@
 import type { CompositeNavigationProp } from "@react-navigation/native";
 import type { StackNavigationProp } from "@react-navigation/stack";
-import React, { useMemo } from "react";
-import { useInfiniteHits } from "react-instantsearch-core";
-import { FlatList, Keyboard, Platform, View } from "react-native";
+import React, { useEffect, useMemo } from "react";
+import { useInfiniteHits, useInstantSearch } from "react-instantsearch-core";
+import { ActivityIndicator, FlatList, Keyboard, Platform, View } from "react-native";
 import { useSelector } from "react-redux";
 import styled from "styled-components/native";
 import type { SearchItem } from "~/components/Search/types";
@@ -20,6 +20,10 @@ const ErrorContainer = styled.View`
   flex-grow: 1;
 `;
 
+const LoaderContainer = styled.View`
+  margin-top: ${styles.margin * 7}px;
+`;
+
 type NavigationProp = CompositeNavigationProp<
   StackNavigationProp<RootStackParamList>,
   StackNavigationProp<ExplorerParamList>
@@ -28,11 +32,10 @@ type NavigationProp = CompositeNavigationProp<
 interface Props {
   navigation: NavigationProp;
   selectedLanguage: string | null;
-  query: string;
   nbContents: Record<string, number>;
 }
 
-const InfiniteHits = ({ navigation, selectedLanguage, query, nbContents }: Props) => {
+const InfiniteHits = ({ navigation, selectedLanguage, nbContents }: Props) => {
   const { t } = useTranslationWithRTL();
   const dismissMode: "on-drag" | "none" = "on-drag";
   const keyboardDismissProp =
@@ -45,6 +48,8 @@ const InfiniteHits = ({ navigation, selectedLanguage, query, nbContents }: Props
   const groupedContents = useSelector(groupedContentsSelector);
 
   const { hits, isLastPage, showMore } = useInfiniteHits<SearchItem>();
+
+  const { status } = useInstantSearch();
 
   const nbResults = React.useMemo(() => {
     return (hits || []).filter((hit) => {
@@ -60,18 +65,37 @@ const InfiniteHits = ({ navigation, selectedLanguage, query, nbContents }: Props
       if (contentIds.includes(hit.objectID)) return true;
       return false;
     }).length;
-  }, [contentIds, hits]);
+  }, [contentIds, groupedContents, hits]);
+
+  const isSearching = status === "loading" || status === "stalled";
+  const mustLoadNextPage = nbResults === 0 && hits.length > 0 && !isLastPage;
+
+  useEffect(() => {
+    if (mustLoadNextPage && status === "idle") showMore();
+  }, [mustLoadNextPage, status, hits.length]);
+
+  const isWaitingForPage = mustLoadNextPage && status !== "error";
+  const showLoader = nbResults === 0 && (isSearching || isWaitingForPage);
+
+  if (showLoader) {
+    return (
+      <LoaderContainer>
+        <ActivityIndicator size="large" color={styles.colors.darkGrey} testID="search-loader" />
+      </LoaderContainer>
+    );
+  }
 
   if (nbResults === 0) {
     return (
       <ErrorContainer>
         <ErrorScreen
-          title={t("search_screen.no_result", "Impossible de trouver", {
-            search: query,
-          })}
+          title={t(
+            "search_screen.no_result",
+            "Oups ! Il n’y a aucun résultat avec vos critères de recherche.",
+          )}
           text={t(
             "search_screen.try_new_search",
-            "Essaie encore, vérifie l’orthographe ou utilise un autre mot-clé.",
+            "Modifiez les informations que vous avez renseignées dans votre profil (ville, âge, niveau de français) ou vérifiez l’orthographe du mot-clé.",
           )}
           imageLast={true}
         />
