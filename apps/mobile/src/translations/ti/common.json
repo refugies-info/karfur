@@ -51,6 +51,7 @@
     "french_level_c": "ብጣዕሚ ጽቡቕ ጌረ ይዛረብ"
   },
   "profile_screens": {
+    "remove_information": "ነዚ ሓበሬታ ሰርዝ",
     "reinit_app_button": "ናተይ ሓበሬታት ሰሪዘ ከም ብሓድሽ ይጅምር",
     "my_profile": "ኣነ",
     "my_language": "ቃንቃ",
@@ -232,8 +233,8 @@
     "most_searched_content": "ኣዝዮም ተደለይቲ ሰነዳት",
     "themes": "ኣርእስትታት",
     "results": "{{nbResults}} ውጽኢታት",
-    "no_result": "ክርከብ ዘይከኣል « {{search}} »",
-    "try_new_search": "እንደገና ፈትን ኣጸሓሕፋኻ ኣረጋግጽ ወይ ካልእ ቁልፊ ዝኾነ ቃል ተጠቒምካ አጊምካ ድለ"
+    "no_result": "ኦ! ምስ መምዘኒታት ድለያኻ ዝሰማማዕ ዝኾነ ውጽኢት የለን።",
+    "try_new_search": "ኣብ ፕሮፋይልካ ዘእተኻዮ ሓበሬታ (ከተማ፣ ዕድመ፣ ደረጃ ቋንቋ ፈረንሳ) ቀይር ወይ ኣጸሓሕፋ ናይቲ ቁልፊ ቃል ኣረጋግጽ።"
   },
   "about_screen": {
     "about_us": "መን ኢና ንሕና ?",
