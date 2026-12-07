@@ -6,12 +6,14 @@ import type {
   TranslationContent,
 } from "@refugies-info/api-types";
 import { useRouter } from "next/router";
+import { useTranslation } from "next-i18next";
 import type React from "react";
 import { useCallback, useContext, useMemo } from "react";
 import { useAsyncFn, useToggle } from "react-use";
 import Button from "~/components/UI/Button";
 import Camembert from "~/components/UI/Camembert";
 import EVAIcon from "~/components/UI/EVAIcon/EVAIcon";
+import { SITE_NAME } from "~/constants/site";
 import { useUser } from "~/hooks";
 import type { Progress } from "~/hooks/dispositif";
 import { cls } from "~/lib/classname";
@@ -47,6 +49,7 @@ const defaultProgress: Progress = {
 };
 
 const CustomNavbarTranslate = (props: Props) => {
+  const { t } = useTranslation();
   const { locale } = props;
   const progress = props.progress || defaultProgress;
   const { user } = useUser();
@@ -94,10 +97,9 @@ const CustomNavbarTranslate = (props: Props) => {
     }
     return {
       title: "La publication n'a pas pu aboutir",
-      description:
-        "Votre traduction est bien enregistrée, mais elle n'a pas été publiée. Signalez-le à l'équipe Réfugiés.info en précisant le nom de la fiche et la langue.",
+      description: `Votre traduction est bien enregistrée, mais elle n'a pas été publiée. Signalez-le à l'équipe ${SITE_NAME} en précisant le nom de la fiche et la langue.`,
     };
-  }, [publishError]);
+  }, [publishError, t]);
 
   return (
     <div className={styles.container}>

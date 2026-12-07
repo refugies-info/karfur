@@ -13,6 +13,7 @@ import Loader from "~/components/Pages/auth/Loader";
 import SEO from "~/components/Seo";
 import ErrorMessage from "~/components/UI/ErrorMessage";
 import Image from "~/components/UI/Image";
+import { SITE_NAME } from "~/constants/site";
 import { useAuthRedirect, useLogin, useRegisterFlow } from "~/hooks";
 import { cls } from "~/lib/classname";
 import { defaultStaticProps } from "~/lib/getDefaultStaticProps";
@@ -131,7 +132,7 @@ const AuthEmail = () => {
     <div className={cls(styles.container, styles.half)}>
       <SEO
         title="Bienvenue"
-        description="Votre compte Réfugiés.info vous permet d’avoir une expérience personnalisée."
+        description={`Votre compte ${SITE_NAME} vous permet d’avoir une expérience personnalisée.`}
       />
 
       {isLoading ? (
@@ -149,7 +150,7 @@ const AuthEmail = () => {
           <div className={styles.title}>
             <h1>Bienvenue&nbsp;!</h1>
             <p className={styles.subtitle}>
-              Votre compte Réfugiés.info vous permet d’avoir une expérience personnalisée.
+              Votre compte {SITE_NAME} vous permet d’avoir une expérience personnalisée.
             </p>
           </div>
 

@@ -9,6 +9,7 @@ import DesktopRegisterImg from "~/assets/staticPages/publier/desktop-register.sv
 import MobileRegisterImg from "~/assets/staticPages/publier/mobile-register.png";
 import { Title2 } from "~/components/Pages/staticPages/common/Title2";
 import Image from "~/components/UI/Image";
+import { SITE_NAME } from "~/constants/site";
 import { useAuth } from "~/hooks";
 import { handleApiError } from "~/lib/handleApiErrors";
 import { setLoginRedirect, setRegisterInfos } from "~/lib/loginRedirect";
@@ -68,7 +69,7 @@ const Register = (props: Props) => {
         <>
           <Image
             src={MobileRegisterImg}
-            alt="Mockup of refugies.info"
+            alt={`Mockup of ${SITE_NAME}`}
             width={195}
             height={154}
             className="mx-auto mb-10"
