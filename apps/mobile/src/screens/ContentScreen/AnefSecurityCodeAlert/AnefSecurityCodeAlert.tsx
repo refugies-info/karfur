@@ -7,7 +7,6 @@ import { Link } from "~/components/Profil/Typography";
 import { TextDSFR_Chapo_Bold, TextDSFR_S } from "~/components/StyledText";
 import { useTranslationWithRTL } from "~/hooks";
 
-// Temporary (RI-1735): remove this folder and its use in ContentScreen once the ANEF campaign is over.
 export const ANEF_SECURITY_CODE_DEMARCHE_IDS = [
   "63401d8783f485a025e88388", // Créer un compte personnel sur le site de l'ANEF
   "5eb91481c2622f004e5fa686", // Avoir une carte de séjour
