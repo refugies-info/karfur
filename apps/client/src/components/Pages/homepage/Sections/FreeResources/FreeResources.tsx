@@ -48,8 +48,9 @@ const FreeResources = () => {
           <Image
             src={FreeResourcesImg}
             alt={t("Homepage.ressourcesImgAlt", "Kit de communication de Réfugiés.info")}
-            width={576}
-            height={362}
+            width={448}
+            height={448}
+            className="mx-auto"
           />
         </Link>
       </div>
