@@ -251,6 +251,12 @@
     "back_home": "Revenir à l'accueil"
   },
   "Dispositif": {
+    "anefSecurityCodeAlert": {
+      "title": "Information",
+      "description": "Depuis le 4 janvier 2027, sur le site internet de l'ANEF, il est obligatoire de se connecter avec un système de double authentification avec votre téléphone ou votre adresse e-mail.",
+      "moreInfo": "Pour en savoir plus, consulter la fiche",
+      "linkLabel": "Se connecter à l'ANEF avec un code de sécurité"
+    },
     "share": "Partager la fiche",
     "shareShort": "Partager",
     "updated": "Mise à jour",
