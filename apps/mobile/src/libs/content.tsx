@@ -1,4 +1,4 @@
-import type { conditionType, Metadatas, SessionsMetadata } from "@refugies-info/api-types";
+import type { conditionType, Metadatas, Session, SessionsMetadata } from "@refugies-info/api-types";
 import type { TFunction } from "i18next";
 import i18next from "i18next";
 import { Image } from "react-native";
@@ -159,13 +159,30 @@ export const formatSessionDate = (date: Date | string): string => {
   }).format(d);
 };
 
+/**
+ * Sessions starting today or later, sorted by start date. None when entries and exits are
+ * permanent — same rule as the website.
+ */
+export const getUpcomingSessions = (
+  sessions: SessionsMetadata | null | undefined,
+  now: Date = new Date(),
+): Session[] => {
+  if (sessions?.modalitesEntreesSorties === 1) return [];
+  const startOfToday = new Date(now);
+  startOfToday.setHours(0, 0, 0, 0);
+  return (sessions?.items ?? [])
+    .filter((session) => new Date(session.startDate).getTime() >= startOfToday.getTime())
+    .sort((a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime());
+};
+
 const getSessionsText = (
   sessions: SessionsMetadata | null | undefined,
   t: TFunction,
 ): string | null => {
-  if (!sessions?.items || sessions.items.length === 0) return null;
+  const upcomingSessions = getUpcomingSessions(sessions);
+  if (upcomingSessions.length === 0) return null;
 
-  return sessions.items
+  return upcomingSessions
     .map(
       (session) =>
         `${t("content_screen.session_from", "Du")} ${formatSessionDate(session.startDate)} ${t("content_screen.session_to", "au")} ${formatSessionDate(session.endDate)}`,
