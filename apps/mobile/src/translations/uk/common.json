@@ -135,6 +135,10 @@
     "online": "онлайн",
     "callout_info": "Варто знати",
     "callout_important": "Важливо",
+    "anef_security_code_alert_title": "Зміни з 4 січня 2027 року",
+    "anef_security_code_alert_description": "Порядок входу на сайт ANEF змінюється. Для захисту вашого особистого кабінету, крім пароля, потрібно буде вводити код безпеки, отриманий електронною поштою або на телефон. Така «двофакторна автентифікація» стане обов’язковою з 4 лютого 2027 року.",
+    "anef_security_code_alert_more_info": "👉 Читайте запис на Réfugiés.info:",
+    "anef_security_code_alert_link_label": "Увійти до ANEF за допомогою коду безпеки",
     "informations": "Важлива інформація"
   },
   "Infocards": {
