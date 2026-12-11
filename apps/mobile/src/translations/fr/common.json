@@ -145,8 +145,7 @@
     "anef_security_code_alert_link_label": "Se connecter à l'ANEF avec un code de sécurité",
     "session_from": "Du",
     "session_to": "au",
-    "modalites_dates_fixes": "Entrées & sorties à dates fixes",
-    "modalites_permanentes": "Entrées & sorties permanentes"
+    "modalites_dates_fixes": "Entrées & sorties à dates fixes"
   },
   "Infocards": {
     "proposedBy": "Proposé par",
