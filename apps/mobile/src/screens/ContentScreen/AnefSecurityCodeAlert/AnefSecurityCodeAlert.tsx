@@ -36,6 +36,7 @@ export const AnefSecurityCodeAlert = () => {
       style={{
         borderWidth: 1,
         borderColor: theme.colors.dsfr_info,
+        backgroundColor: theme.colors.white,
         marginBottom: theme.margin * 3,
       }}
     >

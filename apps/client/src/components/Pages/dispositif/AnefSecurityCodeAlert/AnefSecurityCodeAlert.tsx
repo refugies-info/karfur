@@ -14,6 +14,8 @@ export const ANEF_SECURITY_CODE_DEMARCHE_IDS = [
   "6392ff59bcd2075a379203a9", // Déclarer un changement de situation sur le site de l'ANEF
 ];
 
+// Absolute production URL: this procedure only exists in the production database, not on staging.
+const PRODUCTION_SITE_URL = "https://refugies.info";
 const ANEF_SECURITY_CODE_DEMARCHE_ID = "6b0803fd9d2fd570aec39db4";
 
 export const AnefSecurityCodeAlert = () => {
@@ -24,7 +26,7 @@ export const AnefSecurityCodeAlert = () => {
     <Alert
       severity="info"
       title={t("Dispositif.anefSecurityCodeAlert.title")}
-      className="mb-6"
+      className="mb-6 bg-white"
       description={
         <>
           {t("Dispositif.anefSecurityCodeAlert.description")}
@@ -33,7 +35,7 @@ export const AnefSecurityCodeAlert = () => {
           {t("Dispositif.anefSecurityCodeAlert.moreInfo")}
           <br />
           <Link
-            href={getPath("/demarche/[id]", locale).replace("[id]", ANEF_SECURITY_CODE_DEMARCHE_ID)}
+            href={`${PRODUCTION_SITE_URL}/${locale}${getPath("/demarche/[id]", locale).replace("[id]", ANEF_SECURITY_CODE_DEMARCHE_ID)}`}
             target="_blank"
             rel="noopener"
             className="fr-link"
