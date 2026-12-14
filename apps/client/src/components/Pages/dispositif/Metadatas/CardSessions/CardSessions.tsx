@@ -20,8 +20,7 @@ const CardSessions = ({ className }: Props) => {
   const sessions = sessionsMetadata?.items;
   const modalitesEntreesSorties = sessionsMetadata?.modalitesEntreesSorties;
 
-  // Computed after mount: the server-rendered HTML stays in the CDN for days, so "today" must be
-  // the visitor's, not the day the page was rendered.
+  // After mount: the cached HTML can be days old, "today" must be the visitor's.
   const [startOfToday, setStartOfToday] = useState<number | null>(null);
   useEffect(() => {
     const today = new Date();

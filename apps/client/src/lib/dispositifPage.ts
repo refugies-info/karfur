@@ -16,7 +16,7 @@ export const updateNbViews = (dispositif: GetDispositifResponse) => {
   return null;
 };
 
-/** Counted in the browser: a page served from the CDN never reaches getServerSideProps. */
+// A page served from the CDN never reaches getServerSideProps.
 export const useDispositifView = (dispositif: GetDispositifResponse | null) => {
   const dispositifId = dispositif?._id.toString();
   useEffect(() => {
@@ -24,10 +24,7 @@ export const useDispositifView = (dispositif: GetDispositifResponse | null) => {
   }, [dispositifId]);
 };
 
-/**
- * Lets the CDN keep the page for anonymous visitors only: the server-rendered HTML of a logged-in
- * visitor embeds their user data.
- */
+// The HTML rendered for a logged-in visitor embeds their user data.
 export const setPublicCacheHeaders = (
   req: IncomingMessage & { cookies: Partial<Record<string, string>> },
   res: ServerResponse,
