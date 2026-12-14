@@ -252,10 +252,10 @@
   },
   "Dispositif": {
     "anefSecurityCodeAlert": {
-      "title": "Information",
-      "description": "Depuis le 4 janvier 2027, sur le site internet de l'ANEF, il est obligatoire de se connecter avec un système de double authentification avec votre téléphone ou votre adresse e-mail.",
-      "moreInfo": "Pour en savoir plus, consulter la fiche",
-      "linkLabel": "Se connecter à l'ANEF avec un code de sécurité"
+      "title": "Changement à partir du 4 janvier 2027",
+      "description": "La connexion au site de l’ANEF change. Pour protéger votre compte personnel, vous devez écrire un code de sécurité (reçu par mail ou sur votre téléphone) en plus de votre mot de passe. Cette “double authentification” devient obligatoire le 4 février 2027.",
+      "moreInfo": "👉 Lire la fiche Réfugiés.info :",
+      "linkLabel": "Se connecter à l’ANEF avec un code de sécurité"
     },
     "share": "Partager la fiche",
     "shareShort": "Partager",
