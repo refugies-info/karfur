@@ -1,3 +1,4 @@
+export * from "./cdn";
 export * from "./generics";
 export * from "./modules/adminOption";
 export * from "./modules/agir";

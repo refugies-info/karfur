@@ -4,7 +4,10 @@ import type {
   PostThemeResponse,
   ThemeRequest,
 } from "@refugies-info/api-types";
+import { cdnCacheTags } from "@refugies-info/api-types";
+import { purgeCdn } from "@refugies-info/mongo";
 import { Body, Controller, Delete, Get, Patch, Path, Post, Route, Security } from "tsoa";
+import { allowCdnCache, thenPurgeCdn } from "~/libs/cdnCache";
 import { validateId } from "~/libs/validateId";
 import type { Response, ResponseWithData } from "~/types/interface";
 import { deleteTheme } from "~/workflows/themes/deleteTheme";
@@ -16,6 +19,7 @@ import { postThemes } from "~/workflows/themes/postThemes";
 export class ThemeController extends Controller {
   @Get("/")
   public async get(): ResponseWithData<GetThemeResponse[]> {
+    allowCdnCache(this, [cdnCacheTags.themesAndNeeds]);
     return getThemes();
   }
 
@@ -25,7 +29,9 @@ export class ThemeController extends Controller {
   })
   @Post("/")
   public async post(@Body() body: ThemeRequest): ResponseWithData<PostThemeResponse> {
-    return postThemes(body);
+    return thenPurgeCdn(postThemes(body), () =>
+      purgeCdn({ cacheTags: [cdnCacheTags.themesAndNeeds, cdnCacheTags.contentLists] }),
+    );
   }
 
   @Security({
@@ -38,7 +44,9 @@ export class ThemeController extends Controller {
     @Body() body: Partial<ThemeRequest>,
   ): ResponseWithData<PatchThemeResponse> {
     validateId(id, "theme");
-    return patchTheme(id, body);
+    return thenPurgeCdn(patchTheme(id, body), () =>
+      purgeCdn({ cacheTags: [cdnCacheTags.themesAndNeeds, cdnCacheTags.contentLists] }),
+    );
   }
 
   @Security({
@@ -48,6 +56,8 @@ export class ThemeController extends Controller {
   @Delete("{id}")
   public async delete(@Path() id: string): Response {
     validateId(id, "theme");
-    return deleteTheme(id);
+    return thenPurgeCdn(deleteTheme(id), () =>
+      purgeCdn({ cacheTags: [cdnCacheTags.themesAndNeeds, cdnCacheTags.contentLists] }),
+    );
   }
 }

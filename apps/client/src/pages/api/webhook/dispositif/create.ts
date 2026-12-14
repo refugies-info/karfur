@@ -1,4 +1,5 @@
 import { ContentType, DispositifOrigin, DispositifStatus } from "@refugies-info/api-types";
+import { purgeContentFromCdn } from "@refugies-info/mongo";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { DispositifCreateSchema } from "~/lib/webhookSchemas";
 import {
@@ -105,6 +106,8 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
       origin: createdDispositif.origin,
       status: createdDispositif.status,
     });
+
+    await purgeContentFromCdn(createdDispositif._id.toString());
 
     return res.status(201).json({
       message: "Dispositif created successfully",
