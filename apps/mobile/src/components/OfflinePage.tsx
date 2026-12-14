@@ -16,9 +16,9 @@ const MainContainer = styled.View`
   padding-top: 50px;
 `;
 
-const ratio = 40 / 58;
-const LOGO_WIDTH = 100;
-const LOGO_HEIGHT = 100 * ratio;
+const ratio = 57 / 121;
+const LOGO_WIDTH = 160;
+const LOGO_HEIGHT = LOGO_WIDTH * ratio;
 
 const OfflinePage = () => {
   const theme = useTheme();

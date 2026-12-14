@@ -135,6 +135,10 @@
     "online": "آنلاین",
     "callout_info": "خوب است بدانید",
     "callout_important": "مهم",
+    "anef_security_code_alert_title": "تغییر از تاریخ 4 ژانویهٔ 2027",
+    "anef_security_code_alert_description": "شیوه ورود به وب‌سایت ANEF (خارجیان در فرانسه) تغییر می‌کند. برای محافظت از حساب شخصی خود، علاوه بر رمز عبور، باید یک کد امنیتی نیز وارد کنید (که از طریق ایمیل یا در تلفن خود دریافت می‌کنید). این \"تأیید هویت دو مرحله‌ای\" از تاریخ 4 فوریهٔ 2027 اجباری می‌شود.",
+    "anef_security_code_alert_more_info": "👈 رهنمای Réfugiés.info را بخوانید:",
+    "anef_security_code_alert_link_label": "ورود به وبسایت ANEF با کد امنیتی",
     "informations": "اطلاعات مهم"
   },
   "Infocards": {

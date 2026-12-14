@@ -19,6 +19,7 @@ const colors: Record<string, string> = {
   dsfr_disabledGrey: "#929292",
   dsfr_success: "#18753C",
   dsfr_purple: "#6A6AF4",
+  dsfr_info: "#0063CB",
   dsfr_backgroundContrastPinkTuile: "#FFF1E9",
   dsfr_textActionHighPinkTuile: "#CE614A",
   white: "#FFFFFF",

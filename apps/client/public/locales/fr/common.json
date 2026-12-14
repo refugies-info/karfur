@@ -251,6 +251,12 @@
     "back_home": "Revenir à l'accueil"
   },
   "Dispositif": {
+    "anefSecurityCodeAlert": {
+      "title": "Changement à partir du 4 janvier 2027",
+      "description": "La connexion au site de l’ANEF change. Pour protéger votre compte personnel, vous devez écrire un code de sécurité (reçu par mail ou sur votre téléphone) en plus de votre mot de passe. Cette “double authentification” devient obligatoire le 4 février 2027.",
+      "moreInfo": "👉 Lire la fiche Réfugiés.info :",
+      "linkLabel": "Se connecter à l’ANEF avec un code de sécurité"
+    },
     "share": "Partager la fiche",
     "shareShort": "Partager",
     "updated": "Mise à jour",

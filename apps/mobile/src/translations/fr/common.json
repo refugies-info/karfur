@@ -139,10 +139,13 @@
     "online": "en ligne",
     "callout_info": "Bon à savoir",
     "callout_important": "Important",
+    "anef_security_code_alert_title": "Changement à partir du 4 janvier 2027",
+    "anef_security_code_alert_description": "La connexion au site de l’ANEF change. Pour protéger votre compte personnel, vous devez écrire un code de sécurité (reçu par mail ou sur votre téléphone) en plus de votre mot de passe. Cette “double authentification” devient obligatoire le 4 février 2027.",
+    "anef_security_code_alert_more_info": "👉 Lire la fiche Réfugiés.info :",
+    "anef_security_code_alert_link_label": "Se connecter à l’ANEF avec un code de sécurité",
     "session_from": "Du",
     "session_to": "au",
-    "modalites_dates_fixes": "Entrées & sorties à dates fixes",
-    "modalites_permanentes": "Entrées & sorties permanentes"
+    "modalites_dates_fixes": "Entrées & sorties à dates fixes"
   },
   "Infocards": {
     "proposedBy": "Proposé par",

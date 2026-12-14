@@ -55,6 +55,10 @@ import { selectedDispositifSelector } from "~/services/SelectedDispositif/select
 import { makeThemeSelector } from "~/services/Themes/themes.selectors";
 import PageContext from "~/utils/pageContext";
 import Accordions from "../Accordions";
+import {
+  ANEF_SECURITY_CODE_DEMARCHE_IDS,
+  AnefSecurityCodeAlert,
+} from "../AnefSecurityCodeAlert/AnefSecurityCodeAlert";
 import RichText from "../RichText";
 import SectionButtons from "../SectionButtons";
 import SectionTitle from "../SectionTitle";
@@ -190,6 +194,12 @@ const Section = ({ sectionKey, contentType, className }: Props) => {
                 content={listenableContent}
               />
             )}
+
+            {isViewMode &&
+              dispositif?._id &&
+              ANEF_SECURITY_CODE_DEMARCHE_IDS.includes(dispositif._id.toString()) && (
+                <AnefSecurityCodeAlert />
+              )}
 
             {markdown ? (
               /*
