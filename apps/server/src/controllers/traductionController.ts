@@ -13,6 +13,7 @@ import type {
   TranslationStatisticsRequest,
   TranslationStatisticsResponse,
 } from "@refugies-info/api-types";
+import { purgeContentFromCdn } from "@refugies-info/mongo";
 import {
   Body,
   Controller,
@@ -25,6 +26,7 @@ import {
   Route,
   Security,
 } from "tsoa";
+import { thenPurgeCdn } from "~/libs/cdnCache";
 import logger from "~/logger";
 import type { IRequest, Response, ResponseWithData } from "~/types/interface";
 import {
@@ -147,7 +149,9 @@ export class TranslationController extends Controller {
     @Body() body: PublishTranslationRequest,
     @Request() request: IRequest,
   ): Response {
-    return publishTranslation(body, request.user).then(() => ({ text: "success" }));
+    return thenPurgeCdn(publishTranslation(body, request.user), () =>
+      purgeContentFromCdn(body.dispositifId),
+    ).then(() => ({ text: "success" }));
   }
 
   @Post("/feedback")
