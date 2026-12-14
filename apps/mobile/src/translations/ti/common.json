@@ -135,6 +135,10 @@
     "online": "ብ ኦንላይን",
     "callout_info": "ኣስተውዕል",
     "callout_important": "ኣገዳሲ",
+    "anef_security_code_alert_title": "ለውጢ ካብ 4 ጥሪ 2027 ጀሚሩ",
+    "anef_security_code_alert_description": "ናብ ወብሳይት ናይ   l’ANEF ንምእታው ዝግበር  መስርሕ  ክቕየር እዩ።እዚ ድማ ን ንዑቕባ ናይ ሰነድኩም ተባሂሉ ዝተገብረ  ምቅይያር እዩ ፡ስለዚ እዚ ድርብ ውሕስነት እዚ  (ብ ቐጥታ፡ ኣብ ኢመይልኩም፡ ወይ ኣብ ቴለፎምንኩም) መልእክቲ ከምዝመጸኩም ክትግበር እዩ ።እዚ  \"\" ድርብ ምጽራይ \"\" እዚ መስርሕ እዚ ካብ  4 ለካቲት  2027 ጀሚሩ ተግባራዊ ክኽውን እዩ።",
+    "anef_security_code_alert_more_info": "👉 ንዝያዳ ሓበሬታ ኣብ እቲ  Réfugiés.info :",
+    "anef_security_code_alert_link_label": "ምእታው ናብ ANEF ናይ ጸጥታ ኮድ ተጠቒምኩም",
     "informations": "ኣገደቲ ሓበሬታ"
   },
   "Infocards": {

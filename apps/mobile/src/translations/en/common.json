@@ -135,6 +135,10 @@
     "online": "online",
     "callout_info": "Good to know",
     "callout_important": "Important",
+    "anef_security_code_alert_title": "Change from 4 January 2027 on",
+    "anef_security_code_alert_description": "The login process for the ANEF website is changing. To protect your personal account, you must enter a security code (sent by email or to your mobile phone) in addition to your password. This ‘two-factor authentication’ will become compulsory on 4 February 2027.",
+    "anef_security_code_alert_more_info": "👉 Read the Réfugiés.info guide:",
+    "anef_security_code_alert_link_label": "Log in to the ANEF website with a security code",
     "informations": "Important information"
   },
   "Infocards": {
