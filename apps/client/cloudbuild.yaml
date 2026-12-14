@@ -67,7 +67,6 @@ steps:
           --set-env-vars "^@^DISABLE_SEARCH_COUNTS=${_DISABLE_SEARCH_COUNTS}@CDN_LOAD_BALANCER_NAMES=${_CDN_LOAD_BALANCER_NAMES}" \
           "${vpc_args[@]}"
 
-        # Cached responses reference the previous build
         if [[ -n "${_CDN_LOAD_BALANCER_NAMES}" ]]; then
           for load_balancer in $(echo "${_CDN_LOAD_BALANCER_NAMES}" | tr "," " "); do
             gcloud compute url-maps invalidate-cdn-cache "$load_balancer" --path "/*" --async --project $PROJECT_ID

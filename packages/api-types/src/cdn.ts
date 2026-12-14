@@ -1,6 +1,5 @@
 import type { GetDispositifResponse } from "./modules/dispositif";
 
-// No time-based expiry: entries live until purged by tag. max-age=0 makes browsers revalidate.
 export const CDN_CACHE_CONTROL = "public, max-age=0, s-maxage=31536000";
 
 export const cdnCacheTags = {

@@ -14,7 +14,6 @@ const readMetadata = (path: string) =>
     return response;
   });
 
-// Never throws: a failed purge must not fail the write, it only leaves a stale page.
 export const purgeCdn = async (rule: InvalidationRule): Promise<void> => {
   const loadBalancers = (process.env.CDN_LOAD_BALANCER_NAMES || "").split(",").filter(Boolean);
   if (loadBalancers.length === 0) return;
