@@ -1,4 +1,5 @@
 import { DispositifStatus } from "@refugies-info/api-types";
+import { purgeContentFromCdn } from "@refugies-info/mongo";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { DispositifUpdateSchema } from "~/lib/webhookSchemas";
 import {
@@ -95,6 +96,8 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
     if (!updatedDispositif) {
       return res.status(404).json({ message: "Dispositif not found" });
     }
+
+    await purgeContentFromCdn(_id.toString());
 
     return res.status(200).json({
       message: "Dispositif updated successfully",
