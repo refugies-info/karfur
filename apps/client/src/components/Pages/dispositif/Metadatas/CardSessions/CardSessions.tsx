@@ -1,7 +1,7 @@
 import type { Session } from "@refugies-info/api-types";
 import { MetaDataCard, MetaDataItem } from "@refugies-info/ui";
 import { useTranslation } from "next-i18next";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import Badge from "~/components/UI/Badge";
 import useLocale from "~/hooks/useLocale";
@@ -20,14 +20,17 @@ const CardSessions = ({ className }: Props) => {
   const sessions = sessionsMetadata?.items;
   const modalitesEntreesSorties = sessionsMetadata?.modalitesEntreesSorties;
 
-  const startOfToday = useMemo(() => {
+  // Computed after mount: the server-rendered HTML stays in the CDN for days, so "today" must be
+  // the visitor's, not the day the page was rendered.
+  const [startOfToday, setStartOfToday] = useState<number | null>(null);
+  useEffect(() => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    return today.getTime();
+    setStartOfToday(today.getTime());
   }, []);
 
   const upcomingSessions = useMemo(() => {
-    if (!sessions || sessions.length === 0) return [];
+    if (startOfToday === null || !sessions || sessions.length === 0) return [];
     return sessions
       .filter((session: Session) => new Date(session.startDate).getTime() >= startOfToday)
       .sort(
@@ -61,7 +64,7 @@ const CardSessions = ({ className }: Props) => {
         const startDate = formatNonBreakingDate(new Date(session.startDate));
         const endDate = formatNonBreakingDate(new Date(session.endDate));
         const startsSoon =
-          new Date(session.startDate).getTime() - startOfToday <= STARTS_SOON_THRESHOLD_MS;
+          new Date(session.startDate).getTime() - (startOfToday ?? 0) <= STARTS_SOON_THRESHOLD_MS;
 
         return (
           <MetaDataItem
