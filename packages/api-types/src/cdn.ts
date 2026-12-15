@@ -10,8 +10,14 @@ export const cdnCacheTags = {
 };
 
 export const getContentCacheTags = (dispositif: GetDispositifResponse): string[] => {
-  const structureIds = [dispositif.mainSponsor, ...(dispositif.sponsors || [])]
-    .map((sponsor) => (sponsor && "_id" in sponsor ? sponsor._id?.toString() : undefined))
+  // Sponsors that are not populated come back as a bare structure id.
+  const sponsors: unknown[] = [dispositif.mainSponsor, ...(dispositif.sponsors || [])];
+  const structureIds = sponsors
+    .map((sponsor) =>
+      typeof sponsor === "string"
+        ? sponsor
+        : (sponsor as { _id?: unknown } | null)?._id?.toString(),
+    )
     .filter((id): id is string => !!id);
   return [
     cdnCacheTags.content(dispositif._id.toString()),
