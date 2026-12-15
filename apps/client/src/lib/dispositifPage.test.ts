@@ -28,6 +28,17 @@ describe("setPublicCacheHeaders", () => {
     });
   });
 
+  it("tags sponsors that come back as a bare structure id", () => {
+    expect(
+      render({}, {
+        ...dispositif,
+        sponsors: ["64b000000000000000000003"],
+      } as unknown as GetDispositifResponse)["Cache-Tag"],
+    ).toBe(
+      "content-64b000000000000000000001,themes-needs,structure-64b000000000000000000002,structure-64b000000000000000000003",
+    );
+  });
+
   it("never caches the page of a logged-in visitor", () => {
     expect(render({ authorization: "token" })).toEqual({});
   });
