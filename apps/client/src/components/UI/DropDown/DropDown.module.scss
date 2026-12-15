@@ -12,6 +12,9 @@
 .content {
   position: absolute;
   z-index: 1000;
+
+  // Without it, the menu shrinks to its trigger's width and wraps each language.
+  width: max-content;
   filter: drop-shadow(var(--raised-shadow));
 
   // Left alignment (default)
