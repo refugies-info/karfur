@@ -59,9 +59,6 @@ const Header = (props: Props) => {
   const vocalizationContent = [vocalizationTitle, vocalizationBody].filter(Boolean).join(". ");
 
   const locale = useLocale();
-  useEffect(() => {
-    moment.locale(locale);
-  }, [locale]);
 
   const pageContext = useContext(PageContext);
   const isViewMode = useMemo(() => pageContext.mode === "view", [pageContext.mode]);
@@ -120,7 +117,7 @@ const Header = (props: Props) => {
               <Sponsors sponsors={dispositif?.sponsors} mainSponsor={dispositif?.mainSponsor} />
             )}
             {isViewMode && dispositif?.date && (
-              <span className="text-mention-grey">{`${t("Dispositif.updated")} ${moment(dispositif.date).fromNow()}`}</span>
+              <span className="text-mention-grey">{`${t("Dispositif.updated")} ${moment(dispositif.date).locale(locale).fromNow()}`}</span>
             )}
           </SponsorsWrapper>
         </div>
