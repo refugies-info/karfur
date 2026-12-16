@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 import { getPath } from "routes";
 import LegalPagesLayout from "~/components/Layout/LegalPagesLayout";
 import SEO from "~/components/Seo";
+import { CONTACT_EMAIL } from "~/constants/site";
 import { useLocale } from "~/hooks";
 import { defaultStaticProps } from "~/lib/getDefaultStaticProps";
 
@@ -16,7 +17,8 @@ const PolitiqueConfidentialite = () => {
         <h1 className="mb-8 md:mb-20">Politique de confidentialité</h1>
         <h2>Qui sommes-nous ?</h2>
         <p>
-          Ce site est édité par <strong>Refugies.info</strong>. Visitez la page{" "}
+          Ce site est édité par la <strong>Direction générale des étrangers en France</strong>.
+          Visitez la page{" "}
           <Link legacyBehavior href={getPath("/mentions-legales", locale)} prefetch={false}>
             <a>Mentions légales</a>
           </Link>{" "}
@@ -51,7 +53,7 @@ const PolitiqueConfidentialite = () => {
           application de la loi Informatique et liberté, vous disposez d’un droit d’accès, de
           rectification, de modification et de suppression concernant des données qui vous
           concernent personnellement. Ce droit peut être exercé par voie électronique à l’adresse
-          email suivante : <a href="mailto:contact@refugies.info">contact@refugies.info</a>.
+          email suivante : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
 
         <h3>Contenu embarqué depuis d’autres sites</h3>

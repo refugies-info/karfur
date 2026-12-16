@@ -5,6 +5,7 @@ import { isMobileOnly } from "react-device-detect";
 import { useSelector } from "react-redux";
 import BaseModal from "~/components/UI/BaseModal";
 import FRLink from "~/components/UI/FRLink";
+import { SITE_NAME } from "~/constants/site";
 import { useRegisterFlow } from "~/hooks";
 import { cls } from "~/lib/classname";
 import { hasRole } from "~/lib/hasRole";
@@ -55,13 +56,13 @@ const NewProfileModal = () => {
       title={
         <>
           <i className="fr-icon-warning-line me-2" aria-hidden="true" />
-          Votre compte Réfugiés.info fait peau neuve&nbsp;!
+          Votre compte {SITE_NAME} fait peau neuve&nbsp;!
         </>
       }
       small
     >
       <p>
-        Réfugiés.info améliore votre expérience de connexion pour vous proposer des contenus plus
+        {SITE_NAME} améliore votre expérience de connexion pour vous proposer des contenus plus
         adaptés à vos besoins.
       </p>
       <p>

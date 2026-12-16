@@ -16,6 +16,7 @@ import Layout from "~/components/Pages/auth/Layout";
 import SEO from "~/components/Seo";
 import ErrorMessage from "~/components/UI/ErrorMessage";
 import PasswordCriteriaLabel from "~/components/User/PasswordCriteriaLabel";
+import { SITE_NAME } from "~/constants/site";
 import { useAuthRedirect, useRegisterFlow } from "~/hooks";
 import { cls } from "~/lib/classname";
 import { defaultStaticProps } from "~/lib/getDefaultStaticProps";
@@ -148,7 +149,7 @@ const AuthLogin = () => {
           classes={{ legend: "sr-only" }}
           options={[
             {
-              label: "Recevoir l’actualité mensuelle de Réfugiés.info",
+              label: `Recevoir l’actualité mensuelle de ${SITE_NAME}`,
               nativeInputProps: {
                 checked: subscribeNewsletter,
                 onChange: () => setSubscribeNewsletter((o) => !o),

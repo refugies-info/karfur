@@ -13,7 +13,7 @@ import CardIconCalendar from "~/assets/staticPages/common/card-icon-calendar.svg
 import HelpIcon2 from "~/assets/staticPages/common/card-icon-check.svg";
 import RequiredIcon3 from "~/assets/staticPages/publier/icon-hands.svg";
 import RequiredIcon2 from "~/assets/staticPages/publier/icon-money.svg";
-import MockupsRI from "~/assets/staticPages/publier/mockups-ri.png";
+import MockupsVef from "~/assets/staticPages/publier/mockups-vef.png";
 import StepImage1 from "~/assets/staticPages/publier/step-image-1.png";
 import StepImage2 from "~/assets/staticPages/publier/step-image-2.png";
 import StepImage3 from "~/assets/staticPages/publier/step-image-3.png";
@@ -100,7 +100,7 @@ const RecensezVotreAction = (props: Props) => {
         title="Recensez votre action !"
         subtitle="Participez à la création d’un outil de référence pour les professionnels de l’accompagnement social et partagez des informations utiles aux personnes réfugiées en France."
         buttonTitle="Rédiger une fiche"
-        image={MockupsRI}
+        image={MockupsVef}
         imageWidth={540}
       />
 

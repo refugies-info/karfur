@@ -4,6 +4,7 @@ import { logger } from "logger";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Col, Row } from "reactstrap";
+import { SITE_NAME } from "~/constants/site";
 import { cls } from "~/lib/classname";
 import { userDetailsSelector, userSelector } from "~/services/User/user.selectors";
 import { userStructureSelector } from "~/services/UserStructure/userStructure.selectors";
@@ -181,7 +182,7 @@ export const UserProfile = (props: Props) => {
               <ToggleSwitch
                 label={
                   <span>
-                    <strong>La lettre d’information de Réfugiés.info</strong> : actualités, nouveaux
+                    <strong>La lettre d’information de {SITE_NAME}</strong> : actualités, nouveaux
                     contenus, mises à jour, événements.
                   </span>
                 }

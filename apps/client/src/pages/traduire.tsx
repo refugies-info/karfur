@@ -8,7 +8,7 @@ import WhoIcon1 from "~/assets/staticPages/common/card-icon-bubble.svg";
 import CardIconCheck from "~/assets/staticPages/common/card-icon-check.svg";
 import StepImage1 from "~/assets/staticPages/publier/step-image-1.png";
 import StepImage4 from "~/assets/staticPages/publier/step-image-5.png";
-import MockupRI from "~/assets/staticPages/traduire/mockup-ri.png";
+import MockupVef from "~/assets/staticPages/traduire/mockup-vef.png";
 import ShareImage from "~/assets/staticPages/traduire/share-image.svg";
 import StepImage2 from "~/assets/staticPages/traduire/step-image-2.svg";
 import StepImage3 from "~/assets/staticPages/traduire/step-image-3.png";
@@ -92,7 +92,7 @@ const RecensezVotreAction = (props: Props) => {
         title="Aidez-nous à traduire !"
         subtitle={`${props.translationStatistics?.nbTranslators || 0} bénévoles nous ont déjà aidé à traduire ${new Intl.NumberFormat("fr-FR").format(props.translationStatistics?.nbWordsTranslated || 0)} mots. Comme eux, devenez traducteur bénévole pour rendre l’information accessible au plus grand nombre.`}
         buttonTitle="Aider à traduire"
-        image={MockupRI}
+        image={MockupVef}
         imageWidth={448}
       />
 

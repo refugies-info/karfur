@@ -96,7 +96,7 @@ const MobileApp = () => {
       </div>
       <div className="">
         <div className="mb-6 flex items-center gap-6">
-          <Image src="/images/logoRI.svg" width={72} height={72} alt="" />
+          <Image src="/images/logo-vef.svg" width={72} height={72} alt="" />
           <p className="m-0 flex flex-col gap-2 font-medium">
             <span
               aria-label={t("MobileApp.rankingLabel", "Note : 5 sur 5")}
@@ -126,7 +126,7 @@ const MobileApp = () => {
           {t(
             isMobile ? "MobileApp.subtitleMobile" : "MobileApp.subtitleDesktop",
             isMobile
-              ? "Gratuite, traduite en 7 langues, facile à utiliser... L’application Réfugiés.info vous aide à construire votre vie en France !"
+              ? "Gratuite, traduite en 7 langues, facile à utiliser... L’application {{siteName}} vous aide à construire votre vie en France !"
               : "Gratuite, l’application a été conçue avec et pour les personnes réfugiées. Elles pourront y trouver de l’information simplifiée, traduite en 7 langues et écoutable.",
           )}
         </p>
