@@ -96,6 +96,7 @@ import type { DemarchesData, DispositifsData } from "~/workflows/dispositif/news
 export class DispositifController extends Controller {
   @Get("/")
   public async get(@Queries() query: GetDispositifsRequest): ResponseWithData<SimpleDispositif[]> {
+    allowCdnCache(this, [cdnCacheTags.contentLists]);
     return getDispositifs(query);
   }
 
