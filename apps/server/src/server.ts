@@ -12,7 +12,8 @@ import cors from "cors";
 import express from "express";
 import formData from "express-form-data";
 import mongoose from "mongoose";
-import { serverErrorHandler } from "~/errors";
+import { ServiceUnavailableError, serverErrorHandler } from "~/errors";
+import { isDegradedMode, OVERLOADED_ERROR_CODE } from "~/libs/degradedMode";
 import logger from "~/logger";
 import { RegisterRoutes } from "../dist/routes";
 
@@ -34,21 +35,24 @@ mongoose.set("strictQuery", true);
 const db_path = MONGODB_URI;
 
 const connectWithRetry = async (): Promise<void> => {
-  return mongoose
-    .connect(db_path)
-    .then(async () => {
-      logger.info("[mongoose] Connected to mongoDB");
-      await initCache(process.env.REDIS_URI);
-      logger.info("[cache] Speedgoose cache layer initialized");
-    })
-    .catch((e) => {
-      logger.error("[mongoose] Error while DB connecting. Retrying in 5 seconds...", {
-        message: e.message,
-        error: e,
-      });
-      // Retry after 5 seconds
-      return new Promise((resolve) => setTimeout(() => resolve(connectWithRetry()), 5000));
-    });
+  return (
+    mongoose
+      // Instances × pool size must stay under the Atlas per-node connection limit.
+      .connect(db_path, { maxPoolSize: Number(process.env.MONGODB_MAX_POOL_SIZE) || 20 })
+      .then(async () => {
+        logger.info("[mongoose] Connected to mongoDB");
+        await initCache(process.env.REDIS_URI);
+        logger.info("[cache] Speedgoose cache layer initialized");
+      })
+      .catch((e) => {
+        logger.error("[mongoose] Error while DB connecting. Retrying in 5 seconds...", {
+          message: e.message,
+          error: e,
+        });
+        // Retry after 5 seconds
+        return new Promise((resolve) => setTimeout(() => resolve(connectWithRetry()), 5000));
+      })
+  );
 };
 
 //Body Parser
@@ -61,7 +65,8 @@ app.use(
   }),
 );
 app.use(formData.parse());
-app.use(cors());
+// Lets browsers reuse a preflight for a day instead of sending one per request.
+app.use(cors({ maxAge: 86400 }));
 
 //Définition des CORS
 app.use((_, res, next) => {
@@ -73,6 +78,12 @@ app.use((_, res, next) => {
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS, PUT, PATCH, DELETE");
   res.setHeader("Access-Control-Allow-Credentials", "true");
   next();
+});
+
+// Account sign-up, login and management are closed while the database is struggling.
+app.use("/user", (_req, _res, next) => {
+  if (!isDegradedMode()) return next();
+  next(new ServiceUnavailableError("Service overloaded, try again later", OVERLOADED_ERROR_CODE));
 });
 
 // Setup routes

@@ -7,6 +7,7 @@ export const cdnCacheTags = {
   structure: (structureId: string) => `structure-${structureId}`,
   contentLists: "content-lists",
   themesAndNeeds: "themes-needs",
+  languages: "languages",
 };
 
 export const getContentCacheTags = (dispositif: GetDispositifResponse): string[] => {

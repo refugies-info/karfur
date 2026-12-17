@@ -51,11 +51,16 @@ const AuthEmail = () => {
             `?email=${email}${res.verificationCode ? "&2fa=true" : ""}`,
           ),
         );
-      } catch (e) {
-        router.push(getPath("/auth/inscription", "fr", `?email=${email}`));
+      } catch (e: any) {
+        // Only an unknown email leads to sign-up: an outage must not look like a new account.
+        if (e.response?.status === 404) {
+          router.push(getPath("/auth/inscription", "fr", `?email=${email}`));
+          return;
+        }
+        setError(handleError(e.response?.data?.code, email, undefined) ?? "");
       }
     },
-    [router, email],
+    [router, email, handleError],
   );
 
   const loginGoogle = useCallback(() => {
