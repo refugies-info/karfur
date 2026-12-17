@@ -9,14 +9,16 @@ import { Spinner } from "reactstrap";
 import { getPath } from "routes";
 import { type BackendRouteType, backendRoutes } from "~/components/Backend/screens/routes";
 import UnauthorizedAccess from "~/components/Navigation/UnauthorizedAccess/UnauthorizedAccess";
+import { ServiceUnavailable, withServiceUnavailable } from "~/components/Pages/ServiceUnavailable";
 import SEO from "~/components/Seo";
 import { useAuth } from "~/hooks";
+import { SERVICE_OVERLOADED } from "~/hooks/useLogin";
 import useRouterLocale from "~/hooks/useRouterLocale";
-import { defaultStaticProps } from "~/lib/getDefaultStaticProps";
+import { accountPageServerSideProps } from "~/lib/getDefaultStaticProps";
 import { setLoginRedirect } from "~/lib/loginRedirect";
 import styles from "~/scss/pages/backend.module.scss";
 import { LoadingStatusKey } from "~/services/LoadingStatus/loadingStatus.actions";
-import { isLoadingSelector } from "~/services/LoadingStatus/loadingStatus.selectors";
+import { errorSelector, isLoadingSelector } from "~/services/LoadingStatus/loadingStatus.selectors";
 import { fetchUserActionCreator } from "~/services/User/user.actions";
 import { userSelector } from "~/services/User/user.selectors";
 import API from "~/utils/API";
@@ -37,6 +39,8 @@ const Redirect = () => {
 const Backend = () => {
   const user = useSelector(userSelector);
   const isLoading = useSelector(isLoadingSelector(LoadingStatusKey.FETCH_USER));
+  const isOverloaded =
+    useSelector(errorSelector(LoadingStatusKey.FETCH_USER)) === SERVICE_OVERLOADED;
   const dispatch = useDispatch();
   const router = useRouter();
   const routerLocale = useRouterLocale();
@@ -53,8 +57,8 @@ const Backend = () => {
   }, []);
 
   useEffect(() => {
-    if (!userLoaded && !isLoading && isAuth) dispatch(fetchUserActionCreator());
-  }, [userLoaded, isLoading, isAuth, dispatch]);
+    if (!userLoaded && !isLoading && !isOverloaded && isAuth) dispatch(fetchUserActionCreator());
+  }, [userLoaded, isLoading, isOverloaded, isAuth, dispatch]);
 
   const isAuthorized = useCallback(
     (route: BackendRouteType) => {
@@ -75,10 +79,11 @@ const Backend = () => {
 
   const state = useMemo(() => {
     if (isLoading && !userLoaded) return "loading"; // no spinner if user is being re-fetched
+    if (isOverloaded) return "overloaded";
     if (!API.isAuth()) return "anonymous";
     if (isInBrowser() && mounted && userLoaded) return "ready";
     return null;
-  }, [isLoading, userLoaded, mounted]);
+  }, [isLoading, isOverloaded, userLoaded, mounted]);
 
   return (
     <>
@@ -88,6 +93,7 @@ const Backend = () => {
           <Spinner color="success" />
         </div>
       )}
+      {state === "overloaded" && <ServiceUnavailable />}
       {state === "anonymous" && <Redirect />}
       {state === "ready" && (
         <Router history={history || createBrowserHistory()}>
@@ -115,6 +121,6 @@ const Backend = () => {
   );
 };
 
-export const getServerSideProps = defaultStaticProps;
+export const getServerSideProps = accountPageServerSideProps;
 
-export default Backend;
+export default withServiceUnavailable(Backend);

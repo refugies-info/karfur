@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import dbConnect from "~/lib/db";
+import { isDegradedMode, setServiceUnavailable } from "~/lib/degradedMode";
 import {
   buildQueryParams,
   computeSearchResults,
@@ -15,6 +16,10 @@ const handler = async (
 ) => {
   if (req.method !== "GET") {
     return res.status(405).json({ message: "Method Not Allowed" });
+  }
+  if (isDegradedMode()) {
+    setServiceUnavailable(res);
+    return res.json({ message: "Service overloaded, try again later" });
   }
 
   try {

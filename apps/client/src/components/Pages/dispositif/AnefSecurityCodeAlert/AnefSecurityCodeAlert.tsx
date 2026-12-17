@@ -16,7 +16,7 @@ export const ANEF_SECURITY_CODE_DEMARCHE_IDS = [
 
 // Absolute production URL: this procedure only exists in the production database, not on staging.
 const PRODUCTION_SITE_URL = "https://refugies.info";
-const ANEF_SECURITY_CODE_DEMARCHE_ID = "6b0803fd9d2fd570aec39db4";
+export const ANEF_SECURITY_CODE_DEMARCHE_ID = "6b0803fd9d2fd570aec39db4";
 
 export const AnefSecurityCodeAlert = () => {
   const { t } = useTranslation();
