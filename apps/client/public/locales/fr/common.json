@@ -8,7 +8,11 @@
   "503": {
     "title": "Service momentanément indisponible",
     "text": "Le site est en surcharge, revenez dans quelques minutes.",
-    "overloaded": "Le site est en surcharge, revenez plus tard."
+    "overloaded": "Le site est en surcharge, revenez plus tard.",
+    "searchTitle": "La recherche est momentanément indisponible.",
+    "searchText": "En attendant, voici une sélection de fiches.",
+    "coursesTitle": "La recherche de cours est momentanément indisponible.",
+    "coursesText": "En attendant, voici la liste des cours."
   },
   "Header": {
     "serviceName": "Réfugiés.info",
