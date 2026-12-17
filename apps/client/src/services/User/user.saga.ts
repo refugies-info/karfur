@@ -2,6 +2,7 @@ import type { GetUserInfoResponse } from "@refugies-info/api-types";
 import type { AxiosError } from "axios";
 import type { SagaIterator } from "redux-saga";
 import { call, put, select, takeLatest } from "redux-saga/effects";
+import { SERVICE_OVERLOADED } from "~/hooks/useLogin";
 import { addToQueryActionCreator } from "~/services/SearchResults/searchResults.actions";
 import { logger } from "../../logger";
 import API from "../../utils/API";
@@ -65,6 +66,12 @@ export function* fetchUser(action: ReturnType<typeof fetchUserActionCreator>): S
   } catch (error) {
     logger.error("Error while fetching user", { error });
     yield put(setUserActionCreator(null));
+    // Ends the loading so the back office stops spinning, and stops callers from refetching.
+    if (
+      (<AxiosError<{ code?: string }, unknown>>error).response?.data?.code === SERVICE_OVERLOADED
+    ) {
+      yield put(setError(LoadingStatusKey.FETCH_USER, SERVICE_OVERLOADED));
+    }
   }
 }
 
