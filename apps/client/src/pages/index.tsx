@@ -27,10 +27,13 @@ import SEO from "~/components/Seo";
 import DispositifCard from "~/components/UI/DispositifCard";
 import { LEARN_FRENCH_THEME_ID } from "~/data/learnFrench";
 import { useLocale, useRTL } from "~/hooks";
+import { isBuildPhase, isDegradedMode } from "~/lib/degradedMode";
 import { getLanguageFromLocale } from "~/lib/getLanguageFromLocale";
 import { Event } from "~/lib/tracking";
 import commonStyles from "~/scss/components/staticPages.module.scss";
 import { wrapper } from "~/services/configureStore";
+import { LoadingStatusKey } from "~/services/LoadingStatus/loadingStatus.actions";
+import { hasErroredSelector } from "~/services/LoadingStatus/loadingStatus.selectors";
 import { toggleNewsletterModalAction } from "~/services/Miscellaneous/miscellaneous.actions";
 import { fetchNeedsActionCreator } from "~/services/Needs/needs.actions";
 import { fetchThemesActionCreator } from "~/services/Themes/themes.actions";
@@ -173,6 +176,13 @@ const Homepage = (props: Props) => {
 };
 
 export const getStaticProps = wrapper.getStaticProps((store) => async ({ locale }) => {
+  // Throwing during a regeneration keeps the last good page. A build must not fail
+  // because the API is down, so it renders the empty page and retries soon after.
+  const failOutsideBuild = (error: unknown) => {
+    if (!isBuildPhase()) throw error;
+  };
+  if (isDegradedMode()) failOutsideBuild(new Error("[index] degraded mode, page not regenerated"));
+
   const action = fetchThemesActionCreator();
   store.dispatch(action);
   store.dispatch(END);
@@ -185,6 +195,7 @@ export const getStaticProps = wrapper.getStaticProps((store) => async ({ locale 
   let dispositifs: SimpleDispositif[] = [];
   let frenchCourses: SimpleDispositif[] = [];
 
+  let failed = hasErroredSelector(LoadingStatusKey.FETCH_THEMES)(store.getState());
   try {
     contentStatistics = await API.getDispositifsStatistics({
       facets: [
@@ -224,7 +235,9 @@ export const getStaticProps = wrapper.getStaticProps((store) => async ({ locale 
     });
   } catch (e) {
     logger.error("[index] build page", e);
+    failed = true;
   }
+  if (failed) failOutsideBuild(new Error("[index] API unavailable, last good page kept"));
 
   return {
     props: {
@@ -236,7 +249,7 @@ export const getStaticProps = wrapper.getStaticProps((store) => async ({ locale 
       dispositifs,
       frenchCourses,
     },
-    revalidate: 60 * 10,
+    revalidate: failed ? 60 : 60 * 10,
   };
 });
 

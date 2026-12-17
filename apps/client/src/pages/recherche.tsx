@@ -8,6 +8,7 @@ import type {
   TypeOptions,
 } from "data/searchFilters";
 import debounce from "lodash/debounce";
+import type { GetServerSidePropsResult } from "next";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
@@ -17,11 +18,13 @@ import { END } from "redux-saga";
 import { getPath, isRoute } from "routes";
 import SearchHeader from "~/components/Pages/recherche/SearchHeader";
 import SearchResults from "~/components/Pages/recherche/SearchResults";
+import { ServiceUnavailable } from "~/components/Pages/ServiceUnavailable";
 import SEO from "~/components/Seo";
 import { useLocale, useUtmz } from "~/hooks";
 import { useSearchData } from "~/hooks/recherche/useSearchData";
 import { cls } from "~/lib/classname";
 import dbConnect from "~/lib/db";
+import { isDegradedMode, setServiceUnavailable } from "~/lib/degradedMode";
 import { getLanguageFromLocale } from "~/lib/getLanguageFromLocale";
 import { buildUrlQuery } from "~/lib/recherche/buildUrlQuery";
 import decodeQuery from "~/lib/recherche/decodeUrlQuery";
@@ -88,6 +91,8 @@ interface Props {
   initialResults: SearchResponse | null;
   initialCounts: SearchCountsResponse | null;
 }
+
+type PageProps = Props | { serviceUnavailable: true };
 
 const Recherche = ({ initialQuery, initialResults, initialCounts }: Props) => {
   const { t } = useTranslation();
@@ -193,7 +198,18 @@ const Recherche = ({ initialQuery, initialResults, initialCounts }: Props) => {
 
 export const getServerSideProps = wrapper.getServerSideProps(
   (store) =>
-    async ({ query, locale }) => {
+    async ({ query, locale, res }): Promise<GetServerSidePropsResult<PageProps>> => {
+      const serviceUnavailable = async () => {
+        setServiceUnavailable(res);
+        return {
+          props: {
+            serviceUnavailable: true as const,
+            ...(await serverSideTranslations(getLanguageFromLocale(locale), ["common"])),
+          },
+        };
+      };
+      if (isDegradedMode()) return serviceUnavailable();
+
       // Fetch themes and needs via existing sagas (from Express server)
       // NOTE: We do NOT dispatch toggleLangueActionCreator here because its saga
       // triggers fetchActiveDispositifsActionsCreator which loads ALL dispositifs.
@@ -248,8 +264,9 @@ export const getServerSideProps = wrapper.getServerSideProps(
         initialResults = JSON.parse(JSON.stringify(searchResponse));
         initialCounts = countsResponse ? JSON.parse(JSON.stringify(countsResponse)) : null;
       } catch (error) {
-        // If DB connection fails, render with empty results (client will retry)
+        // An empty result page would look like a real answer.
         console.error("SSR search failed:", error);
+        return serviceUnavailable();
       }
 
       return {
@@ -263,4 +280,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
     },
 );
 
-export default Recherche;
+const RecherchePage = (props: PageProps) =>
+  "serviceUnavailable" in props ? <ServiceUnavailable /> : <Recherche {...props} />;
+
+export default RecherchePage;
