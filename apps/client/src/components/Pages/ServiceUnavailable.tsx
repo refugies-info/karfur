@@ -1,5 +1,6 @@
 import { Button } from "@codegouvfr/react-dsfr/Button";
 import { useTranslation } from "next-i18next";
+import type { ComponentType } from "react";
 import SEO from "~/components/Seo";
 
 export const ServiceUnavailable = () => {
@@ -25,3 +26,8 @@ export const ServiceUnavailable = () => {
     </>
   );
 };
+
+export const withServiceUnavailable =
+  <P extends object>(Page: ComponentType<P>) =>
+  ({ serviceUnavailable, ...props }: P & { serviceUnavailable?: boolean }) =>
+    serviceUnavailable ? <ServiceUnavailable /> : <Page {...(props as P)} />;

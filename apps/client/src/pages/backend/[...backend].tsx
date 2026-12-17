@@ -9,12 +9,12 @@ import { Spinner } from "reactstrap";
 import { getPath } from "routes";
 import { type BackendRouteType, backendRoutes } from "~/components/Backend/screens/routes";
 import UnauthorizedAccess from "~/components/Navigation/UnauthorizedAccess/UnauthorizedAccess";
-import { ServiceUnavailable } from "~/components/Pages/ServiceUnavailable";
+import { ServiceUnavailable, withServiceUnavailable } from "~/components/Pages/ServiceUnavailable";
 import SEO from "~/components/Seo";
 import { useAuth } from "~/hooks";
 import { SERVICE_OVERLOADED } from "~/hooks/useLogin";
 import useRouterLocale from "~/hooks/useRouterLocale";
-import { defaultStaticProps } from "~/lib/getDefaultStaticProps";
+import { accountPageServerSideProps } from "~/lib/getDefaultStaticProps";
 import { setLoginRedirect } from "~/lib/loginRedirect";
 import styles from "~/scss/pages/backend.module.scss";
 import { LoadingStatusKey } from "~/services/LoadingStatus/loadingStatus.actions";
@@ -121,6 +121,6 @@ const Backend = () => {
   );
 };
 
-export const getServerSideProps = defaultStaticProps;
+export const getServerSideProps = accountPageServerSideProps;
 
-export default Backend;
+export default withServiceUnavailable(Backend);
