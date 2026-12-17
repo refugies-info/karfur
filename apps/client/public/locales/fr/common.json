@@ -5,6 +5,11 @@
     "text2": "Le lien est peut-être incorrect ou la page a été déplacée.",
     "cta": "Retour à la page d’accueil"
   },
+  "503": {
+    "title": "Service momentanément indisponible",
+    "text": "Le site est en surcharge, revenez dans quelques minutes.",
+    "overloaded": "Le site est en surcharge, revenez plus tard."
+  },
   "Header": {
     "serviceName": "Réfugiés.info",
     "serviceTagline": "L'information pour les réfugiés en France",

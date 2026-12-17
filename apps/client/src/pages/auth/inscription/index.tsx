@@ -17,6 +17,7 @@ import SEO from "~/components/Seo";
 import ErrorMessage from "~/components/UI/ErrorMessage";
 import PasswordCriteriaLabel from "~/components/User/PasswordCriteriaLabel";
 import { useAuthRedirect, useRegisterFlow } from "~/hooks";
+import { OVERLOADED_FALLBACK, SERVICE_OVERLOADED } from "~/hooks/useLogin";
 import { cls } from "~/lib/classname";
 import { defaultStaticProps } from "~/lib/getDefaultStaticProps";
 import { getRegisterInfos } from "~/lib/loginRedirect";
@@ -59,7 +60,9 @@ const AuthLogin = () => {
         if (token) start(token, registerInfos?.role);
       } catch (e: any) {
         const errorCode = e.response?.data?.code;
-        if (errorCode === "PASSWORD_TOO_WEAK") {
+        if (errorCode === SERVICE_OVERLOADED) {
+          setError(t("503.overloaded", OVERLOADED_FALLBACK));
+        } else if (errorCode === "PASSWORD_TOO_WEAK") {
           setError("Votre mot de passe est trop faible.");
         } else {
           logger.error(e);
@@ -67,7 +70,7 @@ const AuthLogin = () => {
         }
       }
     },
-    [router, passwordStrength, email, dispatch, start],
+    [router, passwordStrength, email, dispatch, start, t],
   );
 
   if (!email) return null;
