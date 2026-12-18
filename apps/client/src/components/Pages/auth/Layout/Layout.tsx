@@ -49,15 +49,6 @@ const Layout = (props: Props) => {
                   className="underline"
                 >
                   article d'aide
-                </a>{" "}
-                ou contactez-nous{" "}
-                <a
-                  href="https://go.crisp.chat/chat/embed/?website_id=74e04b98-ef6b-4cb0-9daf-f8a2b643e121"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline"
-                >
-                  via notre livechat
                 </a>
                 .
               </>
