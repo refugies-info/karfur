@@ -1,5 +1,5 @@
-import { DispositifStatus } from "@refugies-info/api-types";
-import type { Langue } from "@refugies-info/mongo";
+import { cdnCacheTags, DispositifStatus } from "@refugies-info/api-types";
+import { type Langue, purgeCdn } from "@refugies-info/mongo";
 import logger from "~/logger";
 import { getActiveContents, getCountDispositifs } from "../dispositif/dispositif.repository";
 import { getActiveLanguagesFromDB, updateLanguageAvancementInDB } from "./langues.repository";
@@ -31,6 +31,7 @@ export const updateLanguagesAvancement = async () => {
       }),
     );
     logger.info("[updateLanguagesAvancement] successfully updated avancement");
+    await purgeCdn({ cacheTags: [cdnCacheTags.languages] });
   } catch (e) {
     logger.error("[updateLanguagesAvancement] error", e);
   }

@@ -1,4 +1,4 @@
-import type { Id } from "@refugies-info/api-types";
+import { ContentType, type Id, type SimpleDispositif } from "@refugies-info/api-types";
 import type {
   AgeOptions,
   FrenchOptions,
@@ -8,6 +8,7 @@ import type {
   TypeOptions,
 } from "data/searchFilters";
 import debounce from "lodash/debounce";
+import type { GetServerSidePropsResult } from "next";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
@@ -17,14 +18,18 @@ import { END } from "redux-saga";
 import { getPath, isRoute } from "routes";
 import SearchHeader from "~/components/Pages/recherche/SearchHeader";
 import SearchResults from "~/components/Pages/recherche/SearchResults";
+import { SearchSelection } from "~/components/Pages/recherche/SearchSelection";
+import { ServiceUnavailable } from "~/components/Pages/ServiceUnavailable";
 import SEO from "~/components/Seo";
 import { useLocale, useUtmz } from "~/hooks";
 import { useSearchData } from "~/hooks/recherche/useSearchData";
 import { cls } from "~/lib/classname";
 import dbConnect from "~/lib/db";
+import { isDegradedMode, setServiceUnavailable } from "~/lib/degradedMode";
 import { getLanguageFromLocale } from "~/lib/getLanguageFromLocale";
 import { buildUrlQuery } from "~/lib/recherche/buildUrlQuery";
 import decodeQuery from "~/lib/recherche/decodeUrlQuery";
+import { getDegradedSelection } from "~/lib/recherche/degradedSelection";
 import { buildQueryParams, computeSearchResults, type SearchResponse } from "~/lib/search-helpers";
 import { computeSearchCounts, type SearchCountsResponse } from "~/pages/api/search/counts";
 import styles from "~/scss/pages/recherche.module.scss";
@@ -88,6 +93,13 @@ interface Props {
   initialResults: SearchResponse | null;
   initialCounts: SearchCountsResponse | null;
 }
+
+interface SelectionProps {
+  selection: { results: SimpleDispositif[]; page: number; pageCount: number };
+  type: ContentType | null;
+}
+
+type PageProps = Props | { serviceUnavailable: true } | SelectionProps;
 
 const Recherche = ({ initialQuery, initialResults, initialCounts }: Props) => {
   const { t } = useTranslation();
@@ -193,7 +205,16 @@ const Recherche = ({ initialQuery, initialResults, initialCounts }: Props) => {
 
 export const getServerSideProps = wrapper.getServerSideProps(
   (store) =>
-    async ({ query, locale }) => {
+    async ({ query, locale, res }): Promise<GetServerSidePropsResult<PageProps>> => {
+      const serviceUnavailable = async () => {
+        setServiceUnavailable(res);
+        return {
+          props: {
+            serviceUnavailable: true as const,
+            ...(await serverSideTranslations(getLanguageFromLocale(locale), ["common"])),
+          },
+        };
+      };
       // Fetch themes and needs via existing sagas (from Express server)
       // NOTE: We do NOT dispatch toggleLangueActionCreator here because its saga
       // triggers fetchActiveDispositifsActionsCreator which loads ALL dispositifs.
@@ -211,6 +232,24 @@ export const getServerSideProps = wrapper.getServerSideProps(
       // Decode URL query into SearchQuery
       const initialQuery = decodeQuery(query, store.getState().themes.activeThemes);
       store.dispatch(addToQueryActionCreator(initialQuery));
+
+      if (isDegradedMode()) {
+        try {
+          const type = [ContentType.DISPOSITIF, ContentType.DEMARCHE].find(
+            (t) => t === initialQuery.type,
+          );
+          return {
+            props: {
+              selection: await getDegradedSelection(type, locale || "fr", Number(query.page)),
+              type: type ?? null,
+              ...(await serverSideTranslations(getLanguageFromLocale(locale), ["common"])),
+            },
+          };
+        } catch (error) {
+          console.error("Degraded search selection failed:", error);
+          return serviceUnavailable();
+        }
+      }
 
       let initialResults: SearchResponse | null = null;
       let initialCounts: SearchCountsResponse | null = null;
@@ -248,8 +287,9 @@ export const getServerSideProps = wrapper.getServerSideProps(
         initialResults = JSON.parse(JSON.stringify(searchResponse));
         initialCounts = countsResponse ? JSON.parse(JSON.stringify(countsResponse)) : null;
       } catch (error) {
-        // If DB connection fails, render with empty results (client will retry)
+        // An empty result page would look like a real answer.
         console.error("SSR search failed:", error);
+        return serviceUnavailable();
       }
 
       return {
@@ -263,4 +303,21 @@ export const getServerSideProps = wrapper.getServerSideProps(
     },
 );
 
-export default Recherche;
+const RecherchePage = (props: PageProps) => {
+  const locale = useLocale();
+  if ("serviceUnavailable" in props) return <ServiceUnavailable />;
+  if ("selection" in props) {
+    const typeQuery = props.type ? `type=${props.type}&` : "";
+    return (
+      <div className={styles.container}>
+        <SearchSelection
+          {...props.selection}
+          getPageHref={(page) => getPath("/recherche", locale, `?${typeQuery}page=${page}`)}
+        />
+      </div>
+    );
+  }
+  return <Recherche {...props} />;
+};
+
+export default RecherchePage;

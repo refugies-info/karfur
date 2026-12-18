@@ -49,6 +49,7 @@ import {
   Security,
 } from "tsoa";
 import { allowCdnCache, thenPurgeCdn } from "~/libs/cdnCache";
+import { isDegradedMode } from "~/libs/degradedMode";
 import { validateId } from "~/libs/validateId";
 import logger from "~/logger";
 import type { Response, ResponseWithData } from "~/types/interface";
@@ -95,6 +96,7 @@ import type { DemarchesData, DispositifsData } from "~/workflows/dispositif/news
 export class DispositifController extends Controller {
   @Get("/")
   public async get(@Queries() query: GetDispositifsRequest): ResponseWithData<SimpleDispositif[]> {
+    allowCdnCache(this, [cdnCacheTags.contentLists]);
     return getDispositifs(query);
   }
 
@@ -243,6 +245,11 @@ export class DispositifController extends Controller {
   @Post("/{id}/views")
   public async addViewOrFavorite(@Path() id: string, @Body() types: AddViewsRequest): Response {
     validateId(id, "dispositif");
+    // View counts are not worth a database write while the database is struggling.
+    if (isDegradedMode()) {
+      this.setStatus(204);
+      return { text: "success" };
+    }
     return updateNbVuesOrFavoritesOnContent(id, types);
   }
 
