@@ -23,7 +23,7 @@ describe("GET /api/webhook/widget-config/[id]/stats on MongoDB", () => {
   beforeAll(async () => {
     mongod = await MongoMemoryServer.create();
     connection = await mongoose.createConnection(mongod.getUri()).asPromise();
-  });
+  }, 60000); // leaves time to download the MongoDB binary on a fresh CI runner
 
   afterAll(async () => {
     await connection.close();
