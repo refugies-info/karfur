@@ -8,7 +8,11 @@ import { getPath } from "~/routes";
 import { userSelector } from "~/services/User/user.selectors";
 import styles from "./LoginButton.module.scss";
 
-const LoginButton = () => {
+interface LoginButtonProps {
+  hideLogIn?: boolean;
+}
+
+const LoginButton = ({ hideLogIn = false }: LoginButtonProps) => {
   const locale = useLocale();
   const { user } = useSelector(userSelector);
   const { t } = useTranslation();
@@ -16,6 +20,8 @@ const LoginButton = () => {
   const hasAdminRole = user?.roles?.some((role) => role.nom === RoleName.ADMIN);
   const hasTranslatorRole = user?.roles?.some((role) => role.nom === RoleName.TRAD);
   const hasWriterRole = user?.roles?.some((role) => role.nom === RoleName.CONTRIB);
+
+  if (!user && hideLogIn) return null;
 
   let buttonLink = "/backend/user-profile";
   if (hasAdminRole) {
