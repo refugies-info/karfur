@@ -70,19 +70,11 @@ const Metadata = ({
   withTitle?: boolean;
 }) => {
   const { t } = useTranslationWithRTL();
-  /**
-   * Exception : some Metadata must  be display in any case
-   * - frenchLevel
-   * - publicStatus
-   * - age
-   */
-  if (
-    !metadatas[metadataKey] &&
-    metadataKey !== "frenchLevel" &&
-    metadataKey !== "age" &&
-    metadataKey !== "publicStatus"
-  )
-    return null;
+  const value = metadatas[metadataKey];
+  const isEmpty = !value || (Array.isArray(value) && value.length === 0);
+  // An empty frenchLevel or age means "all levels" / "all ages", so it is still displayed.
+  // An empty publicStatus is hidden, like on the website: it does not mean "every status".
+  if (isEmpty && metadataKey !== "frenchLevel" && metadataKey !== "age") return null;
 
   return (
     <Columns
