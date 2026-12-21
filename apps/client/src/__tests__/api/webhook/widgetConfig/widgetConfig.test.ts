@@ -2,6 +2,7 @@ import * as webhookUtils from "../../../../lib/webhookUtils";
 import * as widgetConfigFilters from "../../../../lib/widgetConfigFilters";
 import dispositifSearchHandler from "../../../../pages/api/webhook/dispositif/search";
 import getByIdHandler from "../../../../pages/api/webhook/widget-config/[id]";
+import statsHandler from "../../../../pages/api/webhook/widget-config/[id]/stats";
 import createHandler from "../../../../pages/api/webhook/widget-config/create";
 import deleteHandler from "../../../../pages/api/webhook/widget-config/delete";
 import listHandler from "../../../../pages/api/webhook/widget-config/index";
@@ -67,6 +68,7 @@ describe("Widget config webhooks", () => {
       findById: jest.fn(),
       updateOne: jest.fn(),
     },
+    WidgetEvent: { aggregate: jest.fn() },
   };
 
   beforeEach(() => {
@@ -525,6 +527,39 @@ describe("Widget config webhooks", () => {
 
       expect(res.status).toHaveBeenCalledWith(200);
       expect(res.json).toHaveBeenCalledWith(widgetConfig);
+    });
+  });
+
+  describe("GET /api/webhook/widget-config/[id]/stats", () => {
+    it("returns 404 for a deleted widget", async () => {
+      models.WidgetConfig.findById.mockReturnValue(
+        chainable({ _id: widgetConfigId, status: "deleted" }),
+      );
+      const res = mockResponse();
+
+      await statsHandler(mockRequest({ method: "GET", query: { id: widgetConfigId } }), res);
+
+      expect(res.status).toHaveBeenCalledWith(404);
+      expect(models.WidgetEvent.aggregate).not.toHaveBeenCalled();
+    });
+
+    it("returns the event totals of the widget by type", async () => {
+      models.WidgetConfig.findById.mockReturnValue(
+        chainable({ _id: widgetConfigId, publicId: "p1", status: "active" }),
+      );
+      models.WidgetEvent.aggregate.mockResolvedValue([
+        { _id: "view", count: 12 },
+        { _id: "search", count: 3 },
+      ]);
+      const res = mockResponse();
+
+      await statsHandler(mockRequest({ method: "GET", query: { id: widgetConfigId } }), res);
+
+      expect(models.WidgetEvent.aggregate.mock.calls[0][0][0]).toEqual({
+        $match: { publicId: "p1" },
+      });
+      expect(res.status).toHaveBeenCalledWith(200);
+      expect(res.json).toHaveBeenCalledWith({ view: 12, search: 3 });
     });
   });
 

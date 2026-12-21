@@ -17,7 +17,7 @@ export const ANEF_SECURITY_CODE_DEMARCHE_IDS = [
   "6392ff59bcd2075a379203a9", // Déclarer un changement de situation sur le site de l'ANEF
 ];
 
-const ANEF_SECURITY_CODE_DEMARCHE_ID = "6b0803fd9d2fd570aec39db4";
+export const ANEF_SECURITY_CODE_DEMARCHE_ID = "6b0803fd9d2fd570aec39db4";
 
 export const AnefSecurityCodeAlert = () => {
   const theme = useTheme();

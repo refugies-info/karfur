@@ -25,6 +25,7 @@ import { IMAGE_SIZE, InfocardImage } from "./InfocardImage";
 interface Props {
   content: GetDispositifResponse;
   color: string;
+  hidePublic?: boolean;
 }
 
 const MainContainer = styled.View`
@@ -69,19 +70,11 @@ const Metadata = ({
   withTitle?: boolean;
 }) => {
   const { t } = useTranslationWithRTL();
-  /**
-   * Exception : some Metadata must  be display in any case
-   * - frenchLevel
-   * - publicStatus
-   * - age
-   */
-  if (
-    !metadatas[metadataKey] &&
-    metadataKey !== "frenchLevel" &&
-    metadataKey !== "age" &&
-    metadataKey !== "publicStatus"
-  )
-    return null;
+  const value = metadatas[metadataKey];
+  const isEmpty = !value || (Array.isArray(value) && value.length === 0);
+  // An empty frenchLevel or age means "all levels" / "all ages", so it is still displayed.
+  // An empty publicStatus is hidden, like on the website: it does not mean "every status".
+  if (isEmpty && metadataKey !== "frenchLevel" && metadataKey !== "age") return null;
 
   return (
     <Columns
@@ -128,7 +121,7 @@ const Section = ({
   </SectionContainer>
 );
 
-const InfocardsSectionComponent = ({ content, color }: Props) => {
+const InfocardsSectionComponent = ({ content, color, hidePublic }: Props) => {
   const { t } = useTranslationWithRTL();
   const metadatas = useMemo(() => content.metadatas, [content.metadatas]);
   const upcomingSessions = useMemo(
@@ -176,15 +169,17 @@ const InfocardsSectionComponent = ({ content, color }: Props) => {
             </Section>
           )}
 
-          <Section color={color} title={t("Infocards.publicTitle", "Public visé")}>
-            <Metadata color={color} metadatas={metadatas} metadataKey="publicStatus" withTitle />
-            {metadatas.public && (
-              <Metadata color={color} metadatas={metadatas} metadataKey="public" withTitle />
-            )}
+          {!hidePublic && (
+            <Section color={color} title={t("Infocards.publicTitle", "Public visé")}>
+              <Metadata color={color} metadatas={metadatas} metadataKey="publicStatus" withTitle />
+              {metadatas.public && (
+                <Metadata color={color} metadatas={metadatas} metadataKey="public" withTitle />
+              )}
 
-            <Metadata color={color} metadatas={metadatas} metadataKey="frenchLevel" withTitle />
-            <Metadata color={color} metadatas={metadatas} metadataKey="age" withTitle />
-          </Section>
+              <Metadata color={color} metadatas={metadatas} metadataKey="frenchLevel" withTitle />
+              <Metadata color={color} metadatas={metadatas} metadataKey="age" withTitle />
+            </Section>
+          )}
 
           {metadatas.price && (
             <Section color={color} title={t("Infocards.price", "Prix")}>

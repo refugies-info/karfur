@@ -35,7 +35,7 @@ const Banner = (props: Props) => {
   return (
     <div
       className={cn(
-        "h-[400px] max-lg:h-[240px] print:hidden",
+        "h-[400px] max-lg:h-[240px] max-sm:h-[180px] print:hidden",
         styles.banner,
         pageContext.mode === "translate" && styles.translate,
       )}

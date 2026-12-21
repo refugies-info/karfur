@@ -1,21 +1,25 @@
-import { cdnCacheTags, DispositifStatus } from "@refugies-info/api-types";
+import { cdnCacheTags, DispositifOrigin, DispositifStatus } from "@refugies-info/api-types";
 import { type Langue, purgeCdn } from "@refugies-info/mongo";
 import logger from "~/logger";
-import { getActiveContents, getCountDispositifs } from "../dispositif/dispositif.repository";
+import { getCountDispositifs } from "../dispositif/dispositif.repository";
 import { getActiveLanguagesFromDB, updateLanguageAvancementInDB } from "./langues.repository";
 
 export const updateLanguagesAvancement = async () => {
   logger.info("[updateLanguagesAvancement] received a call");
-  const activeLanguages = await getActiveLanguagesFromDB();
 
-  const activesContents = await getActiveContents({ _id: 1 });
-  const nbActivesContents = activesContents.length;
+  // Only RI contents are offered to translators (RCO ones are not), and a missing origin means RI.
+  const translatableContents = {
+    status: DispositifStatus.ACTIVE,
+    origin: { $in: [DispositifOrigin.RI, null] },
+  };
 
   try {
+    const activeLanguages = await getActiveLanguagesFromDB();
+    const nbActivesContents = await getCountDispositifs(translatableContents);
     await Promise.all(
       activeLanguages.map(async (langue: Langue) => {
         const nbPublishedTrad = await getCountDispositifs({
-          status: DispositifStatus.ACTIVE,
+          ...translatableContents,
           [`translations.${langue.i18nCode}`]: { $exists: true },
         });
 

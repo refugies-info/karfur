@@ -9,12 +9,13 @@ import CardSessions from "./CardSessions";
 
 interface Props {
   className?: string;
+  hidePublic?: boolean;
 }
 
 /**
  * Shows the metadatas of a dispositif, with Cards, in VIEW mode
  */
-const Metadatas = ({ className }: Props) => {
+const Metadatas = ({ className, hidePublic }: Props) => {
   const { t } = useTranslation();
 
   const dispositifSelector = useSelector(selectedDispositifSelector);
@@ -25,7 +26,7 @@ const Metadatas = ({ className }: Props) => {
       <h2 className="text-title-lg font-bold lg:hidden">{t("Dispositif.importantInformations")}</h2>
 
       {dispositifSelector.origin === "RCO" && <CardSessions />}
-      <CardPublic />
+      {!hidePublic && <CardPublic />}
       <CardInfo />
       <CardConditions />
     </div>
