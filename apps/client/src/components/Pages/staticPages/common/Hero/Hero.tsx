@@ -23,7 +23,7 @@ export const Hero = React.forwardRef<HTMLDivElement | null, Props>((props, ref) 
           <Button
             iconId="fr-icon-arrow-right-line"
             iconPosition="right"
-            className="fr-button-reverse max-md:text-large mt-10 w-full justify-center max-md:min-h-[48px] md:w-auto"
+            className="fr-button-reverse mt-10 max-lg:hidden"
             linkProps={{
               href: "#register",
             }}
