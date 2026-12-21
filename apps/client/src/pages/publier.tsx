@@ -102,6 +102,7 @@ const RecensezVotreAction = (props: Props) => {
         buttonTitle="Rédiger une fiche"
         image={MockupsRI}
         imageWidth={540}
+        hideButtonOnPhone
       />
 
       <SecondaryNavbar
@@ -457,6 +458,7 @@ const RecensezVotreAction = (props: Props) => {
             subtitleLoggedIn="Vous savez tout, vous pouvez rédiger votre première fiche."
             btnLoggedIn="Rédiger une fiche"
             subtitleMobile="La rédaction d’une fiche n’est possible que depuis un ordinateur. Nous pouvons vous envoyer un mail pour vous inscrire !"
+            subtitlePhone="Rendez-vous sur votre ordinateur pour créer un compte et démarrer la rédaction de votre fiche."
             associatedRole={RoleName.CONTRIB}
           />
         </div>

@@ -23,12 +23,15 @@ interface Props {
   /** When the action is a plain navigation it must be a link, not a button (RGAA 7.1). */
   hrefLoggedIn?: string;
   subtitleMobile: string;
+  /** Replaces the desktop subtitle and hides its button on phones. */
+  subtitlePhone?: string;
   associatedRole: RoleName.TRAD | RoleName.CONTRIB;
 }
 
 const Register = (props: Props) => {
   const router = useRouter();
-  const { isTablet } = useWindowSize();
+  const { isMobile, isTablet } = useWindowSize();
+  const showPhoneNotice = isMobile && !!props.subtitlePhone;
   const { isAuth } = useAuth();
 
   const onRegister = () => {
@@ -124,8 +127,14 @@ const Register = (props: Props) => {
             className="mx-auto mb-10"
           />
           <Title2 smallMb>C’est parti !</Title2>
-          <p className="text-chapo mb-6">{isAuth ? props.subtitleLoggedIn : props.subtitleForm}</p>
-          {isAuth ? (
+          <p className="text-chapo mb-6">
+            {showPhoneNotice
+              ? props.subtitlePhone
+              : isAuth
+                ? props.subtitleLoggedIn
+                : props.subtitleForm}
+          </p>
+          {showPhoneNotice ? null : isAuth ? (
             <Button
               {...(props.hrefLoggedIn
                 ? { linkProps: { href: props.hrefLoggedIn } }
