@@ -44,7 +44,7 @@ exports[`publier renders publier 1`] = `
               Participez à la création d’un outil de référence pour les professionnels de l’accompagnement social et partagez des informations utiles aux personnes réfugiées en France.
             </p>
             <a
-              class="fr-btn fr-icon-arrow-right-line fr-btn--icon-right fr-button-reverse max-md:text-large mt-10 w-full justify-center max-md:min-h-[48px] md:w-auto"
+              class="fr-btn fr-icon-arrow-right-line fr-btn--icon-right fr-button-reverse mt-10 max-lg:hidden"
               href="#register"
               id="fr-button-«r0»"
             >
@@ -123,7 +123,7 @@ exports[`publier renders publier 1`] = `
           </ul>
         </nav>
         <div
-          class="hidden shrink-0 md:block"
+          class="hidden shrink-0 lg:block"
         >
           <a
             class="fr-btn fr-icon-arrow-right-line fr-btn--icon-right"
@@ -1572,16 +1572,25 @@ exports[`publier renders publier 1`] = `
             C’est parti !
           </h2>
           <p
-            class="text-chapo mb-6"
+            class="text-chapo mb-0 lg:hidden"
           >
-            Connectez-vous ou créez votre compte pour démarrer la rédaction de votre fiche.
+            Rendez-vous sur votre ordinateur pour créer un compte et rédiger votre première fiche !
           </p>
-          <button
-            class="fr-btn fr-icon-account-pin-circle-line fr-btn--icon-right"
-            id="fr-button-«ro»"
+          <div
+            class="max-lg:hidden"
           >
-            Me connecter ou m'inscrire
-          </button>
+            <p
+              class="text-chapo mb-6"
+            >
+              Connectez-vous ou créez votre compte pour démarrer la rédaction de votre fiche.
+            </p>
+            <button
+              class="fr-btn fr-icon-account-pin-circle-line fr-btn--icon-right"
+              id="fr-button-«ro»"
+            >
+              Me connecter ou m'inscrire
+            </button>
+          </div>
         </div>
       </div>
     </div>

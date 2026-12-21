@@ -56,6 +56,7 @@ import { makeThemeSelector } from "~/services/Themes/themes.selectors";
 import PageContext from "~/utils/pageContext";
 import Accordions from "../Accordions";
 import {
+  ANEF_SECURITY_CODE_DEMARCHE_ID,
   ANEF_SECURITY_CODE_DEMARCHE_IDS,
   AnefSecurityCodeAlert,
 } from "../AnefSecurityCodeAlert/AnefSecurityCodeAlert";
@@ -268,7 +269,14 @@ const Section = ({ sectionKey, contentType, className }: Props) => {
             />
           )}
           <div ref={metadatasRef}>
-            <Metadatas />
+            <Metadatas
+              hidePublic={
+                !!dispositif?._id &&
+                [ANEF_SECURITY_CODE_DEMARCHE_ID, ...ANEF_SECURITY_CODE_DEMARCHE_IDS].includes(
+                  dispositif._id.toString(),
+                )
+              }
+            />
           </div>
         </div>
       )}

@@ -12,6 +12,7 @@ type LinkNavbar = {
   href?: string;
   iconId?: FrIconClassName;
   text: string;
+  desktopOnly?: boolean;
 };
 
 interface Props {
@@ -48,7 +49,12 @@ const SecondaryNavbar = (props: Props) => {
             </ul>
           </nav>
           {props.rightLink && (
-            <div className="hidden shrink-0 md:block">
+            <div
+              className={cls(
+                "hidden shrink-0",
+                props.rightLink.desktopOnly ? "lg:block" : "md:block",
+              )}
+            >
               <Button
                 iconId={props.rightLink.iconId || "fr-icon-arrow-right-line"}
                 iconPosition="right"
