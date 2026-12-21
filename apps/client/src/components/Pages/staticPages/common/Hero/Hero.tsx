@@ -2,6 +2,7 @@ import Button from "@codegouvfr/react-dsfr/Button";
 import Image from "next/image";
 import React from "react";
 import { Section } from "~/components/Pages/staticPages/common/Section";
+import { cls } from "~/lib/classname";
 
 interface Props {
   title: string;
@@ -9,6 +10,7 @@ interface Props {
   buttonTitle: string;
   image: any;
   imageWidth: number;
+  hideButtonOnPhone?: boolean;
 }
 
 export const Hero = React.forwardRef<HTMLDivElement | null, Props>((props, ref) => (
@@ -23,7 +25,10 @@ export const Hero = React.forwardRef<HTMLDivElement | null, Props>((props, ref) 
           <Button
             iconId="fr-icon-arrow-right-line"
             iconPosition="right"
-            className="fr-button-reverse max-md:text-large mt-10 w-full justify-center max-md:min-h-[48px] md:w-auto"
+            className={cls(
+              "fr-button-reverse max-md:text-large mt-10 w-full justify-center max-md:min-h-[48px] md:w-auto",
+              props.hideButtonOnPhone && "max-md:hidden",
+            )}
             linkProps={{
               href: "#register",
             }}
