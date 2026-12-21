@@ -7,6 +7,7 @@ import {
   publishDispositif,
   saveAndOverwriteDraft,
 } from "~/modules/dispositif/dispositif.service";
+import { updateLanguagesAvancement } from "~/modules/langues/langues.service";
 import { sendMailWhenDispositifArchived } from "~/modules/mail/sendMailWhenDispositifArchived";
 import type { Response } from "~/types/interface";
 import { log } from "./log";
@@ -42,6 +43,7 @@ export const updateDispositifStatus = async (
 
   const updatedDispositif: Partial<Dispositif> = { status: body.status };
   await saveAndOverwriteDraft(id, updatedDispositif, true); // overwrite with draft if available
+  await updateLanguagesAvancement();
 
   if (body.status === DispositifStatus.ARCHIVED) {
     await sendMailWhenDispositifArchived(new ObjectId(id));
