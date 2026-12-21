@@ -584,6 +584,7 @@ export const deleteDispositifInDb = async (id: string, user: User) => {
     deletionDate: new Date(),
     hasDraftVersion: false,
   });
+  if (dispositif.status === DispositifStatus.ACTIVE) await updateLanguagesAvancement();
 };
 
 export const buildNewDispositif = async (
