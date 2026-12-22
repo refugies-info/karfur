@@ -7,6 +7,7 @@ export { DispositifStatus } from "@refugies-info/api-types";
 // Cache layer
 export { initCache, isCacheInitialized } from "./cache";
 export { purgeCdn, purgeContentFromCdn } from "./cdnPurge";
+export { updateLanguagesAvancement } from "./languagesAvancement";
 export * from "./schemas/AdminOptions";
 export * from "./schemas/AppUser";
 export * from "./schemas/Dispositif";

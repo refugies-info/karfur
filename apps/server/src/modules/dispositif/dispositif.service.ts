@@ -25,6 +25,7 @@ import {
   TraductionsType,
   type User,
   type UserId,
+  updateLanguagesAvancement,
 } from "@refugies-info/mongo";
 import type { Error } from "airtable";
 import { cloneDeep, isEmpty, omit, set, unset } from "lodash";
@@ -51,7 +52,6 @@ import {
   diffTraductions,
   removeOrphanSteps,
 } from "~/modules/traductions/traductions.business";
-import { updateLanguagesAvancement } from "../langues/langues.service";
 import { createStructureInDB } from "../structure/structure.repository";
 import { addToReview, removeTraductionsSections } from "../traductions/traductions.repository";
 import { addStructureForUsersInDB, getUserByIdWithStructures } from "../users/users.repository";
