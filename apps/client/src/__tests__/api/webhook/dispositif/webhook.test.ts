@@ -1,4 +1,5 @@
 import { ContentType, DispositifOrigin, DispositifStatus } from "@refugies-info/api-types";
+import { updateLanguagesAvancement } from "@refugies-info/mongo";
 import * as webhookUtils from "../../../../lib/webhookUtils";
 import archiveHandler from "../../../../pages/api/webhook/dispositif/archive";
 import createHandler from "../../../../pages/api/webhook/dispositif/create";
@@ -8,6 +9,10 @@ import needsHandler from "../../../../pages/api/webhook/needs";
 import themesHandler from "../../../../pages/api/webhook/themes";
 
 jest.mock("../../../../lib/webhookUtils");
+jest.mock("@refugies-info/mongo", () => ({
+  ...jest.requireActual("@refugies-info/mongo"),
+  updateLanguagesAvancement: jest.fn(),
+}));
 
 const mockResponse = () => {
   const res: any = {};
@@ -336,6 +341,7 @@ describe("Webhook API Endpoints", () => {
 
       expect(res._getStatusCode()).toBe(200);
       expect(JSON.parse(res._getData()).message).toBe("Translation updated successfully");
+      expect(updateLanguagesAvancement).toHaveBeenCalled();
     });
 
     it("should return 400 if more than one language is provided", async () => {
