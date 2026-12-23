@@ -337,6 +337,25 @@ Same payload as create, with `widgetConfig._id` and only the fields to change. `
 
 The list returns summaries (`_id`, `publicId`, `internalTitle`, `type`, `status`, `structureName`, `createdAt`, `updatedAt`, `statusUpdatedAt`, `lastTrafficAt`), most recently updated first. `lastTrafficAt` is absent until the widget API records a visit; it is never written by the editor. The detail returns the whole config as stored (`_id` included).
 
+#### Activity Journal — `GET /api/webhook/widget-config/{id}/activity-logs`
+
+Returns the entries of the journal, newest first: `{ "_id", "action", "authorEmail", "payload", "createdAt" }`. `authorEmail` is absent on automatic entries and on the ones created by the backfill migration.
+
+| `action` | Written by | `payload` |
+| --- | --- | --- |
+| `creation` | `create` webhook | `title` |
+| `disabled`, `reactivated` | `update` webhook, when `status` changes | |
+| `note` | `notes` webhook | `note` |
+| `traffic_detected` | widget service, when traffic starts or comes back after 3 days | `previousTrafficAt`, unless it is the first traffic |
+| `inactive` | not stored, deduced on read: 3 days after the last traffic, unless the widget was disabled by then | `previousTrafficAt` |
+
+The stored entries are in the `widget_activity_logs` collection (`WidgetActivityLog` in `@refugies-info/mongo`).
+
+#### Publish a Note — `POST /api/webhook/widget-config/{id}/notes`
+
+- **Body**: `{ "email": "editor@refugies.info", "note": "..." }` (5000 characters at most). Same roles as an update.
+- **Response** (`201 Created`): `{ "message": "...", "id": "..." }`
+
 #### Preview Count — `POST /api/webhook/widget-config/preview-count`
 
 Counts the published contents matching a set of filters, with the search rules. It does not account for manually selected or excluded contents.

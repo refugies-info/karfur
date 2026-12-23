@@ -69,6 +69,7 @@ describe("Widget config webhooks", () => {
       updateOne: jest.fn(),
     },
     WidgetEvent: { aggregate: jest.fn() },
+    WidgetActivityLog: { create: jest.fn() },
   };
 
   beforeEach(() => {
@@ -195,6 +196,26 @@ describe("Widget config webhooks", () => {
       expect(res.json).toHaveBeenCalledWith(
         expect.objectContaining({ id: widgetConfigId, publicId: created.publicId }),
       );
+    });
+
+    it("logs the creation, without failing the request when the log fails", async () => {
+      models.WidgetConfig.create.mockImplementation((data) =>
+        Promise.resolve({ ...data, _id: widgetConfigId }),
+      );
+      models.WidgetActivityLog.create.mockRejectedValue(new Error("down"));
+      jest.spyOn(console, "error").mockImplementation(() => {});
+      const res = mockResponse();
+
+      await createHandler(mockRequest({ body: validCreateBody() }), res);
+
+      expect(models.WidgetActivityLog.create).toHaveBeenCalledWith({
+        widgetId: widgetConfigId,
+        action: "creation",
+        authorEmail: "editor@refugies.info",
+        payload: { title: "Widget Bordeaux" },
+        createdAt: expect.any(Date),
+      });
+      expect(res.status).toHaveBeenCalledWith(201);
     });
 
     describe("thumbnail widget", () => {
@@ -408,6 +429,25 @@ describe("Widget config webhooks", () => {
       expect(models.WidgetConfig.updateOne.mock.calls[0][1].$set).not.toHaveProperty(
         "statusUpdatedAt",
       );
+    });
+
+    it.each([
+      ["inactive", "active", "reactivated"],
+      ["active", "inactive", "disabled"],
+    ])("logs the change from %s to %s", async (from, to, action) => {
+      models.WidgetConfig.findById.mockReturnValue(chainable(stored({ status: from })));
+
+      await updateHandler(mockRequest({ body: updateBody({ status: from }) }), mockResponse());
+      expect(models.WidgetActivityLog.create).not.toHaveBeenCalled();
+
+      await updateHandler(mockRequest({ body: updateBody({ status: to }) }), mockResponse());
+      expect(models.WidgetActivityLog.create).toHaveBeenCalledWith({
+        widgetId: widgetConfigId,
+        action,
+        authorEmail: "editor@refugies.info",
+        payload: {},
+        createdAt: models.WidgetConfig.updateOne.mock.calls[1][1].$set.statusUpdatedAt,
+      });
     });
 
     it("does not allow to change the type of a widget", async () => {
