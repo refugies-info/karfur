@@ -6,6 +6,7 @@ import {
   getWebhookModels,
   standardErrorResponse,
 } from "~/lib/webhookUtils";
+import { recordWidgetActivity } from "~/lib/widgetActivityLogs";
 import {
   getForeignFields,
   hasSelectedAndExcludedOverlap,
@@ -25,7 +26,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
   const { _id, ...changes } = widgetConfig;
 
   try {
-    const { User, WidgetConfig } = await getWebhookModels();
+    const { User, WidgetConfig, WidgetActivityLog } = await getWebhookModels();
     const user = await getAuthorizedWebhookUser(res, User, email, "update");
     if (!user) return;
 
@@ -65,6 +66,16 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
     );
     if (matchedCount === 0) {
       return res.status(404).json({ message: "Configuration de widget introuvable" });
+    }
+
+    if (statusChanged) {
+      await recordWidgetActivity(WidgetActivityLog, {
+        widgetId: existing._id,
+        action: changes.status === "active" ? "reactivated" : "disabled",
+        authorEmail: email,
+        payload: {},
+        createdAt: now,
+      });
     }
 
     return res

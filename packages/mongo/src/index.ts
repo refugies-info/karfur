@@ -27,5 +27,6 @@ export * from "./schemas/Structure";
 export * from "./schemas/Theme";
 export * from "./schemas/Traductions";
 export * from "./schemas/User";
+export * from "./schemas/WidgetActivityLog";
 export * from "./schemas/WidgetConfig";
 export * from "./schemas/WidgetEvent";
