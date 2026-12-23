@@ -11,6 +11,7 @@ import {
   ErrorModel,
   type LeanTraductions,
   type Traductions,
+  updateLanguagesAvancement,
 } from "@refugies-info/mongo";
 import { cloneDeep, set } from "lodash";
 import { countDispositifWords } from "~/libs/wordCounter";
@@ -22,7 +23,6 @@ import {
   deleteLineBreaksInInfosections,
 } from "~/modules/dispositif/dispositif.service";
 import { getLanguageByCode } from "~/modules/langues/langues.repository";
-import { updateLanguagesAvancement } from "~/modules/langues/langues.service";
 import { sendPublishedTradMailToStructure } from "~/modules/mail/sendPublishedTradMailToStructure";
 import { sendPublishedTradMailToTraductors } from "~/modules/mail/sendPublishedTradMailToTraductors";
 // import { sendDispositifNotifications } from "~/modules/notifications/notifications.service";

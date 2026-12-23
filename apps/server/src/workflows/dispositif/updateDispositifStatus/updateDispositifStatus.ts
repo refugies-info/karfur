@@ -1,5 +1,10 @@
 import { DispositifStatus, type DispositifStatusRequest } from "@refugies-info/api-types";
-import { type Dispositif, ObjectId, type User } from "@refugies-info/mongo";
+import {
+  type Dispositif,
+  ObjectId,
+  type User,
+  updateLanguagesAvancement,
+} from "@refugies-info/mongo";
 import { notifyGoogleUrlDeleted } from "~/libs/googleIndexingApi";
 import logger from "~/logger";
 import {
@@ -7,7 +12,6 @@ import {
   publishDispositif,
   saveAndOverwriteDraft,
 } from "~/modules/dispositif/dispositif.service";
-import { updateLanguagesAvancement } from "~/modules/langues/langues.service";
 import { sendMailWhenDispositifArchived } from "~/modules/mail/sendMailWhenDispositifArchived";
 import type { Response } from "~/types/interface";
 import { log } from "./log";
