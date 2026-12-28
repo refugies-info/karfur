@@ -73,7 +73,7 @@ export const getServerSideProps = wrapper.getServerSideProps((store) => async ({
   }
 
   let secret = req.headers["webhook-secret"];
-  const expectedSecret = process.env.WEBHOOK_SECRET;
+  const expectedSecret = process.env.PREVIEW_SECRET || process.env.WEBHOOK_SECRET;
 
   // Priority: Header > Separate Body Param > Payload Field
   if (!secret && bodySecret) {

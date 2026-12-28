@@ -162,6 +162,18 @@ const sanitizeForReading = (htmlContent: string) => {
   });
 };
 
+interface HtmlNode {
+  name?: string;
+  data?: string;
+  children?: HtmlNode[];
+}
+
+/** The editor saves a nested list in its own li, which must not show a bullet. */
+const containsOnlyNestedList = (listItem: HtmlNode) => {
+  const content = (listItem.children ?? []).filter((node) => node.name || node.data?.trim());
+  return content.length > 0 && content.every(({ name }) => name === "ul" || name === "ol");
+};
+
 /**
  * ContentFromHtml — Renders an HTML string as native components.
  *
@@ -367,26 +379,33 @@ export const ContentFromHtml = React.forwardRef<ReadableTextRef, Props>((props, 
           </View>
         ),
         /** li → RTL-aware row with bullet point (●) + text content */
-        li: (_, children, _cssStyles, passProps) => (
-          <RTLView
-            key={passProps.key}
-            style={{
-              marginBottom: styles.margin,
-              alignItems: "flex-start",
-            }}
-          >
-            <View
+        li: (_, children, _cssStyles, passProps) => {
+          const isListWrapper = containsOnlyNestedList(passProps.domNode);
+          return (
+            <RTLView
+              key={passProps.key}
               style={{
-                marginLeft: isRTL ? styles.margin : 0,
-                marginRight: isRTL ? 0 : styles.margin,
-                marginTop: 5,
+                marginBottom: isListWrapper ? 0 : styles.margin,
+                alignItems: "flex-start",
               }}
             >
-              <Text style={{ fontSize: 10 }}>{"\u25CF"}</Text>
-            </View>
-            <TextDSFR_MD style={{ flexShrink: 1 }}>{children}</TextDSFR_MD>
-          </RTLView>
-        ),
+              <View
+                style={{
+                  marginLeft: isRTL ? styles.margin : 0,
+                  marginRight: isRTL ? 0 : styles.margin,
+                  marginTop: 5,
+                }}
+              >
+                {!isListWrapper && <Text style={{ fontSize: 10 }}>{"\u25CF"}</Text>}
+              </View>
+              {isListWrapper ? (
+                <View style={{ flexShrink: 1 }}>{children}</View>
+              ) : (
+                <TextDSFR_MD style={{ flexShrink: 1 }}>{children}</TextDSFR_MD>
+              )}
+            </RTLView>
+          );
+        },
         /** p → DSFR Medium paragraph with bottom margin */
         p: (_, children, _cssStyles, passProps) => (
           <TextDSFR_MD

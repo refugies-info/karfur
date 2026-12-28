@@ -7,6 +7,7 @@ import {
   StructureModel,
   ThemeModel,
   UserModel,
+  WidgetActivityLogModel,
   WidgetConfigModel,
   WidgetEventModel,
 } from "@refugies-info/mongo";
@@ -75,6 +76,7 @@ export const getWebhookModels = async () => {
     Structure: StructureModel,
     WidgetConfig: WidgetConfigModel,
     WidgetEvent: WidgetEventModel,
+    WidgetActivityLog: WidgetActivityLogModel,
   };
 };
 
