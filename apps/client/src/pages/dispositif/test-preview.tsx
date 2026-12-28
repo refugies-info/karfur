@@ -108,7 +108,7 @@ export const getServerSideProps: GetServerSideProps = async ({ req }) => {
 
   return {
     props: {
-      webhookSecret: process.env.WEBHOOK_SECRET || "",
+      webhookSecret: process.env.PREVIEW_SECRET || process.env.WEBHOOK_SECRET || "",
     },
   };
 };
