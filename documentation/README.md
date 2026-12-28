@@ -45,7 +45,7 @@ For all the new features, you must follow this process:
 - open a pull request to `dev`. Add the `bug` or `enhancement` tag. Add the ticket link to the PR, and the PR link in the ticket.
 - once it's merged, run `pnpm pr:stg` to open the `dev` → `staging` release PR (needs `gh` installed locally).
 - once it's validated, run `pnpm pr:prod` to open the `staging` → `production` release PR.
-- add `:speed` (`pnpm pr:stg:speed`, `pnpm pr:prod:speed`) to only redeploy the apps touched by the diff; otherwise backend, frontend and mobile are all redeployed.
+- only the apps touched since the last successful deployment are redeployed. To redeploy everything (after changing a secret or an environment variable, for example), run the Release Pipeline workflow manually on the branch.
 
 Versioning is automatic: every push to `production` tags the whole monorepo `karfur-vX.Y.Z` and publishes a GitHub release. The version comes from the conventional commits since the last tag (breaking change → major, `feat` → minor, else patch). The mobile build gets that version at build time, so never bump `package.json` versions by hand: the latest `karfur-v*` tag is the source of truth.
 Use to handle version on mobile build
