@@ -14,4 +14,15 @@
 
 .content {
   @include dsfr-text("normal");
+
+  /* The editor saves a nested list in its own li, which must not show a marker.
+     The div is the wrapper added by transformListItems after hydration. */
+  li:has(
+      > ul:first-child,
+      > ol:first-child,
+      > div:only-child > ul:first-child,
+      > div:only-child > ol:first-child
+    ) {
+    list-style: none;
+  }
 }
