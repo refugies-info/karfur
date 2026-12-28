@@ -1,5 +1,5 @@
 import { DispositifStatus } from "@refugies-info/api-types";
-import { purgeContentFromCdn } from "@refugies-info/mongo";
+import { purgeContentFromCdn, updateLanguagesAvancement } from "@refugies-info/mongo";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { ArchiveSchema } from "~/lib/webhookSchemas";
 import {
@@ -61,6 +61,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
     }
 
     await purgeContentFromCdn(dispositif._id.toString());
+    await updateLanguagesAvancement();
 
     return res.status(200).json({
       message: "Dispositif archived successfully",

@@ -246,7 +246,7 @@ The fields depend on the `type` of the widget, which cannot be changed once crea
 - `list`: a filterable list of contents (title, description, filters, manually selected / excluded contents, display options).
 - `thumbnail`: a single content, chosen by its id (`dispositifId`).
 
-All write endpoints take the editor's `email` to check their role (Admin or Contrib required); it is not stored. Unknown fields are rejected with a `400`.
+All write endpoints take the editor's `email` to check their role (Admin or Contrib required); it is only stored as the author in the activity journal. Unknown fields are rejected with a `400`.
 
 #### Create — `POST /api/webhook/widget-config/create`
 
@@ -336,6 +336,14 @@ Same payload as create, with `widgetConfig._id` and only the fields to change. `
 #### Read — `GET /api/webhook/widget-config` and `GET /api/webhook/widget-config/{id}`
 
 The list returns summaries (`_id`, `publicId`, `internalTitle`, `type`, `status`, `structureName`, `createdAt`, `updatedAt`, `statusUpdatedAt`, `lastTrafficAt`), most recently updated first. `lastTrafficAt` is absent until the widget API records a visit; it is never written by the editor. The detail returns the whole config as stored (`_id` included).
+
+#### Activity Journal — `GET /api/webhook/widget-config/{id}/activity-logs`
+
+Returns the entries of the journal, newest first. The actions are listed in `WIDGET_ACTIVITY_ACTIONS` (`@refugies-info/api-types`); `inactive` is not stored but deduced on read.
+
+#### Publish a Note — `POST /api/webhook/widget-config/{id}/notes`
+
+- **Body**: `{ "email": "exemple@email.com", "note": "..." }`
 
 #### Preview Count — `POST /api/webhook/widget-config/preview-count`
 
@@ -439,7 +447,7 @@ POST /{locale}/dispositif/preview
 | Header | Required | Description |
 |--------|----------|-------------|
 | `Content-Type` | Yes | `application/json` |
-| `webhook-secret` | Yes | Must match `WEBHOOK_SECRET` environment variable |
+| `webhook-secret` | Yes | Must match the `PREVIEW_SECRET` environment variable |
 
 ### Payload Structure
 
