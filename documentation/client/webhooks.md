@@ -439,7 +439,7 @@ POST /{locale}/dispositif/preview
 | Header | Required | Description |
 |--------|----------|-------------|
 | `Content-Type` | Yes | `application/json` |
-| `webhook-secret` | Yes | Must match `WEBHOOK_SECRET` environment variable |
+| `webhook-secret` | Yes | Must match the `PREVIEW_SECRET` environment variable |
 
 ### Payload Structure
 
