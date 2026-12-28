@@ -18,6 +18,7 @@ import { departments } from "../data/departments";
 import { BaseWebhookSchema, ObjectIdSchema } from "./webhookSchemas";
 
 const MAX_AUTHORIZED_DOMAINS = 20;
+const MAX_NOTE_LENGTH = 5000;
 
 const HOSTNAME_REGEX = /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/;
 
@@ -136,6 +137,10 @@ export const WidgetConfigUpdateSchema = BaseWebhookSchema.extend({
 
 export const WidgetConfigDeleteSchema = BaseWebhookSchema.extend({
   widgetConfig: z.object({ _id: ObjectIdSchema }).strict(),
+});
+
+export const WidgetNoteSchema = BaseWebhookSchema.extend({
+  note: z.string().trim().min(1).max(MAX_NOTE_LENGTH),
 });
 
 export const WidgetConfigPreviewSchema = z.object({ filters: WidgetConfigFiltersSchema }).strict();

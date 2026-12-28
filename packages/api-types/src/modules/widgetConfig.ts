@@ -37,3 +37,13 @@ export const WIDGET_EVENT_TYPES = [
   "thumbnailLanguage",
 ] as const;
 export type WidgetEventType = (typeof WIDGET_EVENT_TYPES)[number];
+
+// "traffic_detected" must match the action written by the widget repository
+export const WIDGET_ACTIVITY_ACTIONS = [
+  "creation",
+  "disabled",
+  "reactivated",
+  "traffic_detected",
+  "note",
+] as const;
+export type WidgetActivityAction = (typeof WIDGET_ACTIVITY_ACTIONS)[number];
