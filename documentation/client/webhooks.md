@@ -246,7 +246,7 @@ The fields depend on the `type` of the widget, which cannot be changed once crea
 - `list`: a filterable list of contents (title, description, filters, manually selected / excluded contents, display options).
 - `thumbnail`: a single content, chosen by its id (`dispositifId`).
 
-All write endpoints take the editor's `email` to check their role (Admin or Contrib required); it is not stored. Unknown fields are rejected with a `400`.
+All write endpoints take the editor's `email` to check their role (Admin or Contrib required); it is only stored as the author in the activity journal. Unknown fields are rejected with a `400`.
 
 #### Create — `POST /api/webhook/widget-config/create`
 
@@ -339,22 +339,11 @@ The list returns summaries (`_id`, `publicId`, `internalTitle`, `type`, `status`
 
 #### Activity Journal — `GET /api/webhook/widget-config/{id}/activity-logs`
 
-Returns the entries of the journal, newest first: `{ "_id", "action", "authorEmail", "payload", "createdAt" }`. `authorEmail` is absent on automatic entries and on the ones created by the backfill migration.
-
-| `action` | Written by | `payload` |
-| --- | --- | --- |
-| `creation` | `create` webhook | `title` |
-| `disabled`, `reactivated` | `update` webhook, when `status` changes | |
-| `note` | `notes` webhook | `note` |
-| `traffic_detected` | widget service, when traffic starts or comes back after 3 days | `previousTrafficAt`, unless it is the first traffic |
-| `inactive` | not stored, deduced on read: 3 days after the last traffic, unless the widget was disabled by then | `previousTrafficAt` |
-
-The stored entries are in the `widget_activity_logs` collection (`WidgetActivityLog` in `@refugies-info/mongo`).
+Returns the entries of the journal, newest first. The actions are listed in `WIDGET_ACTIVITY_ACTIONS` (`@refugies-info/api-types`); `inactive` is not stored but deduced on read.
 
 #### Publish a Note — `POST /api/webhook/widget-config/{id}/notes`
 
-- **Body**: `{ "email": "editor@refugies.info", "note": "..." }` (5000 characters at most). Same roles as an update.
-- **Response** (`201 Created`): `{ "message": "...", "id": "..." }`
+- **Body**: `{ "email": "exemple@email.com", "note": "..." }`
 
 #### Preview Count — `POST /api/webhook/widget-config/preview-count`
 
