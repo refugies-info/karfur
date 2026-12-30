@@ -8,6 +8,8 @@ import type {
   PatchStructureRolesRequest,
   PostStructureRequest,
 } from "@refugies-info/api-types";
+import { cdnCacheTags } from "@refugies-info/api-types";
+import { purgeCdn } from "@refugies-info/mongo";
 import type { Request as ExRequest } from "express";
 import {
   Body,
@@ -22,6 +24,7 @@ import {
   Route,
   Security,
 } from "tsoa";
+import { thenPurgeCdn } from "~/libs/cdnCache";
 import { validateId } from "~/libs/validateId";
 import type { IRequest, Response, ResponseWithData } from "~/types/interface";
 import { createStructure } from "~/workflows/structure/createStructure";
@@ -90,7 +93,9 @@ export class StructureController extends Controller {
     @Request() request: ExRequest,
   ): Response {
     validateId(id, "structure");
-    return updateStructure(id, body, request.user);
+    return thenPurgeCdn(updateStructure(id, body, request.user), () =>
+      purgeCdn({ cacheTags: [cdnCacheTags.structure(id), cdnCacheTags.contentLists] }),
+    );
   }
 
   @Security({

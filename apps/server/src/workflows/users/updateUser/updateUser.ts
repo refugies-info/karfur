@@ -154,7 +154,7 @@ export const updateUser = async (
   userReq: User,
 ): Promise<string | null> => {
   const { action } = body;
-  logger.info("[updateUser] call received", { user: body.user, action });
+  logger.info("[updateUser] call received", { id, action, fields: Object.keys(body.user) });
   const userFromDB = await getUserById(id, { username: 1, phone: 1, email: 1, roles: 1 });
 
   if (!userFromDB) throw new Error("User not found");

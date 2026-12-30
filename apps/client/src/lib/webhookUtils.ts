@@ -7,7 +7,9 @@ import {
   StructureModel,
   ThemeModel,
   UserModel,
+  WidgetActivityLogModel,
   WidgetConfigModel,
+  WidgetEventModel,
 } from "@refugies-info/mongo";
 import crypto from "crypto";
 import type mongoose from "mongoose";
@@ -73,6 +75,8 @@ export const getWebhookModels = async () => {
     Log: LogModel,
     Structure: StructureModel,
     WidgetConfig: WidgetConfigModel,
+    WidgetEvent: WidgetEventModel,
+    WidgetActivityLog: WidgetActivityLogModel,
   };
 };
 

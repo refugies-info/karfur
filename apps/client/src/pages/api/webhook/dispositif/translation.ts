@@ -1,3 +1,4 @@
+import { purgeContentFromCdn, updateLanguagesAvancement } from "@refugies-info/mongo";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { TranslationUpdateSchema } from "~/lib/webhookSchemas";
 import {
@@ -56,6 +57,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
       $set: {
         [`translations.${lang}`]: {
           ...translationContent,
+          created_at: new Date(),
           validatorId: user._id,
         },
         lastModificationDate: new Date(),
@@ -66,6 +68,9 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
     if (!updatedDispositif) {
       return res.status(404).json({ message: "Dispositif not found" });
     }
+
+    await purgeContentFromCdn(dispositif._id.toString());
+    await updateLanguagesAvancement();
 
     return res.status(200).json({
       message: "Translation updated successfully",

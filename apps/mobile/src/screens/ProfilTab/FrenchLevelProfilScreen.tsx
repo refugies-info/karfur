@@ -4,9 +4,13 @@ import { useDispatch, useSelector } from "react-redux";
 import { useTheme } from "styled-components/native";
 import { Page } from "~/components";
 import { FilterFrenchLevelComponent } from "~/components/Profil/FilterFrenchLevelComponent";
+import { RemoveInformationButton } from "~/components/Profil/RemoveInformationButton";
 import { frenchLevelFilters } from "~/data/filtersData";
 import { useTranslationWithRTL } from "~/hooks/useTranslationWithRTL";
-import { saveUserFrenchLevelActionCreator } from "~/services/redux/User/user.actions";
+import {
+  removeUserFrenchLevelActionCreator,
+  saveUserFrenchLevelActionCreator,
+} from "~/services/redux/User/user.actions";
 import { userFrenchLevelSelector } from "~/services/redux/User/user.selectors";
 import type { ProfileParamList } from "~/types/navigation";
 
@@ -31,6 +35,11 @@ export const FrenchLevelProfilScreen = ({
     navigation.goBack();
   };
 
+  const onRemoveFrenchLevel = () => {
+    dispatch(removeUserFrenchLevelActionCreator(true));
+    navigation.goBack();
+  };
+
   const { t } = useTranslationWithRTL();
   return (
     <Page
@@ -43,6 +52,7 @@ export const FrenchLevelProfilScreen = ({
         selectedFrenchLevel={selectedFrenchLevel}
         onSelectFrenchLevel={onValidateFrenchLevel}
       />
+      {!!userFrenchLevel && <RemoveInformationButton onPress={onRemoveFrenchLevel} />}
     </Page>
   );
 };

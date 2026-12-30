@@ -1,5 +1,10 @@
 import { DispositifStatus, type DispositifStatusRequest } from "@refugies-info/api-types";
-import { type Dispositif, ObjectId, type User } from "@refugies-info/mongo";
+import {
+  type Dispositif,
+  ObjectId,
+  type User,
+  updateLanguagesAvancement,
+} from "@refugies-info/mongo";
 import { notifyGoogleUrlDeleted } from "~/libs/googleIndexingApi";
 import logger from "~/logger";
 import {
@@ -42,6 +47,7 @@ export const updateDispositifStatus = async (
 
   const updatedDispositif: Partial<Dispositif> = { status: body.status };
   await saveAndOverwriteDraft(id, updatedDispositif, true); // overwrite with draft if available
+  await updateLanguagesAvancement();
 
   if (body.status === DispositifStatus.ARCHIVED) {
     await sendMailWhenDispositifArchived(new ObjectId(id));

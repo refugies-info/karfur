@@ -6,6 +6,7 @@ import API from "~/utils/API";
 import {
   finishLoading,
   LoadingStatusKey,
+  setError,
   startLoading,
 } from "../LoadingStatus/loadingStatus.actions";
 import {
@@ -45,6 +46,11 @@ export function* fetchSelectedDispositif(
       locale: action.payload.locale,
       error,
     });
+    // A 4xx means the content does not exist (or is not visible): the page answers 404.
+    const status = (error as { response?: { status?: number } }).response?.status;
+    if (!status || status >= 500) {
+      yield put(setError(LoadingStatusKey.FETCH_SELECTED_DISPOSITIF, "Error while fetching"));
+    }
   }
 }
 

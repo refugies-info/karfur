@@ -26,3 +26,24 @@ export const WIDGET_CONFIG_FILTER_BAR_OPTIONS = [
 export type WidgetConfigFilterBarOption = (typeof WIDGET_CONFIG_FILTER_BAR_OPTIONS)[number];
 
 export const WIDGET_CONFIG_MAX_MANUAL_DISPOSITIFS = 100;
+
+// Must match `USAGE_EVENTS` in the widget repository
+export const WIDGET_EVENT_TYPES = [
+  "view",
+  "contentClick",
+  "filterApply",
+  "search",
+  "pageChange",
+  "thumbnailLanguage",
+] as const;
+export type WidgetEventType = (typeof WIDGET_EVENT_TYPES)[number];
+
+// "traffic_detected" must match the action written by the widget repository
+export const WIDGET_ACTIVITY_ACTIONS = [
+  "creation",
+  "disabled",
+  "reactivated",
+  "traffic_detected",
+  "note",
+] as const;
+export type WidgetActivityAction = (typeof WIDGET_ACTIVITY_ACTIONS)[number];

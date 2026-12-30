@@ -78,7 +78,6 @@ import type {
   SendNotificationsRequest,
   SimpleDispositif,
   StructureReceiveDispositifRequest,
-  SubscriptionRequest,
   ThemeRequest,
   TranslateRequest,
   TranslationStatisticsRequest,
@@ -460,12 +459,6 @@ const API = {
     const headers = getHeaders();
     return instance
       .post<any, null>("/mail/sendAdminImprovementsMail", body, { headers })
-      .then(() => null);
-  },
-  sendSubscriptionReminderMail: (body: SubscriptionRequest): Promise<null> => {
-    const headers = getHeaders();
-    return instance
-      .post<any, null>("/mail/sendSubscriptionReminderMail", body, { headers })
       .then(() => null);
   },
   isInContacts: (): Promise<IsInContactResponse> => {

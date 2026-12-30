@@ -9,7 +9,12 @@ import { memo, useMemo } from "react";
 import { Image } from "react-native";
 import styled from "styled-components/native";
 import { useTranslationWithRTL } from "~/hooks/useTranslationWithRTL";
-import { formatSessionDate, getConditionImage, getDescriptionNew } from "~/libs/content";
+import {
+  formatSessionDate,
+  getConditionImage,
+  getDescriptionNew,
+  getUpcomingSessions,
+} from "~/libs/content";
 import { styles } from "~/theme";
 import { Columns, Rows, RowsSpacing } from "../layout";
 import { ReadableText } from "../ReadableText";
@@ -20,6 +25,7 @@ import { IMAGE_SIZE, InfocardImage } from "./InfocardImage";
 interface Props {
   content: GetDispositifResponse;
   color: string;
+  hidePublic?: boolean;
 }
 
 const MainContainer = styled.View`
@@ -64,19 +70,11 @@ const Metadata = ({
   withTitle?: boolean;
 }) => {
   const { t } = useTranslationWithRTL();
-  /**
-   * Exception : some Metadata must  be display in any case
-   * - frenchLevel
-   * - publicStatus
-   * - age
-   */
-  if (
-    !metadatas[metadataKey] &&
-    metadataKey !== "frenchLevel" &&
-    metadataKey !== "age" &&
-    metadataKey !== "publicStatus"
-  )
-    return null;
+  const value = metadatas[metadataKey];
+  const isEmpty = !value || (Array.isArray(value) && value.length === 0);
+  // An empty frenchLevel or age means "all levels" / "all ages", so it is still displayed.
+  // An empty publicStatus is hidden, like on the website: it does not mean "every status".
+  if (isEmpty && metadataKey !== "frenchLevel" && metadataKey !== "age") return null;
 
   return (
     <Columns
@@ -123,9 +121,13 @@ const Section = ({
   </SectionContainer>
 );
 
-const InfocardsSectionComponent = ({ content, color }: Props) => {
+const InfocardsSectionComponent = ({ content, color, hidePublic }: Props) => {
   const { t } = useTranslationWithRTL();
   const metadatas = useMemo(() => content.metadatas, [content.metadatas]);
+  const upcomingSessions = useMemo(
+    () => getUpcomingSessions(metadatas.sessions),
+    [metadatas.sessions],
+  );
   return (
     <>
       <Title color={color} accessibilityRole="header">
@@ -133,60 +135,51 @@ const InfocardsSectionComponent = ({ content, color }: Props) => {
       </Title>
       <MainContainer>
         <Rows separator spacing={RowsSpacing.Default}>
-          {content.origin === "RCO" &&
-            metadatas.sessions?.items &&
-            metadatas.sessions.items.length > 0 && (
-              <Section color={color} title={t("Infocards.sessionsTitle", "Sessions")}>
-                {metadatas.sessions.modalitesEntreesSorties !== undefined &&
-                  metadatas.sessions.modalitesEntreesSorties !== null && (
-                    <SubtitleText style={{ marginBottom: styles.margin }}>
+          {content.origin === "RCO" && metadatas.sessions && upcomingSessions.length > 0 && (
+            <Section color={color} title={t("Infocards.sessionsTitle", "Sessions")}>
+              {metadatas.sessions.modalitesEntreesSorties === 0 && (
+                <SubtitleText style={{ marginBottom: styles.margin }}>
+                  <ReadableText>
+                    {t("content_screen.modalites_dates_fixes", "Entrées & sorties à dates fixes")}
+                  </ReadableText>
+                </SubtitleText>
+              )}
+              {upcomingSessions.map((session, index) => {
+                const start = formatSessionDate(session.startDate);
+                const end = formatSessionDate(session.endDate);
+                return (
+                  <Columns
+                    key={index}
+                    RTLBehaviour
+                    layout="auto 1"
+                    verticalAlign="flex-start"
+                    style={{ marginBottom: styles.margin * 3 }}
+                  >
+                    <InfocardImage color={color} title="sessions" isFree={false} />
+                    <InfocardTextContainer>
                       <ReadableText>
-                        {metadatas.sessions.modalitesEntreesSorties === 0
-                          ? t(
-                              "content_screen.modalites_dates_fixes",
-                              "Entrées & sorties à dates fixes",
-                            )
-                          : t(
-                              "content_screen.modalites_permanentes",
-                              "Entrées & sorties permanentes",
-                            )}
+                        <DescriptionText>
+                          {`${t("content_screen.session_from", "Du")} ${start} ${t("content_screen.session_to", "au")} ${end}`}
+                        </DescriptionText>
                       </ReadableText>
-                    </SubtitleText>
-                  )}
-                {metadatas.sessions.items.map((session, index) => {
-                  const start = formatSessionDate(session.startDate);
-                  const end = formatSessionDate(session.endDate);
-                  return (
-                    <Columns
-                      key={index}
-                      RTLBehaviour
-                      layout="auto 1"
-                      verticalAlign="flex-start"
-                      style={{ marginBottom: styles.margin * 3 }}
-                    >
-                      <InfocardImage color={color} title="sessions" isFree={false} />
-                      <InfocardTextContainer>
-                        <ReadableText>
-                          <DescriptionText>
-                            {`${t("content_screen.session_from", "Du")} ${start} ${t("content_screen.session_to", "au")} ${end}`}
-                          </DescriptionText>
-                        </ReadableText>
-                      </InfocardTextContainer>
-                    </Columns>
-                  );
-                })}
-              </Section>
-            )}
+                    </InfocardTextContainer>
+                  </Columns>
+                );
+              })}
+            </Section>
+          )}
 
-          <Section color={color} title={t("Infocards.publicTitle", "Public visé")}>
-            <Metadata color={color} metadatas={metadatas} metadataKey="publicStatus" withTitle />
-            {metadatas.public && (
-              <Metadata color={color} metadatas={metadatas} metadataKey="public" withTitle />
-            )}
+          {!hidePublic && (
+            <Section color={color} title={t("Infocards.publicTitle", "Public visé")}>
+              <Metadata color={color} metadatas={metadatas} metadataKey="publicStatus" withTitle />
+              {metadatas.public && (
+                <Metadata color={color} metadatas={metadatas} metadataKey="public" withTitle />
+              )}
 
-            <Metadata color={color} metadatas={metadatas} metadataKey="frenchLevel" withTitle />
-            <Metadata color={color} metadatas={metadatas} metadataKey="age" withTitle />
-          </Section>
+              <Metadata color={color} metadatas={metadatas} metadataKey="frenchLevel" withTitle />
+              <Metadata color={color} metadatas={metadatas} metadataKey="age" withTitle />
+            </Section>
+          )}
 
           {metadatas.price && (
             <Section color={color} title={t("Infocards.price", "Prix")}>

@@ -72,7 +72,7 @@ const Dispositif = (props: Props) => {
         {isViewMode ? <Banner themeId={dispositif?.theme} /> : <BannerEdition />}
         <div className={cn("z-10 container flex gap-10 max-lg:flex-col max-sm:!px-0")}>
           <article
-            className="z-10 order-2 flex flex-col pt-[240px] lg:gap-10 lg:pt-[196px] xl:w-[60%] print:w-full print:pt-0"
+            className="z-10 order-2 flex flex-col pt-[240px] max-sm:pt-[180px] lg:gap-10 lg:pt-[196px] xl:w-[60%] print:w-full print:pt-0"
             dir={isRTL ? undefined : "ltr"}
             aria-labelledby="main-title"
           >

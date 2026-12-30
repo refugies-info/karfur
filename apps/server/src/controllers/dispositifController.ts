@@ -30,6 +30,8 @@ import type {
   UpdateDispositifRequest,
   UpdateDispositifResponse,
 } from "@refugies-info/api-types";
+import { cdnCacheTags, DispositifStatus, getContentCacheTags } from "@refugies-info/api-types";
+import { purgeContentFromCdn } from "@refugies-info/mongo";
 import type express from "express";
 import {
   Body,
@@ -46,6 +48,8 @@ import {
   Route,
   Security,
 } from "tsoa";
+import { allowCdnCache, thenPurgeCdn } from "~/libs/cdnCache";
+import { isDegradedMode } from "~/libs/degradedMode";
 import { validateId } from "~/libs/validateId";
 import logger from "~/logger";
 import type { Response, ResponseWithData } from "~/types/interface";
@@ -92,6 +96,7 @@ import type { DemarchesData, DispositifsData } from "~/workflows/dispositif/news
 export class DispositifController extends Controller {
   @Get("/")
   public async get(@Queries() query: GetDispositifsRequest): ResponseWithData<SimpleDispositif[]> {
+    allowCdnCache(this, [cdnCacheTags.contentLists]);
     return getDispositifs(query);
   }
 
@@ -100,6 +105,7 @@ export class DispositifController extends Controller {
   public async getContentsForApp(
     @Queries() queries: GetContentsForAppRequest,
   ): ResponseWithData<GetContentsForAppResponse> {
+    allowCdnCache(this, [cdnCacheTags.contentLists]);
     return getContentsForApp(queries).then((data) => ({ text: "success", data }));
   }
 
@@ -145,6 +151,7 @@ export class DispositifController extends Controller {
     logger.info("[getNbContentsForCounty]", {
       queries,
     });
+    allowCdnCache(this, [cdnCacheTags.contentLists]);
     return getNbContentsForCounty(queries).then((data) => ({ text: "success", data }));
   }
 
@@ -213,7 +220,7 @@ export class DispositifController extends Controller {
     @Request() request: express.Request,
   ): Response {
     validateId(id, "dispositif");
-    return publishDispositif(id, body, request.user);
+    return thenPurgeCdn(publishDispositif(id, body, request.user), () => purgeContentFromCdn(id));
   }
 
   @Security({
@@ -227,7 +234,9 @@ export class DispositifController extends Controller {
     @Request() request: express.Request,
   ): Response {
     validateId(id, "dispositif");
-    return structureReceiveDispositif(id, body, request.user);
+    return thenPurgeCdn(structureReceiveDispositif(id, body, request.user), () =>
+      purgeContentFromCdn(id),
+    );
   }
 
   @Security({
@@ -236,6 +245,11 @@ export class DispositifController extends Controller {
   @Post("/{id}/views")
   public async addViewOrFavorite(@Path() id: string, @Body() types: AddViewsRequest): Response {
     validateId(id, "dispositif");
+    // View counts are not worth a database write while the database is struggling.
+    if (isDegradedMode()) {
+      this.setStatus(204);
+      return { text: "success" };
+    }
     return updateNbVuesOrFavoritesOnContent(id, types);
   }
 
@@ -265,7 +279,9 @@ export class DispositifController extends Controller {
   ): Response {
     validateId(id, "dispositif");
     validateId(body.sponsorId, "structure");
-    return modifyDispositifMainSponsor(id, body, request.userId);
+    return thenPurgeCdn(modifyDispositifMainSponsor(id, body, request.userId), () =>
+      purgeContentFromCdn(id),
+    );
   }
 
   @Security({
@@ -278,7 +294,7 @@ export class DispositifController extends Controller {
     @Body() body: UpdateDispositifPropertiesRequest,
   ): Response {
     validateId(id, "dispositif");
-    return updateDispositifProperties(id, body);
+    return thenPurgeCdn(updateDispositifProperties(id, body), () => purgeContentFromCdn(id));
   }
 
   @Security({
@@ -292,7 +308,9 @@ export class DispositifController extends Controller {
     @Request() request: express.Request,
   ): Response {
     validateId(id, "dispositif");
-    return updateDispositifStatus(id, body, request.user);
+    return thenPurgeCdn(updateDispositifStatus(id, body, request.user), () =>
+      purgeContentFromCdn(id),
+    );
   }
   @Security({
     jwt: ["admin"],
@@ -305,7 +323,9 @@ export class DispositifController extends Controller {
     @Request() request: express.Request,
   ): Response {
     validateId(id, "dispositif");
-    return updateDispositifTagsOrNeeds(id, body, request.user);
+    return thenPurgeCdn(updateDispositifTagsOrNeeds(id, body, request.user), () =>
+      purgeContentFromCdn(id),
+    );
   }
 
   // reactions
@@ -316,7 +336,7 @@ export class DispositifController extends Controller {
   @Put("/{id}/merci")
   public async addMerci(@Path() id: string, @Request() request: express.Request): Response {
     validateId(id, "dispositif");
-    return addMerci(id, request.userId);
+    return thenPurgeCdn(addMerci(id, request.userId), () => purgeContentFromCdn(id));
   }
 
   @Security({
@@ -326,7 +346,7 @@ export class DispositifController extends Controller {
   @Delete("/{id}/merci")
   public async deleteMerci(@Path() id: string, @Request() request: express.Request): Response {
     validateId(id, "dispositif");
-    return deleteMerci(id, request.userId);
+    return thenPurgeCdn(deleteMerci(id, request.userId), () => purgeContentFromCdn(id));
   }
   @Security({
     jwt: ["optional"],
@@ -348,7 +368,9 @@ export class DispositifController extends Controller {
       return { text: "error" };
     }
 
-    return addAvis(id, userId, anonymousUserId, body.avis, language);
+    return thenPurgeCdn(addAvis(id, userId, anonymousUserId, body.avis, language), () =>
+      purgeContentFromCdn(id),
+    );
   }
   @Security({
     jwt: ["optional"],
@@ -369,7 +391,7 @@ export class DispositifController extends Controller {
       return { text: "error" };
     }
 
-    return deleteAvis(id, userId, anonymousUserId);
+    return thenPurgeCdn(deleteAvis(id, userId, anonymousUserId), () => purgeContentFromCdn(id));
   }
   @Security({
     jwt: ["optional"],
@@ -391,7 +413,9 @@ export class DispositifController extends Controller {
       return { text: "error" };
     }
 
-    return updateAvis(id, userId, anonymousUserId, body.avis, language);
+    return thenPurgeCdn(updateAvis(id, userId, anonymousUserId, body.avis, language), () =>
+      purgeContentFromCdn(id),
+    );
   }
   @Security({
     jwt: ["optional"],
@@ -479,7 +503,7 @@ export class DispositifController extends Controller {
   @Delete("/{id}")
   public async deleteDispositif(@Path() id: string, @Request() request: express.Request): Response {
     validateId(id, "dispositif");
-    return deleteDispositif(id, request.user);
+    return thenPurgeCdn(deleteDispositif(id, request.user), () => purgeContentFromCdn(id));
   }
 
   // keep in last position to make sure /xyz routes are catched before
@@ -494,6 +518,10 @@ export class DispositifController extends Controller {
     @Request() request: express.Request,
   ): ResponseWithData<GetDispositifResponse> {
     validateId(id, "dispositif");
-    return getContentById(id, locale, request.user);
+    const response = await getContentById(id, locale, request.user);
+    if (!request.user && response.data.status === DispositifStatus.ACTIVE) {
+      allowCdnCache(this, getContentCacheTags(response.data));
+    }
+    return response;
   }
 }

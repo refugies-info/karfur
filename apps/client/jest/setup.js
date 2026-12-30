@@ -25,7 +25,7 @@ jest.mock("moment", () => {
     startOf: jest.fn().mockReturnThis(),
     isValid: jest.fn().mockReturnValue(true),
     diff: jest.fn().mockReturnValue(-5),
-    locale: jest.fn(),
+    locale: jest.fn().mockReturnThis(),
     calendar: jest.fn(),
     fromNow: jest.fn(),
   };

@@ -51,6 +51,7 @@
     "french_level_c": "سطح پیشرفته"
   },
   "profile_screens": {
+    "remove_information": "حذف این اطلاعات",
     "reinit_app_button": "حذف اطلاعات و اغاز دوباره",
     "my_profile": "من",
     "my_language": "زبان",
@@ -134,6 +135,10 @@
     "online": "آنلاین",
     "callout_info": "خوب است بدانید",
     "callout_important": "مهم",
+    "anef_security_code_alert_title": "تغییر از تاریخ 4 ژانویهٔ 2027",
+    "anef_security_code_alert_description": "شیوه ورود به وب‌سایت ANEF (خارجیان در فرانسه) تغییر می‌کند. برای محافظت از حساب شخصی خود، علاوه بر رمز عبور، باید یک کد امنیتی نیز وارد کنید (که از طریق ایمیل یا در تلفن خود دریافت می‌کنید). این \"تأیید هویت دو مرحله‌ای\" از تاریخ 4 فوریهٔ 2027 اجباری می‌شود.",
+    "anef_security_code_alert_more_info": "👈 رهنمای Réfugiés.info را بخوانید:",
+    "anef_security_code_alert_link_label": "ورود به وبسایت ANEF با کد امنیتی",
     "informations": "اطلاعات مهم"
   },
   "Infocards": {
@@ -232,8 +237,8 @@
     "most_searched_content": "بیشترین برگه های جستجو شده",
     "themes": "موضوعات",
     "results": "{{nbResults}} نتایج",
-    "no_result": "پیدا نشد « {{search}} »",
-    "try_new_search": "دوباره امتحان کنید، املای خود را بررسی کنید یا از کلمه کلیدی دیگری استفاده کنید."
+    "no_result": "اوه! با معیارهای جست‌وجوی شما هیچ نتیجه‌ای پیدا نشد.",
+    "try_new_search": "اطلاعاتی را که در پروفایل خود وارد کرده‌اید (شهر، سن، سطح زبان فرانسه) تغییر دهید یا املای کلمهٔ کلیدی را بررسی کنید."
   },
   "about_screen": {
     "about_us": "ما کی هستیم ؟",

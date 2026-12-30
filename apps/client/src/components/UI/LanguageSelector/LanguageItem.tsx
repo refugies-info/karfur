@@ -117,7 +117,7 @@ const LanguageItem = memo(
                   noIcon
                   severity={getAvancementTrad(item.i18nCode) === 1 ? "success" : "new"}
                 >
-                  {Math.round(getAvancementTrad(item.i18nCode) * 100) + " %"}
+                  {Math.floor(getAvancementTrad(item.i18nCode) * 100) + " %"}
                 </Badge>
               </span>
             </>

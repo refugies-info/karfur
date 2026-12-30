@@ -4,9 +4,11 @@ import type {
   UpdatePositionsNeedResponse,
   UpdatePositionsRequest,
 } from "@refugies-info/api-types";
+import { cdnCacheTags } from "@refugies-info/api-types";
+import { purgeCdn } from "@refugies-info/mongo";
 import type * as express from "express";
 import { Body, Controller, Delete, Get, Patch, Path, Post, Request, Route, Security } from "tsoa";
-
+import { allowCdnCache, thenPurgeCdn } from "~/libs/cdnCache";
 import { validateId } from "~/libs/validateId";
 import type { Response, ResponseWithData } from "~/types/interface";
 import {
@@ -22,6 +24,7 @@ import {
 export class NeedController extends Controller {
   @Get("/")
   public async get(): ResponseWithData<GetNeedResponse[]> {
+    allowCdnCache(this, [cdnCacheTags.themesAndNeeds]);
     return getNeeds();
   }
 
@@ -31,7 +34,9 @@ export class NeedController extends Controller {
   })
   @Post("/")
   public async post(@Body() body: NeedRequest): Response {
-    return postNeeds(body);
+    return thenPurgeCdn(postNeeds(body), () =>
+      purgeCdn({ cacheTags: [cdnCacheTags.themesAndNeeds, cdnCacheTags.contentLists] }),
+    );
   }
 
   @Security({
@@ -41,7 +46,9 @@ export class NeedController extends Controller {
   @Delete("{id}")
   public async delete(@Path() id: string): Response {
     validateId(id, "need");
-    return deleteNeed(id);
+    return thenPurgeCdn(deleteNeed(id), () =>
+      purgeCdn({ cacheTags: [cdnCacheTags.themesAndNeeds, cdnCacheTags.contentLists] }),
+    );
   }
 
   @Post("{id}/views")
@@ -60,7 +67,9 @@ export class NeedController extends Controller {
     @Request() request: express.Request,
   ): Response {
     validateId(id, "need");
-    return patchNeed(id, body, request.user);
+    return thenPurgeCdn(patchNeed(id, body, request.user), () =>
+      purgeCdn({ cacheTags: [cdnCacheTags.themesAndNeeds, cdnCacheTags.contentLists] }),
+    );
   }
 
   @Security({
@@ -71,6 +80,8 @@ export class NeedController extends Controller {
   public async positions(
     @Body() body: UpdatePositionsRequest,
   ): ResponseWithData<UpdatePositionsNeedResponse[]> {
-    return updatePositions(body);
+    return thenPurgeCdn(updatePositions(body), () =>
+      purgeCdn({ cacheTags: [cdnCacheTags.themesAndNeeds, cdnCacheTags.contentLists] }),
+    );
   }
 }

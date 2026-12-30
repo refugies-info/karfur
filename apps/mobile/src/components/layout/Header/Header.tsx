@@ -44,7 +44,7 @@ const HeaderTitle = styled(TextDSFR_MD_Bold)<{
 `;
 
 const ICON_SIZE = 24;
-const LOGO_WIDTH = 58;
+const LOGO_WIDTH = 85;
 const LOGO_HEIGHT = 40;
 
 export interface HeaderProps {

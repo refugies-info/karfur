@@ -1,9 +1,17 @@
 import winston from "winston";
+import { redact } from "./redact";
 
 const transports = [new winston.transports.Console()];
 
-const formatter =
-  process.env.NODE_ENV !== "production" ? winston.format.simple() : winston.format.json();
+const redactSensitiveKeys = winston.format((info) => {
+  const { level, message, ...meta } = info;
+  return Object.assign(info, redact(meta) as object, { level, message });
+});
+
+const formatter = winston.format.combine(
+  redactSensitiveKeys(),
+  process.env.NODE_ENV !== "production" ? winston.format.simple() : winston.format.json(),
+);
 
 const winstonLogger = winston.createLogger({
   exitOnError: false,

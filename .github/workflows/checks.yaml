@@ -44,6 +44,7 @@ jobs:
         run: pnpm lint check:types
 
       - name: Test
+        timeout-minutes: 15
         run: turbo test
         env:
           NEXT_PUBLIC_REACT_APP_ENV: ${{ vars.NEXT_PUBLIC_REACT_APP_ENV }}

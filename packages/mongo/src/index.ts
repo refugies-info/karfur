@@ -6,6 +6,8 @@ extendZod(z);
 export { DispositifStatus } from "@refugies-info/api-types";
 // Cache layer
 export { initCache, isCacheInitialized } from "./cache";
+export { purgeCdn, purgeContentFromCdn } from "./cdnPurge";
+export { updateLanguagesAvancement } from "./languagesAvancement";
 export * from "./schemas/AdminOptions";
 export * from "./schemas/AppUser";
 export * from "./schemas/Dispositif";
@@ -25,4 +27,6 @@ export * from "./schemas/Structure";
 export * from "./schemas/Theme";
 export * from "./schemas/Traductions";
 export * from "./schemas/User";
+export * from "./schemas/WidgetActivityLog";
 export * from "./schemas/WidgetConfig";
+export * from "./schemas/WidgetEvent";

@@ -7,6 +7,7 @@ import {
   getWebhookModels,
   standardErrorResponse,
 } from "~/lib/webhookUtils";
+import { recordWidgetActivity } from "~/lib/widgetActivityLogs";
 import { WidgetConfigCreateSchema } from "~/lib/widgetConfigWebhookSchema";
 
 const handler = async (req: NextApiRequest, res: NextApiResponse) => {
@@ -21,7 +22,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
   const { email, widgetConfig } = payload.data;
 
   try {
-    const { User, WidgetConfig } = await getWebhookModels();
+    const { User, WidgetConfig, WidgetActivityLog } = await getWebhookModels();
     const user = await getAuthorizedWebhookUser(res, User, email, "create");
     if (!user) return;
 
@@ -30,6 +31,14 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
       ...widgetConfig,
       publicId: randomUUID(),
       statusUpdatedAt: now,
+    });
+
+    await recordWidgetActivity(WidgetActivityLog, {
+      widgetId: created._id,
+      action: "creation",
+      authorEmail: email,
+      payload: { title: created.internalTitle },
+      createdAt: now,
     });
 
     return res.status(201).json({

@@ -51,6 +51,7 @@
     "french_level_c": "ብጣዕሚ ጽቡቕ ጌረ ይዛረብ"
   },
   "profile_screens": {
+    "remove_information": "ነዚ ሓበሬታ ደምስስዎ",
     "reinit_app_button": "ናተይ ሓበሬታት ሰሪዘ ከም ብሓድሽ ይጅምር",
     "my_profile": "ኣነ",
     "my_language": "ቃንቃ",
@@ -134,6 +135,10 @@
     "online": "ብ ኦንላይን",
     "callout_info": "ኣስተውዕል",
     "callout_important": "ኣገዳሲ",
+    "anef_security_code_alert_title": "ለውጢ ካብ 4 ጥሪ 2027 ጀሚሩ",
+    "anef_security_code_alert_description": "ናብ ወብሳይት ናይ   l’ANEF ንምእታው ዝግበር  መስርሕ  ክቕየር እዩ።እዚ ድማ ን ንዑቕባ ናይ ሰነድኩም ተባሂሉ ዝተገብረ  ምቅይያር እዩ ፡ስለዚ እዚ ድርብ ውሕስነት እዚ  (ብ ቐጥታ፡ ኣብ ኢመይልኩም፡ ወይ ኣብ ቴለፎምንኩም) መልእክቲ ከምዝመጸኩም ክትግበር እዩ ።እዚ  \"\" ድርብ ምጽራይ \"\" እዚ መስርሕ እዚ ካብ  4 ለካቲት  2027 ጀሚሩ ተግባራዊ ክኽውን እዩ።",
+    "anef_security_code_alert_more_info": "👉 ንዝያዳ ሓበሬታ ኣብ እቲ  Réfugiés.info :",
+    "anef_security_code_alert_link_label": "ምእታው ናብ ANEF ናይ ጸጥታ ኮድ ተጠቒምኩም",
     "informations": "ኣገደቲ ሓበሬታ"
   },
   "Infocards": {
@@ -232,8 +237,8 @@
     "most_searched_content": "ኣዝዮም ተደለይቲ ሰነዳት",
     "themes": "ኣርእስትታት",
     "results": "{{nbResults}} ውጽኢታት",
-    "no_result": "ክርከብ ዘይከኣል « {{search}} »",
-    "try_new_search": "እንደገና ፈትን ኣጸሓሕፋኻ ኣረጋግጽ ወይ ካልእ ቁልፊ ዝኾነ ቃል ተጠቒምካ አጊምካ ድለ"
+    "no_result": "ኦ! እቕሬታ ምስቲ እትደልይዎ ዝሰማማዕ ውጽኢት ኣይተረኽበን",
+    "try_new_search": "ኣብ ፕሮፋይልኩም ዘእተኽሞ ሓበሬታ ከም እኒ( ኣድራሻ፣ ዕድመ ወይ ደረጃ ፍልጠትኩም ቋንቋ ፈረንሳ) ቀይርኩሞ ከይትኾኑ፣ ነዚ ንምርግጋጽ፣ ናይ ቁልፊ ቃል ብምጽሓፍ፣ መሊስኩም ኣረግግጹ።"
   },
   "about_screen": {
     "about_us": "መን ኢና ንሕና ?",

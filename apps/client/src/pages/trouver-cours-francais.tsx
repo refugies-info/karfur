@@ -1,7 +1,7 @@
 import type { SimpleDispositif } from "@refugies-info/api-types";
 import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { END } from "redux-saga";
 import type { HowToLearnFrenchCard } from "~/components/Pages/learnFrench";
@@ -118,6 +118,19 @@ const LearnFrench = (props: Props) => {
       publicFilter: [],
     });
 
+  const [allCourses, setAllCourses] = useState<SimpleDispositif[] | null>(null);
+  const [allCoursesPage, setAllCoursesPage] = useState(1);
+  useEffect(() => {
+    if (!courseSearch.error || allCourses) return;
+    // The public list is cached by the CDN, so it stays available when the search is down.
+    API.getDispositifs({ themeId: LEARN_FRENCH_THEME_ID, locale, sort: "nbVues" })
+      .then(setAllCourses)
+      .catch((error) =>
+        logger.error("[trouver-cours-francais] fetching all courses failed", { error }),
+      );
+  }, [courseSearch.error, allCourses, locale]);
+  const showAllCourses = courseSearch.error && !!allCourses?.length;
+
   return (
     <div className="w-full">
       <SEO title={t("LearnFrench.seoTitle", "Trouvez le cours de français adapté !")} />
@@ -144,60 +157,84 @@ const LearnFrench = (props: Props) => {
 
       <div className="bg-alt-blue-france relative">
         <Anchor id="find-a-class" />
-        <SearchBar
-          filters={filters}
-          onLocationsChange={(departments, cities) =>
-            setFilters({ ...filters, departments, cities })
-          }
-          onOpenLocationPanel={() => setIsLocationPanelOpen(true)}
-          search={search}
-          onSearchChange={setSearch}
-        />
-        <div className="container flex flex-col gap-10 py-6 lg:flex-row lg:items-start">
-          <aside className="hidden shrink-0 lg:block lg:w-72">
-            <FiltersSidebar
-              filters={filters}
-              categoryOptions={categoryOptions}
-              onChange={setFilters}
-              onReset={resetFilters}
-              compactLevelLabels
+        {showAllCourses && allCourses ? (
+          <div className="container py-6">
+            <h2>
+              {t("503.coursesTitle", "La recherche de cours est momentanément indisponible.")}
+            </h2>
+            <p>{t("503.coursesText", "En attendant, voici la liste des cours.")}</p>
+            <CourseResults
+              results={allCourses.slice(0, allCoursesPage * RESULTS_PER_PAGE)}
+              total={allCourses.length}
+              page={allCoursesPage}
+              loading={false}
+              loadingMore={false}
+              error={false}
+              hasMore={allCoursesPage * RESULTS_PER_PAGE < allCourses.length}
+              onLoadMore={() => setAllCoursesPage((page) => page + 1)}
+              onResetFilters={resetFilters}
+              needLabels={needLabels}
+              searchedDepartments={[]}
             />
-          </aside>
-
-          <div className="min-w-0 flex-1">
-            <CourseTabs activeTab={activeTab} onChange={setActiveTab} />
-            <div className="mt-4 lg:hidden">
-              <MobileToolbar
-                total={courseSearch.totalResultsCount}
-                filterGroupCount={filterGroupCount}
-                badges={badges}
-                search={search}
-                onSearchSubmit={setSearch}
-                onOpenFilters={() => setIsFiltersPanelOpen(true)}
-              />
-            </div>
-            <div className="mt-6">
-              <CourseResults
-                results={courseSearch.results}
-                total={courseSearch.totalResultsCount}
-                page={courseSearch.currentPage}
-                loading={courseSearch.isLoading}
-                loadingMore={courseSearch.isLoadingMore}
-                error={courseSearch.error}
-                hasMore={courseSearch.currentPage < courseSearch.totalPageCount}
-                onLoadMore={courseSearch.loadMore}
-                onResetFilters={resetFilters}
-                onSeeOtherCourses={
-                  activeTab === CourseTab.UPCOMING
-                    ? () => setActiveTab(CourseTab.ON_DEMAND)
-                    : undefined
-                }
-                needLabels={needLabels}
-                searchedDepartments={searchedDepartments}
-              />
-            </div>
           </div>
-        </div>
+        ) : (
+          <>
+            <SearchBar
+              filters={filters}
+              onLocationsChange={(departments, cities) =>
+                setFilters({ ...filters, departments, cities })
+              }
+              onOpenLocationPanel={() => setIsLocationPanelOpen(true)}
+              search={search}
+              onSearchChange={setSearch}
+            />
+            <div className="container flex flex-col gap-10 py-6 lg:flex-row lg:items-start">
+              <aside className="hidden shrink-0 lg:block lg:w-72">
+                <FiltersSidebar
+                  filters={filters}
+                  categoryOptions={categoryOptions}
+                  onChange={setFilters}
+                  onReset={resetFilters}
+                  compactLevelLabels
+                />
+              </aside>
+
+              <div className="min-w-0 flex-1">
+                <CourseTabs activeTab={activeTab} onChange={setActiveTab} />
+                <div className="mt-4 lg:hidden">
+                  <MobileToolbar
+                    total={courseSearch.totalResultsCount}
+                    filterGroupCount={filterGroupCount}
+                    badges={badges}
+                    search={search}
+                    onSearchSubmit={setSearch}
+                    onOpenFilters={() => setIsFiltersPanelOpen(true)}
+                  />
+                </div>
+                <div className="mt-6">
+                  <CourseResults
+                    results={courseSearch.results}
+                    total={courseSearch.totalResultsCount}
+                    page={courseSearch.currentPage}
+                    loading={courseSearch.isLoading}
+                    loadingMore={courseSearch.isLoadingMore}
+                    error={courseSearch.error}
+                    hasMore={courseSearch.currentPage < courseSearch.totalPageCount}
+                    onLoadMore={courseSearch.loadMore}
+                    onResetFilters={resetFilters}
+                    onSeeOtherCourses={
+                      activeTab === CourseTab.UPCOMING
+                        ? () => setActiveTab(CourseTab.ON_DEMAND)
+                        : undefined
+                    }
+                    needLabels={needLabels}
+                    searchedDepartments={searchedDepartments}
+                  />
+                </div>
+              </div>
+            </div>
+          </>
+        )}
 
         <FullScreenPanel
           open={isFiltersPanelOpen}

@@ -43,6 +43,11 @@ import { styles } from "~/theme";
 import type { BottomTabParamList, ExplorerParamList } from "~/types/navigation";
 import { updateNbVuesOrFavoritesOnContent } from "~/utils/API";
 import PageSkeleton from "../SearchTab/ContentScreen/PageSkeleton";
+import {
+  ANEF_SECURITY_CODE_DEMARCHE_ID,
+  ANEF_SECURITY_CODE_DEMARCHE_IDS,
+  AnefSecurityCodeAlert,
+} from "./AnefSecurityCodeAlert";
 import { ContentTabBar } from "./ContentTabBar";
 import { ExternalLink } from "./ExternalLink";
 import LanguageUnavailable from "./LanguageUnavailable";
@@ -219,9 +224,20 @@ const ContentScreen = ({ navigation, route }: ContentScreenType) => {
           <LastModificationDate lastModificationDate={lastModificationDate} />
 
           <Spacer height={styles.margin * 5} />
+          {ANEF_SECURITY_CODE_DEMARCHE_IDS.includes(selectedContent._id.toString()) && (
+            <AnefSecurityCodeAlert />
+          )}
           <Section key="what" sectionKey="what" themeId={themeId || null} />
 
-          <InfocardsSection key="infocards" content={selectedContent} color={colors.color100} />
+          <InfocardsSection
+            key="infocards"
+            content={selectedContent}
+            color={colors.color100}
+            hidePublic={[
+              ANEF_SECURITY_CODE_DEMARCHE_ID,
+              ...ANEF_SECURITY_CODE_DEMARCHE_IDS,
+            ].includes(selectedContent._id.toString())}
+          />
 
           {CONTENT_STRUCTURES[selectedContent.typeContenu].map(
             (section, i) =>

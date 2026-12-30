@@ -53,7 +53,7 @@ const QuickAccessMenu = () => {
       className={cn(zoomLevel >= 175 && "!w-full")}
       dropDownClassName={cn(zoomLevel >= 175 && "!w-full")}
     />,
-    <LoginButton key="login" />,
+    <LoginButton key="login" hideLogIn={isDsfrCompactHeader} />,
   ];
 
   return menuItems.filter((item) => item !== null);

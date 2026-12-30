@@ -106,6 +106,7 @@ const RecensezVotreAction = (props: Props) => {
         rightLink={{
           id: "register",
           text: "Aider à traduire",
+          desktopOnly: true,
         }}
         activeView={activeView}
       />
@@ -337,7 +338,7 @@ const RecensezVotreAction = (props: Props) => {
             subtitleForm="Connectez-vous ou créez votre compte pour commencer à traduire les fiches."
             subtitleLoggedIn="Vous savez tout, vous pouvez traduire votre première fiche."
             btnLoggedIn="Traduire une fiche"
-            subtitleMobile="La traduction d’une fiche n’est possible que depuis un ordinateur. Nous pouvons vous envoyer un mail pour vous inscrire !"
+            subtitleMobile="Rendez-vous sur votre ordinateur pour créer un compte et traduire votre première fiche !"
             associatedRole={RoleName.TRAD}
           />
         </div>

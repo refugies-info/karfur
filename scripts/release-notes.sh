@@ -15,5 +15,7 @@ for section in 'feat:Features' 'fix:Bug Fixes'; do
   entries=$(git log --no-merges --format="%s ([%h]($repoUrl/commit/%H))" "$lastTag..HEAD" |
     grep -E "^$type(\(.+\))?!?: " |
     sed -E -e "s/^$type\(([^)]+)\)!?: /* **\1:** /" -e "s/^$type!?: /* /" || true)
-  [[ -n "$entries" ]] && printf '\n\n### %s\n\n%s\n' "${section#*:}" "$entries"
+  if [[ -n "$entries" ]]; then
+    printf '\n\n### %s\n\n%s\n' "${section#*:}" "$entries"
+  fi
 done

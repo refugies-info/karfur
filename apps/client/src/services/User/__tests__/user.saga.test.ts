@@ -4,6 +4,7 @@ import API from "../../../utils/API";
 import {
   finishLoading,
   LoadingStatusKey,
+  setError,
   startLoading,
 } from "../../LoadingStatus/loadingStatus.actions";
 import { searchQuerySelector } from "../../SearchResults/searchResults.selector";
@@ -94,6 +95,26 @@ describe("[Saga] User", () => {
         .call(API.getUser, { token: undefined })
         .throw(new Error("test"))
         .put(setUserActionCreator(null))
+        .next()
+        .isDone();
+    });
+
+    it("should end loading with an error when the api is overloaded", () => {
+      testSaga(fetchUser, { type: FETCH_USER, payload: undefined })
+        .next()
+        .put(startLoading(LoadingStatusKey.FETCH_USER))
+        .next()
+        .call(API.isAuth)
+        .next(true)
+        .select(userSelector)
+        .next()
+        .call(API.getUser, { token: undefined })
+        .throw(
+          Object.assign(new Error("503"), { response: { data: { code: "SERVICE_OVERLOADED" } } }),
+        )
+        .put(setUserActionCreator(null))
+        .next()
+        .put(setError(LoadingStatusKey.FETCH_USER, "SERVICE_OVERLOADED"))
         .next()
         .isDone();
     });
