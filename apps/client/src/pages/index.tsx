@@ -78,11 +78,11 @@ const Homepage = (props: Props) => {
           isMobile
             ? t(
                 "Homepage.titleMobile",
-                "L'information <br/> pour les personnes réfugiées en France",
+                "L'information <br/> pour les personnes étrangères en France",
               ).replace("<br/>", "")
             : t(
                 "Homepage.titleDesktop",
-                "Le service public d’information pour les personnes réfugiées",
+                "Le service public d’information pour les personnes étrangères",
               )
         }
         description={
@@ -91,7 +91,7 @@ const Homepage = (props: Props) => {
                 "Homepage.subtitleMobile",
                 "Des informations claires et traduites pour construire votre vie en France",
               )
-            : `${t("Homepage.subtitle1", "Des ressources claires et traduites")} ${t("Homepage.subtitle2", "pour accompagner les personnes réfugiées en France")}`
+            : `${t("Homepage.subtitle1", "Des ressources claires, fiables et traduites")} ${t("Homepage.subtitle2", "pour accompagner les personnes étrangères en France")}`
         }
       />
 

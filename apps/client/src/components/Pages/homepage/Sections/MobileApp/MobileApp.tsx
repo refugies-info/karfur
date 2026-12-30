@@ -127,7 +127,7 @@ const MobileApp = () => {
             isMobile ? "MobileApp.subtitleMobile" : "MobileApp.subtitleDesktop",
             isMobile
               ? "Gratuite, traduite en 7 langues, facile à utiliser... L’application {{siteName}} vous aide à construire votre vie en France !"
-              : "Gratuite, l’application a été conçue avec et pour les personnes réfugiées. Elles pourront y trouver de l’information simplifiée, traduite en 7 langues et écoutable.",
+              : "Gratuite, l’application a été conçue avec et pour les personnes étrangères. Elles pourront y trouver de l’information simplifiée, fiable, traduite en 7 langues et écoutable.",
           )}
         </p>
         {!isMobile && <MobileAppSmsForm />}

@@ -25,7 +25,7 @@ const WhyAccordions = (props: Props) => {
       text: t("Homepage.accordionItemsdesktopText1", {
         count: props.nbDemarches,
         defaultValue:
-          "Une fois la protection internationale obtenue, de nombreuses démarches administratives doivent être enclenchées. {{siteName}} publie des fiches pratiques pour vulgariser ces démarches. Aujourd’hui, il en existe {{count}}, réparties sur l’ensemble des thématiques de la vie quotidienne.",
+          "Une fois l’autorisation de séjour obtenue (titre de séjour, visa, récépissé, etc.), de nombreuses démarches administratives doivent être réalisées. {{siteName}} publie des fiches pratiques pour expliquer ces démarches. Aujourd’hui, il en existe {{count}}, réparties sur l’ensemble des thématiques de la vie quotidienne.",
       }),
       alt: "",
 
@@ -34,11 +34,14 @@ const WhyAccordions = (props: Props) => {
       mediaHeight: 327,
     },
     {
-      title: t("Homepage.accordionItemsdesktopTitle2", "Découvrez les actions de votre territoire"),
+      title: t(
+        "Homepage.accordionItemsdesktopTitle2",
+        "Découvrez les actions dans votre département",
+      ),
       text: t("Homepage.accordionItemsdesktopText2", {
         count: props.nbDemarches,
         defaultValue:
-          "{{siteName}} permet d’orienter vos bénéficiaires au sein de votre territoire et au-delà. En renseignant votre département, vous trouverez la liste des actions présentes autour de vous pour accueillir et accompagner les personnes réfugiées. Attention, la plateforme est collaborative : certains territoires sont mieux cartographiés que d’autres.",
+          "{{siteName}} permet d’orienter vos bénéficiaires au sein de votre territoire et au-delà. En renseignant votre département, vous trouverez la liste des actions présentes autour de vous pour accueillir et accompagner les personnes étrangères. Attention, la plateforme est collaborative : certains territoires sont mieux cartographiés que d’autres.",
       }),
       alt: "",
       image: dispositif,

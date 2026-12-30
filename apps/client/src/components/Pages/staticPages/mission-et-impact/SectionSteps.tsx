@@ -74,8 +74,20 @@ export const SectionSteps = () => {
           ]}
           badge={t("MissionImpact.steps_date_7")}
           image={StepIllu7}
-          dottedLine
           width={440}
+        />
+        <StepContent
+          step={8}
+          title={t("MissionImpact.steps_title_8")}
+          texts={[t("MissionImpact.steps_text_8"), t("MissionImpact.steps_text_8_2")]}
+          badge={t("MissionImpact.steps_date_8")}
+        />
+        <StepContent
+          step={9}
+          title={t("MissionImpact.steps_title_9")}
+          texts={[t("MissionImpact.steps_text_9")]}
+          badge={t("MissionImpact.steps_date_9")}
+          dottedLine
         />
       </div>
     </Section>

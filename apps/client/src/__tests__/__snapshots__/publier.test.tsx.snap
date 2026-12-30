@@ -41,7 +41,7 @@ exports[`publier renders publier 1`] = `
             <p
               class="text-chapo text-inverted-blue-france mb-0"
             >
-              Participez à la création d’un outil de référence pour les professionnels de l’accompagnement social et partagez des informations utiles aux personnes réfugiées en France.
+              Participez à la création d’un outil de référence pour les professionnels de l’accompagnement social et partagez des informations utiles aux personnes étrangères en France.
             </p>
             <a
               class="fr-btn fr-icon-arrow-right-line fr-btn--icon-right fr-button-reverse mt-10 max-lg:hidden"
@@ -152,7 +152,7 @@ exports[`publier renders publier 1`] = `
           <h2
             class="text-h3 md:text-h2 md:text-center mb-10 md:mb-20 !text-left"
           >
-            Pourquoi recenser mon action sur Réfugiés.info ?
+            Pourquoi recenser mon action sur Vivre en France ?
           </h2>
           <div
             class="flex gap-20 lg:min-h-[480px]"
@@ -210,7 +210,7 @@ exports[`publier renders publier 1`] = `
                       <p
                         class="text !text-large !mb-0"
                       >
-                        Une fois rédigée, la fiche de votre action sera relue et simplifiée, traduite gratuitement en 7 langues, vocalisée et facilement partageable. Elle sera visible dans une application adaptée aux usages numériques des personnes réfugiées.
+                        Une fois rédigée et répondant à notre charte éditoriale (cf. ci-dessous), la fiche de votre action sera relue et simplifiée, traduite gratuitement en 7 langues, vocalisée et facilement partageable. Elle sera visible dans une application adaptée aux usages numériques des personnes étrangères.
                       </p>
                     </div>
                   </div>
@@ -393,7 +393,7 @@ exports[`publier renders publier 1`] = `
                 <p
                   class="!text-large !mb-6"
                 >
-                  « J’ai eu le plaisir de découvrir Réfugiés.info en 2021 et d’en constater toute l’étendue et l’utilité pour les personnes que nous accompagnons dans le cadre de notre dispositif sur le département de Loire-Atlantique. Le résultat final est impressionnant ! »
+                  « J’ai eu le plaisir de découvrir Réfugiés.info en 2021 [devenu Vivre en France en 2027] et d’en constater toute l’étendue et l’utilité pour les personnes que nous accompagnons dans le cadre de notre dispositif sur le département de Loire-Atlantique. Le résultat final est impressionnant ! »
                 </p>
               </blockquote>
               <div>
@@ -429,7 +429,7 @@ exports[`publier renders publier 1`] = `
                 <p
                   class="!text-large !mb-6"
                 >
-                  « Réfugiés.info est un très bon site ressource, très complet, qui balaye de nombreuses thématiques, facile d’accès et intuitif. Un bon complément à mes connaissances actuelles. Les acteurs sont bien accompagnés dans la construction de fiches. »
+                  « Vivre en France est un très bon site ressource, très complet, qui balaye de nombreuses thématiques, facile d’accès et intuitif. Un bon complément à mes connaissances actuelles. Les acteurs sont bien accompagnés dans la construction de fiches. »
                 </p>
               </blockquote>
               <div>
@@ -465,7 +465,7 @@ exports[`publier renders publier 1`] = `
                 <p
                   class="!text-large !mb-6"
                 >
-                  « UniR partage toutes ses actions sur la plateforme Réfugiés.info. C'est très intuitif à utiliser et ça permet de mettre en avant les informations clés sur chaque programme. À chaque nouvelle session, nous mettons à jour seulement les cases concernées et cela maintient nos informations accessibles à toutes et tous ! »
+                  « UniR partage toutes ses actions sur la plateforme Vivre en France. C'est très intuitif à utiliser et ça permet de mettre en avant les informations clés sur chaque programme. À chaque nouvelle session, nous mettons à jour seulement les cases concernées et cela maintient nos informations accessibles à toutes et tous ! »
                 </p>
               </blockquote>
               <div>
@@ -756,7 +756,7 @@ exports[`publier renders publier 1`] = `
               <h3
                 class="text-h4 lg:text-h3 mb-6"
               >
-                Créez votre compte Réfugiés.info
+                Créez votre compte Vivre en France
               </h3>
               <p
                 class="text-large mb-6"
@@ -810,7 +810,7 @@ exports[`publier renders publier 1`] = `
               <p
                 class="text-large mb-6"
               >
-                Vous vous adressez à des personnes réfugiées ou des personnes les aidant dans leur recherche.
+                Vous vous adressez à des personnes étrangères ou des personnes les aidant dans leur recherche.
               </p>
               <p
                 class="text-large mb-6"
@@ -901,7 +901,7 @@ exports[`publier renders publier 1`] = `
               <h3
                 class="text-h4 lg:text-h3 mb-6"
               >
-                L’équipe éditoriale de Réfugiés.info relit et publie votre fiche
+                L’équipe éditoriale de Vivre en France relit et publie votre fiche
               </h3>
               <p
                 class="text-large mb-6"
@@ -973,7 +973,7 @@ exports[`publier renders publier 1`] = `
               <p
                 class="text-large mb-6"
               >
-                Votre fiche est traduite par de vrais humains. Nous nous appuyons sur un réseau de bénévoles et d’experts linguistes pour traduire et vulgariser l’information dans un langage adapté aux personnes réfugiées.
+                Votre fiche est traduite par de vrais humains. Nous nous appuyons sur un réseau de bénévoles et d’experts linguistes pour traduire et vulgariser l’information dans un langage adapté aux personnes étrangères.
               </p>
               <p
                 class="text-large mb-6"

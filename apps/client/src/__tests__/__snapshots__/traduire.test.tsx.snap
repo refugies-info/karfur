@@ -41,7 +41,7 @@ exports[`traduire renders traduire 1`] = `
             <p
               class="text-chapo text-inverted-blue-france mb-0"
             >
-              12 bénévoles nous ont déjà aidé à traduire 156 mots. Comme eux, devenez traducteur bénévole pour rendre l’information accessible au plus grand nombre.
+              12 bénévoles nous ont déjà aidés à traduire 156 mots. Comme eux, devenez traducteur bénévole pour rendre l’information accessible au plus grand nombre.
             </p>
             <a
               class="fr-btn fr-icon-arrow-right-line fr-btn--icon-right fr-button-reverse mt-10 max-lg:hidden"
@@ -160,7 +160,7 @@ exports[`traduire renders traduire 1`] = `
             <p
               class="text-chapo mb-0 md:text-center"
             >
-              Vous êtes réfugié, travailleur social, citoyen français, bénévole dans une association ? Vous pouvez nous aider à traduire ! Voici les conditions à remplir :
+              Vous êtes étranger, travailleur social, citoyen français, bénévole dans une association ? Vous pouvez nous aider à traduire ! Voici les conditions à remplir :
             </p>
           </div>
           <div
@@ -375,7 +375,7 @@ exports[`traduire renders traduire 1`] = `
                 <strong>
                   votre compte
                 </strong>
-                 Réfugiés.info
+                 Vivre en France
               </h3>
               <p
                 class="text-large mb-6"
@@ -433,7 +433,7 @@ exports[`traduire renders traduire 1`] = `
               <p
                 class="text-large mb-6"
               >
-                Une fois votre langue choisie, vous accédez à toutes les fiches à traduire. Cliquez sur une fiche pour commencer à la traduire.
+                Une fois votre langue choisie, vous accédez à toutes les fiches – en français – à traduire. Cliquez sur une fiche pour commencer à la traduire.
               </p>
             </div>
             <div
@@ -546,7 +546,7 @@ exports[`traduire renders traduire 1`] = `
               <p
                 class="text-large mb-6"
               >
-                Vous allez recevoir un mail dès que la fiche que vous avez traduite sera visible sur le site Réfugiés.info et sur l'application mobile.
+                Vous allez recevoir un mail dès que la fiche que vous avez traduite sera visible sur le site Vivre en France et sur l'application mobile.
               </p>
               <div
                 class="text-large bg-action-high-blue-france z-10 rounded-full p-4 text-center font-bold text-white relative mt-2 inline-block md:max-lg:hidden lg:absolute lg:start-0 lg:mt-0 lg:bottom-[120px] lg:-translate-x-1/2 lg:rtl:translate-x-1/2 lg:!bottom-0"
@@ -611,7 +611,7 @@ exports[`traduire renders traduire 1`] = `
               <h2
                 class="text-h3 md:text-h2 md:text-center mb-6 !text-left"
               >
-                Soyez fier de votre traduction et partagez la !
+                Soyez fier de votre traduction et partagez-la !
               </h2>
               <p>
                 Votre nom et votre photo sont visibles en bas de votre fiche, avec les autres contributeurs qui ont aidé à traduire.
@@ -658,7 +658,7 @@ exports[`traduire renders traduire 1`] = `
             <p
               class="text-chapo mb-0 md:text-center"
             >
-              Nous sommes là pour vous accompagner dans la prise en main de Réfugiés.info et dans la traduction des fiches.
+              Nous sommes là pour vous accompagner dans la prise en main de Vivre en France et dans la traduction des fiches.
             </p>
           </div>
           <div
@@ -849,7 +849,7 @@ exports[`traduire renders traduire 1`] = `
                       <span
                         class="mb-0 grow-1 text-start text-xl font-medium"
                       >
-                        Combien de fiches je dois traduire ?
+                        Combien de temps est nécessaire pour traduire une fiche ?
                       </span>
                       <i
                         aria-hidden="true"
@@ -890,7 +890,7 @@ exports[`traduire renders traduire 1`] = `
                       <span
                         class="mb-0 grow-1 text-start text-xl font-medium"
                       >
-                        Combien de temps est nécessaire pour traduire une fiche ?
+                        Quels sont les avantages de traduire des fiches sur Vivre en France ?
                       </span>
                       <i
                         aria-hidden="true"
@@ -931,7 +931,7 @@ exports[`traduire renders traduire 1`] = `
                       <span
                         class="mb-0 grow-1 text-start text-xl font-medium"
                       >
-                        Quels sont les avantages de traduire des fiches sur Réfugiés.info ?
+                        Est-ce que de nouvelles langues seront bientôt disponibles ?
                       </span>
                       <i
                         aria-hidden="true"
@@ -946,47 +946,6 @@ exports[`traduire renders traduire 1`] = `
                     data-state="closed"
                     hidden=""
                     id="radix-«rc»"
-                    role="region"
-                    style="--radix-accordion-content-height: var(--radix-collapsible-content-height); --radix-accordion-content-width: var(--radix-collapsible-content-width);"
-                  />
-                </div>
-                <div
-                  class=""
-                  data-orientation="vertical"
-                  data-state="closed"
-                >
-                  <h3
-                    class="!mb-0"
-                    data-orientation="vertical"
-                    data-state="closed"
-                  >
-                    <button
-                      aria-expanded="false"
-                      class="border-default-grey flex w-full items-center gap-4 border-t px-4 py-3"
-                      data-orientation="vertical"
-                      data-radix-collection-item=""
-                      data-state="closed"
-                      id="radix-«rd»"
-                      type="button"
-                    >
-                      <span
-                        class="mb-0 grow-1 text-start text-xl font-medium"
-                      >
-                        Est-ce que de nouvelles langues seront bientôt disponibles ?
-                      </span>
-                      <i
-                        aria-hidden="true"
-                        class="flex before:!h-4 before:!w-4 fr-icon-add-line"
-                      />
-                    </button>
-                  </h3>
-                  <div
-                    aria-labelledby="radix-«rd»"
-                    class="content"
-                    data-orientation="vertical"
-                    data-state="closed"
-                    hidden=""
-                    id="radix-«re»"
                     role="region"
                     style="--radix-accordion-content-height: var(--radix-collapsible-content-height); --radix-accordion-content-width: var(--radix-collapsible-content-width);"
                   />
@@ -1043,7 +1002,7 @@ exports[`traduire renders traduire 1`] = `
             </p>
             <button
               class="fr-btn fr-icon-account-pin-circle-line fr-btn--icon-right"
-              id="fr-button-«rf»"
+              id="fr-button-«rd»"
             >
               Me connecter ou m'inscrire
             </button>

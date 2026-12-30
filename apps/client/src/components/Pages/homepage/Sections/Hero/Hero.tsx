@@ -29,8 +29,8 @@ const Hero = (props: Props) => {
             __html: t(
               isMobile ? "Homepage.titleMobile" : "Homepage.titleDesktop",
               isMobile
-                ? "L'information <br/> pour les personnes réfugiées en France"
-                : "Le service public d’information pour les personnes réfugiées",
+                ? "L'information <br/> pour les personnes étrangères en France"
+                : "Le service public d’information pour les personnes étrangères",
             ),
           }}
         />
@@ -39,14 +39,14 @@ const Hero = (props: Props) => {
           <p className="mb-0 text-center text-lg">
             {t(
               "Homepage.subtitleMobile",
-              "Des informations claires et traduites pour les personnes réfugiées en France",
+              "Des informations claires et traduites pour les personnes étrangères en France",
             )}
           </p>
         ) : (
           <p className="mb-0 flex flex-col items-center text-xl">
-            <span>{t("Homepage.subtitle1", "Des ressources claires et traduites")}</span>
+            <span>{t("Homepage.subtitle1", "Des ressources claires, fiables et traduites")}</span>
             <span>
-              {t("Homepage.subtitle2", "pour accompagner les personnes réfugiées en France")}
+              {t("Homepage.subtitle2", "pour accompagner les personnes étrangères en France")}
             </span>
           </p>
         )}

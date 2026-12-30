@@ -10,9 +10,9 @@ describe("mentions-legales", () => {
 
     const links = screen.getAllByRole("link");
     expect(links.map((link) => link.textContent?.trim())).toEqual([
-      "contact@vivre-en-france.gouv.fr",
+      "contact@vivreenfrance.gouv.fr",
       "notre politique de confidentialité",
-      "contact@vivre-en-france.gouv.fr",
+      "contact@vivreenfrance.gouv.fr",
       "Google Cloud France",
     ]);
     for (const link of links) {
