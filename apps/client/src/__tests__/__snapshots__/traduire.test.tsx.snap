@@ -849,7 +849,7 @@ exports[`traduire renders traduire 1`] = `
                       <span
                         class="mb-0 grow-1 text-start text-xl font-medium"
                       >
-                        Combien de temps est nécessaire pour traduire une fiche ?
+                        Combien de fiches je dois traduire ?
                       </span>
                       <i
                         aria-hidden="true"
@@ -890,7 +890,7 @@ exports[`traduire renders traduire 1`] = `
                       <span
                         class="mb-0 grow-1 text-start text-xl font-medium"
                       >
-                        Quels sont les avantages de traduire des fiches sur Vivre en France ?
+                        Combien de temps est nécessaire pour traduire une fiche ?
                       </span>
                       <i
                         aria-hidden="true"
@@ -931,7 +931,7 @@ exports[`traduire renders traduire 1`] = `
                       <span
                         class="mb-0 grow-1 text-start text-xl font-medium"
                       >
-                        Est-ce que de nouvelles langues seront bientôt disponibles ?
+                        Quels sont les avantages de traduire des fiches sur Vivre en France ?
                       </span>
                       <i
                         aria-hidden="true"
@@ -946,6 +946,47 @@ exports[`traduire renders traduire 1`] = `
                     data-state="closed"
                     hidden=""
                     id="radix-«rc»"
+                    role="region"
+                    style="--radix-accordion-content-height: var(--radix-collapsible-content-height); --radix-accordion-content-width: var(--radix-collapsible-content-width);"
+                  />
+                </div>
+                <div
+                  class=""
+                  data-orientation="vertical"
+                  data-state="closed"
+                >
+                  <h3
+                    class="!mb-0"
+                    data-orientation="vertical"
+                    data-state="closed"
+                  >
+                    <button
+                      aria-expanded="false"
+                      class="border-default-grey flex w-full items-center gap-4 border-t px-4 py-3"
+                      data-orientation="vertical"
+                      data-radix-collection-item=""
+                      data-state="closed"
+                      id="radix-«rd»"
+                      type="button"
+                    >
+                      <span
+                        class="mb-0 grow-1 text-start text-xl font-medium"
+                      >
+                        Est-ce que de nouvelles langues seront bientôt disponibles ?
+                      </span>
+                      <i
+                        aria-hidden="true"
+                        class="flex before:!h-4 before:!w-4 fr-icon-add-line"
+                      />
+                    </button>
+                  </h3>
+                  <div
+                    aria-labelledby="radix-«rd»"
+                    class="content"
+                    data-orientation="vertical"
+                    data-state="closed"
+                    hidden=""
+                    id="radix-«re»"
                     role="region"
                     style="--radix-accordion-content-height: var(--radix-collapsible-content-height); --radix-accordion-content-width: var(--radix-collapsible-content-width);"
                   />
@@ -1002,7 +1043,7 @@ exports[`traduire renders traduire 1`] = `
             </p>
             <button
               class="fr-btn fr-icon-account-pin-circle-line fr-btn--icon-right"
-              id="fr-button-«rd»"
+              id="fr-button-«rf»"
             >
               Me connecter ou m'inscrire
             </button>

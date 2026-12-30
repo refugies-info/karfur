@@ -304,6 +304,10 @@ const RecensezVotreAction = (props: Props) => {
                   text: "Aucun justificatif n’est demandé pour devenir traducteur mais il est préférable de maîtriser la langue dans laquelle vous traduisez. Si ce n'est pas votre langue maternelle, il est conseillé d'être étudiant en langue ou d'avoir déjà des expériences en traduction.<br/>Il est nécessaire de bien savoir lire et écrire en français pour comprendre le texte d'origine et ne pas déformer le message.",
                 },
                 {
+                  title: "Combien de fiches je dois traduire ?",
+                  text: "Vous traduisez à votre rythme, on ne vous demande pas de faire un nombre de fiches précis. Si vous faites plus de 10 000 mots (entre 20 et 30 fiches), nous pouvons valoriser votre engagement en vous donnant un certificat de traduction solidaire.",
+                },
+                {
                   title: "Combien de temps est nécessaire pour traduire une fiche ?",
                   text: "En moyenne, une fiche fait 300 mots. Nous estimons qu'il faut entre 15 et 30 minutes pour améliorer la traduction automatique proposée. Faites attention aux points suivants : <ul><li>Faites des phrases simples et sans utiliser de dialecte.</li> <li>Expliquez les idées spécifiques à la culture et à l'administration française (attestation, renouvellement...) mais gardez les mots importants s'il n'y a pas de traduction dans votre langue.</li><li>Évitez la traduction mot à mot, n’hésitez pas à corriger la traduction automatique.</li></ul>Vous pouvez vous arrêter à tout moment dans la traduction d'une fiche. Votre niveau d'avancement est enregistré, et c'est déjà d'une grande aide !",
                 },
