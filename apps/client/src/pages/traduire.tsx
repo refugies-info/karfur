@@ -8,7 +8,7 @@ import WhoIcon1 from "~/assets/staticPages/common/card-icon-bubble.svg";
 import CardIconCheck from "~/assets/staticPages/common/card-icon-check.svg";
 import StepImage1 from "~/assets/staticPages/publier/step-image-1.png";
 import StepImage4 from "~/assets/staticPages/publier/step-image-5.png";
-import MockupRI from "~/assets/staticPages/traduire/mockup-ri.png";
+import MockupVef from "~/assets/staticPages/traduire/mockup-vef.png";
 import ShareImage from "~/assets/staticPages/traduire/share-image.svg";
 import StepImage2 from "~/assets/staticPages/traduire/step-image-2.svg";
 import StepImage3 from "~/assets/staticPages/traduire/step-image-3.png";
@@ -29,6 +29,7 @@ import {
 } from "~/components/Pages/staticPages/common";
 import LanguageCard from "~/components/Pages/staticPages/traduire/LanguageCard";
 import SEO from "~/components/Seo";
+import { SITE_NAME } from "~/constants/site";
 import { getLanguageFromLocale } from "~/lib/getLanguageFromLocale";
 import { wrapper } from "~/services/configureStore";
 import API from "~/utils/API";
@@ -90,9 +91,9 @@ const RecensezVotreAction = (props: Props) => {
       <Hero
         ref={refHero}
         title="Aidez-nous à traduire !"
-        subtitle={`${props.translationStatistics?.nbTranslators || 0} bénévoles nous ont déjà aidé à traduire ${new Intl.NumberFormat("fr-FR").format(props.translationStatistics?.nbWordsTranslated || 0)} mots. Comme eux, devenez traducteur bénévole pour rendre l’information accessible au plus grand nombre.`}
+        subtitle={`${props.translationStatistics?.nbTranslators || 0} bénévoles nous ont déjà aidés à traduire ${new Intl.NumberFormat("fr-FR").format(props.translationStatistics?.nbWordsTranslated || 0)} mots. Comme eux, devenez traducteur bénévole pour rendre l’information accessible au plus grand nombre.`}
         buttonTitle="Aider à traduire"
-        image={MockupRI}
+        image={MockupVef}
         imageWidth={448}
       />
 
@@ -118,7 +119,7 @@ const RecensezVotreAction = (props: Props) => {
           <div className="fr-container">
             <SectionHead
               title="Est-ce que je peux traduire ?"
-              subtitle="Vous êtes réfugié, travailleur social, citoyen français, bénévole dans une association ? Vous pouvez nous aider à traduire ! Voici les conditions à remplir :"
+              subtitle="Vous êtes étranger, travailleur social, citoyen français, bénévole dans une association ? Vous pouvez nous aider à traduire ! Voici les conditions à remplir :"
             />
             <RowCards>
               <Card image={WhoIcon1} title="Maîtriser sa langue d’origine">
@@ -173,7 +174,7 @@ const RecensezVotreAction = (props: Props) => {
             <Title2>Quelles sont les étapes pour traduire une fiche ?</Title2>
             <StepContent
               step={1}
-              title="Créez <strong>votre compte</strong> Réfugiés.info"
+              title={`Créez <strong>votre compte</strong> ${SITE_NAME}`}
               texts={[
                 "Indiquez votre adresse mail et un mot de passe, vous êtes prêt à utiliser l'outil de traduction.",
               ]}
@@ -185,7 +186,7 @@ const RecensezVotreAction = (props: Props) => {
               step={2}
               title="Choisissez <strong>votre langue</strong> de traduction"
               texts={[
-                "Une fois votre langue choisie, vous accédez à toutes les fiches à traduire. Cliquez sur une fiche pour commencer à la traduire.",
+                "Une fois votre langue choisie, vous accédez à toutes les fiches – en français – à traduire. Cliquez sur une fiche pour commencer à la traduire.",
               ]}
               image={StepImage2}
               width={480}
@@ -209,7 +210,7 @@ const RecensezVotreAction = (props: Props) => {
               title="Un <strong>expert relit et valide</strong> votre traduction"
               texts={[
                 "Un expert va relire votre traduction avant de publier la fiche.",
-                "Vous allez recevoir un mail dès que la fiche que vous avez traduite sera visible sur le site Réfugiés.info et sur l'application mobile.",
+                `Vous allez recevoir un mail dès que la fiche que vous avez traduite sera visible sur le site ${SITE_NAME} et sur l'application mobile.`,
               ]}
               image={StepImage4}
               width={440}
@@ -232,7 +233,7 @@ const RecensezVotreAction = (props: Props) => {
             <div className="flex flex-col items-center gap-10 md:flex-row lg:gap-20">
               <div className="flex-1">
                 <Title2 className="!text-left" smallMb>
-                  Soyez fier de votre traduction et partagez la !
+                  Soyez fier de votre traduction et partagez-la !
                 </Title2>
                 <p>
                   Votre nom et votre photo sont visibles en bas de votre fiche, avec les autres
@@ -260,7 +261,7 @@ const RecensezVotreAction = (props: Props) => {
           <div className="fr-container">
             <SectionHead
               title="Vous n’êtes pas seul !"
-              subtitle="Nous sommes là pour vous accompagner dans la prise en main de Réfugiés.info et dans la traduction des fiches."
+              subtitle={`Nous sommes là pour vous accompagner dans la prise en main de ${SITE_NAME} et dans la traduction des fiches.`}
             />
             <RowCards>
               <Card
@@ -303,7 +304,7 @@ const RecensezVotreAction = (props: Props) => {
                   text: "Aucun justificatif n’est demandé pour devenir traducteur mais il est préférable de maîtriser la langue dans laquelle vous traduisez. Si ce n'est pas votre langue maternelle, il est conseillé d'être étudiant en langue ou d'avoir déjà des expériences en traduction.<br/>Il est nécessaire de bien savoir lire et écrire en français pour comprendre le texte d'origine et ne pas déformer le message.",
                 },
                 {
-                  title: "Combien de fiches je dois traduire ?",
+                  title: "Combien de fiches je dois traduire ?",
                   text: "Vous traduisez à votre rythme, on ne vous demande pas de faire un nombre de fiches précis. Si vous faites plus de 10 000 mots (entre 20 et 30 fiches), nous pouvons valoriser votre engagement en vous donnant un certificat de traduction solidaire.",
                 },
                 {
@@ -311,12 +312,12 @@ const RecensezVotreAction = (props: Props) => {
                   text: "En moyenne, une fiche fait 300 mots. Nous estimons qu'il faut entre 15 et 30 minutes pour améliorer la traduction automatique proposée. Faites attention aux points suivants : <ul><li>Faites des phrases simples et sans utiliser de dialecte.</li> <li>Expliquez les idées spécifiques à la culture et à l'administration française (attestation, renouvellement...) mais gardez les mots importants s'il n'y a pas de traduction dans votre langue.</li><li>Évitez la traduction mot à mot, n’hésitez pas à corriger la traduction automatique.</li></ul>Vous pouvez vous arrêter à tout moment dans la traduction d'une fiche. Votre niveau d'avancement est enregistré, et c'est déjà d'une grande aide !",
                 },
                 {
-                  title: "Quels sont les avantages de traduire des fiches sur Réfugiés.info ?",
+                  title: `Quels sont les avantages de traduire des fiches sur ${SITE_NAME} ?`,
                   text: "Grâce à votre aide précieuse, les personnes qui utilisent le site et l'application peuvent trouver les informations dans leur langue. De votre côté, c'est aussi une expérience enrichissante pour apprendre à utiliser un nouvel outil, progresser en français, contribuer à un projet national.",
                 },
                 {
                   title: "Est-ce que de nouvelles langues seront bientôt disponibles ?",
-                  text: "Traduire Réfugiés.info dans une nouvelle langue est possible. La décision dépend de l’actualité et du volume de personnes que cette nouvelle langue pourrait intéresser. Si vous parlez une autre langue et souhaitez traduire du contenu pour le rendre accessible à votre communauté, remplissez ce formulaire.",
+                  text: `Traduire les contenus de ${SITE_NAME} dans une nouvelle langue est possible. La décision dépend de l’actualité et du volume de personnes que cette nouvelle langue pourrait intéresser. Si vous parlez une autre langue et souhaitez traduire du contenu pour le rendre accessible à votre communauté, remplissez ce formulaire.`,
                   cta: {
                     text: "Remplir le formulaire",
                     link: "https://airtable.com/shrQxPHedgZ5PuXot",

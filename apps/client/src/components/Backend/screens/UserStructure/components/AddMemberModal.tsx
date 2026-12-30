@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Modal } from "reactstrap";
 import styled from "styled-components";
 import FButton from "~/components/UI/FButton/FButton";
+import { SITE_NAME } from "~/constants/site";
 import { fetchActiveUsersActionCreator } from "~/services/ActiveUsers/activeUsers.actions";
 import { activeUsersSelector } from "~/services/ActiveUsers/activeUsers.selector";
 import { LoadingStatusKey } from "~/services/LoadingStatus/loadingStatus.actions";
@@ -75,7 +76,7 @@ const AddMemberModal = (props: Props) => {
       <Title>Ajouter un membre</Title>
       <InformationContainer>
         <b>Attention :</b> assurez-vous que la personne que vous souhaitez ajouter a déjà créé un
-        compte sur réfugiés.info.
+        compte sur {SITE_NAME}.
       </InformationContainer>
       {isLoading && (
         <SkeletonTheme baseColor={colors.white}>

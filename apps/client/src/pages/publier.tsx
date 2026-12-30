@@ -13,7 +13,7 @@ import CardIconCalendar from "~/assets/staticPages/common/card-icon-calendar.svg
 import HelpIcon2 from "~/assets/staticPages/common/card-icon-check.svg";
 import RequiredIcon3 from "~/assets/staticPages/publier/icon-hands.svg";
 import RequiredIcon2 from "~/assets/staticPages/publier/icon-money.svg";
-import MockupsRI from "~/assets/staticPages/publier/mockups-ri.png";
+import MockupsVef from "~/assets/staticPages/publier/mockups-vef.png";
 import StepImage1 from "~/assets/staticPages/publier/step-image-1.png";
 import StepImage2 from "~/assets/staticPages/publier/step-image-2.png";
 import StepImage3 from "~/assets/staticPages/publier/step-image-3.png";
@@ -42,6 +42,7 @@ import {
 } from "~/components/Pages/staticPages/common";
 import { CardExample, TestimonySlider } from "~/components/Pages/staticPages/publier";
 import SEO from "~/components/Seo";
+import { SITE_NAME } from "~/constants/site";
 import { getLanguageFromLocale } from "~/lib/getLanguageFromLocale";
 import { wrapper } from "~/services/configureStore";
 import API from "~/utils/API";
@@ -98,9 +99,9 @@ const RecensezVotreAction = (props: Props) => {
       <Hero
         ref={refHero}
         title="Recensez votre action !"
-        subtitle="Participez à la création d’un outil de référence pour les professionnels de l’accompagnement social et partagez des informations utiles aux personnes réfugiées en France."
+        subtitle="Participez à la création d’un outil de référence pour les professionnels de l’accompagnement social et partagez des informations utiles aux personnes étrangères en France."
         buttonTitle="Rédiger une fiche"
-        image={MockupsRI}
+        image={MockupsVef}
         imageWidth={540}
       />
 
@@ -124,19 +125,19 @@ const RecensezVotreAction = (props: Props) => {
         {/* WHY */}
         <Section>
           <div className="fr-container">
-            <Title2 className="!text-left">Pourquoi recenser mon action sur Réfugiés.info ?</Title2>
+            <Title2 className="!text-left">{`Pourquoi recenser mon action sur ${SITE_NAME} ?`}</Title2>
             <Accordion
               items={[
                 {
                   title: "Bénéficiez d'un outil gratuit et traduit",
-                  text: "Une fois rédigée, la fiche de votre action sera relue et simplifiée, traduite gratuitement en 7 langues, vocalisée et facilement partageable. Elle sera visible dans une application adaptée aux usages numériques des personnes réfugiées.",
+                  text: "Une fois rédigée et répondant à notre charte éditoriale (cf. ci-dessous), la fiche de votre action sera relue et simplifiée, traduite gratuitement en 7 langues, vocalisée et facilement partageable. Elle sera visible dans une application adaptée aux usages numériques des personnes étrangères.",
                   image: WhyImage1,
                   mediaWidth: 400,
                   mediaHeight: 320,
                 },
                 {
                   title: "Donnez de la visibilité à votre action",
-                  text: "Réfugiés.info est utilisé comme une source d'information de référence par des milliers de bénévoles, professionnels et personnes réfugiées. En 2024, Réfugiés.info a été consulté par 1,2 million d'internautes.",
+                  text: `${SITE_NAME} est utilisé comme une source d'information de référence par des milliers de bénévoles, professionnels et personnes étrangères. En 2026, ${SITE_NAME} a été consulté par 1,2 million d'internautes.`,
                   image: WhyImage2,
                   mediaWidth: 400,
                   mediaHeight: 320,
@@ -150,7 +151,7 @@ const RecensezVotreAction = (props: Props) => {
                 },
                 {
                   title: "Participez à un service public ouvert",
-                  text: "Rejoignez un réseau d’acteurs engagés pour l’accès aux droits et à l’information des personnes réfugiées. Contribuez à la création d’une source commune d’information utile à toutes et tous.",
+                  text: "Rejoignez un réseau d’acteurs engagés pour l’accès aux droits et à l’information des personnes étrangères. Contribuez à la création d’une source commune d’information utile à toutes et tous.",
                   image: WhyImage4,
                   mediaWidth: 400,
                   mediaHeight: 320,
@@ -172,17 +173,17 @@ const RecensezVotreAction = (props: Props) => {
             <TestimonySlider
               testimonies={[
                 {
-                  text: "« J’ai eu le plaisir de découvrir Réfugiés.info en 2021 et d’en constater toute l’étendue et l’utilité pour les personnes que nous accompagnons dans le cadre de notre dispositif sur le département de Loire-Atlantique. Le résultat final est impressionnant ! »",
+                  text: `« J’ai eu le plaisir de découvrir Réfugiés.info en 2021 [devenu ${SITE_NAME} en 2027] et d’en constater toute l’étendue et l’utilité pour les personnes que nous accompagnons dans le cadre de notre dispositif sur le département de Loire-Atlantique. Le résultat final est impressionnant ! »`,
                   name: "Vincent Le Lann",
                   position: "Compagnons du Tour de France à Nantes",
                 },
                 {
-                  text: "« Réfugiés.info est un très bon site ressource, très complet, qui balaye de nombreuses thématiques, facile d’accès et intuitif. Un bon complément à mes connaissances actuelles. Les acteurs sont bien accompagnés dans la construction de fiches. »",
+                  text: `« ${SITE_NAME} est un très bon site ressource, très complet, qui balaye de nombreuses thématiques, facile d’accès et intuitif. Un bon complément à mes connaissances actuelles. Les acteurs sont bien accompagnés dans la construction de fiches. »`,
                   name: "Rémi Crouzel",
                   position: "Mission Locale de Dijon & Conseiller IPeRACTIFS21",
                 },
                 {
-                  text: "« UniR partage toutes ses actions sur la plateforme Réfugiés.info. C'est très intuitif à utiliser et ça permet de mettre en avant les informations clés sur chaque programme. À chaque nouvelle session, nous mettons à jour seulement les cases concernées et cela maintient nos informations accessibles à toutes et tous ! »",
+                  text: `« UniR partage toutes ses actions sur la plateforme ${SITE_NAME}. C'est très intuitif à utiliser et ça permet de mettre en avant les informations clés sur chaque programme. À chaque nouvelle session, nous mettons à jour seulement les cases concernées et cela maintient nos informations accessibles à toutes et tous ! »`,
                   name: "Paola Salazar",
                   position: "Directrice adjointe UniR",
                 },
@@ -270,7 +271,7 @@ const RecensezVotreAction = (props: Props) => {
             <Title2>Quelles sont les étapes pour publier une fiche ?</Title2>
             <StepContent
               step={1}
-              title="Créez votre compte Réfugiés.info"
+              title={`Créez votre compte ${SITE_NAME}`}
               texts={[
                 "Chaque compte est personnel. Vos collègues pourront aussi créer leur propre compte pour modifier les fiches de votre structure.",
               ]}
@@ -282,7 +283,7 @@ const RecensezVotreAction = (props: Props) => {
               step={2}
               title="Rédigez votre fiche"
               texts={[
-                "Vous vous adressez à des personnes réfugiées ou des personnes les aidant dans leur recherche.",
+                "Vous vous adressez à des personnes étrangères ou des personnes les aidant dans leur recherche.",
                 "Le niveau de langue étant très variable, le contenu de votre fiche doit donc être synthétique et vulgarisé.",
               ]}
               cta={{
@@ -303,7 +304,7 @@ const RecensezVotreAction = (props: Props) => {
             />
             <StepContent
               step={4}
-              title="L’équipe éditoriale de Réfugiés.info relit et publie votre fiche"
+              title={`L’équipe éditoriale de ${SITE_NAME} relit et publie votre fiche`}
               texts={[
                 "Notre équipe éditoriale relit votre fiche et vous contacte s’il manque des informations essentielles.",
                 "Vous êtes informé par email lorsque la fiche est visible par les utilisateurs.",
@@ -320,7 +321,7 @@ const RecensezVotreAction = (props: Props) => {
               step={5}
               title="Traduction en 7 langues de votre fiche"
               texts={[
-                "Votre fiche est traduite par de vrais humains. Nous nous appuyons sur un réseau de bénévoles et d’experts linguistes pour traduire et vulgariser l’information dans un langage adapté aux personnes réfugiées.",
+                "Votre fiche est traduite par de vrais humains. Nous nous appuyons sur un réseau de bénévoles et d’experts linguistes pour traduire et vulgariser l’information dans un langage adapté aux personnes étrangères.",
                 "Vos actions sont ainsi traduites gratuitement en 7 langues : anglais, arabe, pachto, persan/dari, tigrinya, ukrainien et russe.",
               ]}
               image={StepImage5}
@@ -408,7 +409,7 @@ const RecensezVotreAction = (props: Props) => {
                 items={[
                   {
                     title: "Pourquoi je dois écrire moi-même la fiche ?",
-                    text: "Réfugiés.info est un outil collaboratif. Ce modèle est essentiel pour assurer la pérennité des informations proposées. En effet, en tant que membre d'une structure qui propose une action, vous êtes le mieux placé pour décrire et mettre à jour le programme, les dates, les critères d'éligibilité... Ainsi, les personnes concernées ont un accès immédiat et durable aux informations importantes.",
+                    text: `${SITE_NAME} est un outil collaboratif. Ce modèle est essentiel pour assurer la pérennité des informations proposées. En effet, en tant que membre d'une structure qui propose une action, vous êtes le mieux placé pour décrire et mettre à jour le programme, les dates, les critères d'éligibilité... Ainsi, les personnes concernées ont un accès immédiat et à jour aux informations importantes.`,
                   },
                   {
                     title: "Je ne suis pas à l'aise avec le numérique, est-ce facile ?",
@@ -425,7 +426,7 @@ const RecensezVotreAction = (props: Props) => {
                   },
                   {
                     title: "Pourquoi est-il nécessaire de simplifier le contenu de ma fiche ?",
-                    text: "La grande majorité des utilisateurs de la plateforme est allophone (leur langue maternelle n'est pas le français), et rencontre donc souvent des difficultés pour lire des contenus. À cela s'ajoutent une faible disponibilité cognitive et une méconnaissance du système français. Il apparaît ainsi essentiel de proposer des contenus synthétiques, structurés, actualisés et faciles à comprendre, dans une démarche d'autonomisation des personnes réfugiées dans leurs parcours d'intégration.",
+                    text: "La majorité des utilisateurs de la plateforme est allophone (leur langue maternelle n'est pas le français), et rencontre donc souvent des difficultés pour lire des contenus. À cela s'ajoutent une faible disponibilité cognitive et une méconnaissance du système français. Il apparaît ainsi essentiel de proposer des contenus synthétiques, structurés, actualisés et faciles à comprendre, dans une démarche d'autonomisation des personnes étrangères dans leurs parcours d'intégration.",
                   },
                 ]}
                 multiOpen

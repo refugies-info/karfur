@@ -56,7 +56,7 @@ const defaultTheme: GetThemeResponse = {
     imgId: "",
   },
   shareImage: {
-    secure_url: "/images/share/ri-insertion.png",
+    secure_url: "/images/share/vef-travail.png",
     public_id: "",
     imgId: "",
   },

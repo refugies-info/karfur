@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useTranslation } from "next-i18next";
-import ScreenshotRI from "~/assets/staticPages/mission-et-impact/ri-screenshot.png";
+import ScreenshotVef from "~/assets/staticPages/mission-et-impact/vef-screenshot.png";
 import { Section, Title2 } from "~/components/Pages/staticPages/common";
 
 export const SectionMission = () => {
@@ -17,7 +17,7 @@ export const SectionMission = () => {
               {t("MissionImpact.mission_subtitle")}
             </p>
             <Image
-              src={ScreenshotRI}
+              src={ScreenshotVef}
               alt=""
               width={540}
               height={357}

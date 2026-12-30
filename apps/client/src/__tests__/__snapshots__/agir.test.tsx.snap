@@ -396,7 +396,7 @@ exports[`agir renders traduire 1`] = `
                 <i
                   class="fr-icon-arrow-right-line"
                 />
-                Pour identifier puis coordonner les acteurs sur le territoire, il incite au recensement des actions sur Réfugiés.info.
+                Pour identifier puis coordonner les acteurs sur le territoire, il incite au recensement des actions sur Vivre en France.
               </li>
               <li>
                 <i
@@ -1717,7 +1717,7 @@ exports[`agir renders traduire 1`] = `
         <p
           class="subtitle"
         >
-          Découvrez Réfugiés.info et comment l’utiliser au quotidien avec vos bénéficiaires.
+          Découvrez Vivre en France et comment l’utiliser au quotidien avec vos bénéficiaires.
         </p>
         <div
           class="mt-10 lg:mt-20 cards"
@@ -1847,13 +1847,13 @@ exports[`agir renders traduire 1`] = `
                         class=""
                         href="/publier"
                       >
-                        Je recense mon action sur Réfugiés.info
+                        Je recense mon action sur Vivre en France
                       </a>
                     </h4>
                     <p
                       class="fr-card__desc"
                     >
-                      Vous êtes porteur d’un dispositif ? Recensez-le sur Réfugiés.info.
+                      Vous êtes porteur d’un dispositif ? Recensez-le sur Vivre en France.
                     </p>
                     <div
                       class="fr-card__start"
@@ -1905,7 +1905,7 @@ exports[`agir renders traduire 1`] = `
                     <p
                       class="fr-card__desc"
                     >
-                      Découvrez comment utiliser Réfugiés.info avec vos bénéficiaires au quotidien.
+                      Découvrez comment utiliser Vivre en France avec vos bénéficiaires au quotidien.
                     </p>
                     <div
                       class="fr-card__start"

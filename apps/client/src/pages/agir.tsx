@@ -20,6 +20,7 @@ import DepartmentSelect from "~/components/UI/DepartmentSelect";
 import Image from "~/components/UI/Image";
 import MapFrance from "~/components/UI/MapFrance";
 import { MapContext } from "~/components/UI/MapFrance/MapContext";
+import { SITE_NAME } from "~/constants/site";
 import useIsSticky from "~/hooks/useIsSticky";
 import {
   fallbackOperatorsPerDepartment,
@@ -321,7 +322,7 @@ const Agir = ({ initialOperatorsPerDepartment }: AgirPageProps) => {
                 <li>
                   <i className="fr-icon-arrow-right-line" />
                   Pour identifier puis coordonner les acteurs sur le territoire, il incite au
-                  recensement des actions sur Réfugiés.info.
+                  recensement des actions sur {SITE_NAME}.
                 </li>
                 <li>
                   <i className="fr-icon-arrow-right-line" />
@@ -342,7 +343,7 @@ const Agir = ({ initialOperatorsPerDepartment }: AgirPageProps) => {
                   <h4 className="fr-alert__title">Administration AGIR</h4>
                   <p>
                     Après avoir modifié les coordonnées des opérateurs, utilisez ce bouton pour
-                    récupérer la dernière version sur Réfugiés.info. Si une erreur est détectée, les
+                    récupérer la dernière version sur {SITE_NAME}. Si une erreur est détectée, les
                     données actuelles restent conservées.
                   </p>
                   <Button
@@ -436,7 +437,7 @@ const Agir = ({ initialOperatorsPerDepartment }: AgirPageProps) => {
         <Container>
           <h3 className={styles.h2}>Vous êtes acteur de l’intégration ?</h3>
           <p className={styles.subtitle}>
-            Découvrez Réfugiés.info et comment l’utiliser au quotidien avec vos bénéficiaires.
+            Découvrez {SITE_NAME} et comment l’utiliser au quotidien avec vos bénéficiaires.
           </p>
 
           <div className={cls("mt-10 lg:mt-20", styles.cards)}>
@@ -483,8 +484,8 @@ const Agir = ({ initialOperatorsPerDepartment }: AgirPageProps) => {
                 <Card
                   background
                   border
-                  title="Je recense mon action sur Réfugiés.info"
-                  desc="Vous êtes porteur d’un dispositif ? Recensez-le sur Réfugiés.info."
+                  title={`Je recense mon action sur ${SITE_NAME}`}
+                  desc={`Vous êtes porteur d’un dispositif ? Recensez-le sur ${SITE_NAME}.`}
                   enlargeLink
                   imageAlt=""
                   imageUrl={ActeursIlluRecenser.src}
@@ -501,7 +502,7 @@ const Agir = ({ initialOperatorsPerDepartment }: AgirPageProps) => {
                   background
                   border
                   title="Je participe à un webinaire gratuit"
-                  desc="Découvrez comment utiliser Réfugiés.info avec vos bénéficiaires au quotidien."
+                  desc={`Découvrez comment utiliser ${SITE_NAME} avec vos bénéficiaires au quotidien.`}
                   enlargeLink
                   imageAlt=""
                   imageUrl={ActeursIlluWebinaire.src}
